@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import tokens from '../../tokens/tokens.json'
+import {
+  BarrasEspaciado,
+  FamiliasTipograficas,
+  GrosoresBorde,
+  Interlineados,
+  MuestrasColor,
+  PesosTexto,
+  PiezasSombra,
+  PuntosCorte,
+  Radios,
+  TamanosTexto,
+} from './VistaPrimitivos'
+
+<Meta title="Fundamentos/Primitivos" />
+
+# Primitivos
+
+Valores en bruto del design system, sin significado: la capa de primitivos de `tokens/tokens.json`. Esta página lee ese archivo, así que si el archivo cambia, la página cambia sola.
+
+## Color
+
+<MuestrasColor grupo={tokens.color} />
+
+## Espaciado
+
+<BarrasEspaciado grupo={tokens.espaciado} />
+
+## Radio
+
+<Radios grupo={tokens.radio} />
+
+## Familia tipográfica
+
+<FamiliasTipograficas grupo={tokens['familia-tipografica']} />
+
+## Tamaño de texto
+
+<TamanosTexto
+  grupo={tokens['tamano-texto']}
+  familia={tokens['familia-tipografica'].sans.$value}
+/>
+
+## Peso de texto
+
+<PesosTexto
+  grupo={tokens['peso-texto']}
+  familia={tokens['familia-tipografica'].sans.$value}
+/>
+
+## Interlineado
+
+<Interlineados
+  grupo={tokens.interlineado}
+  familia={tokens['familia-tipografica'].sans.$value}
+/>
+
+## Grosor de borde
+
+<GrosoresBorde grupo={tokens['grosor-borde']} />
+
+## Sombra
+
+<PiezasSombra grupo={tokens.sombra} />
+
+## Punto de corte
+
+<PuntosCorte grupo={tokens['punto-corte']} />

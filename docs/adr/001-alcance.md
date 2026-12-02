@@ -9,6 +9,8 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 **Aceptado** el 2 de diciembre de 2026, después de revisar que cada uno de sus cinco principios se puede comprobar. Se propuso el 18 de noviembre de 2026.
 
+El [ADR-002](002-tokens.md) (propuesto) cambia tres partes de este ADR: dónde se definen los tokens (principio 1), a qué tokens se aplica el modo oscuro (principio 4) y la marca.
+
 Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
 
 ## Contexto
