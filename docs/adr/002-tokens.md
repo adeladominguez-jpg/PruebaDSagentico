@@ -1,4 +1,4 @@
-# ADR-002 · Tokens: fuente, nombres y marca
+# ADR-002 · Tokens: nombres y marca
 
 - **Decidido por:** Adela
 - **Redactado con:** Claude
@@ -6,9 +6,8 @@
 
 ## Estado
 
-**Propuesto.** Cambia tres partes del [ADR-001](001-alcance.md):
+**Propuesto.** Cambia dos partes del [ADR-001](001-alcance.md):
 
-- dónde se definen los tokens (principio 1);
 - a qué tokens se aplica el modo oscuro (principio 4);
 - la marca.
 
@@ -16,33 +15,25 @@ El resto del ADR-001 sigue igual.
 
 ## Contexto
 
-El ADR-001 decía que los tokens se definirían en el bloque `@theme` de `src/index.css`, y que la marca sería el verde azulado `teal-700` con la tipografía del sistema.
-
-Ahora creamos los tokens en un archivo propio, `tokens/tokens.json`, en el **formato DTCG**: el formato estándar para tokens de diseño del grupo de la comunidad W3C (Design Tokens Community Group), en su versión 2025.10. Tenerlos en ese formato permite que otras herramientas, de diseño o de código, lean los mismos valores.
+Como dice el ADR-001, los tokens viven en `tokens/tokens.json`, en el **formato DTCG**: el formato estándar para tokens de diseño del grupo de la comunidad W3C (Design Tokens Community Group), en su versión 2025.10. Tenerlos en ese formato permite que otras herramientas, de diseño o de código, lean los mismos valores.
 
 Empezamos por la capa de **primitivos**: los valores en bruto, sin significado, sacados de Tailwind.
 
-Al prepararlos aparecieron tres choques con el ADR-001, que se decidieron así:
+Al prepararlos aparecieron dos choques con el ADR-001, que se decidieron así:
 
 1. **Nombres:** el ADR-001 pide nombres en español. Se mantiene el español.
-2. **Dónde viven los tokens:** el ADR-001 los ponía en `src/index.css`. Ahora manda `tokens/tokens.json`.
-3. **Marca:** hay marca nueva, con color `#79DF88`, gris `#EBE9EB` y tipografía Space Grotesk.
+2. **Marca:** el ADR-001 decía que la marca sería el verde azulado `teal-700` con la tipografía del sistema. Hay marca nueva, con color `#79DF88`, gris `#EBE9EB` y tipografía Space Grotesk.
 
 ## Decisión
 
-### 1. Fuente única: `tokens/tokens.json`
+### 1. Capas
 
-- Todos los tokens se definen aquí y solo aquí, en formato DTCG 2025.10. Cada grupo lleva su `$type`.
-- El bloque `@theme` de `src/index.css` se generará a partir de este archivo cuando conectemos los tokens a Tailwind, y nunca se editará a mano.
-- Esto sustituye, en el principio 1 del ADR-001, la frase «Los tokens se definen en un solo sitio: el bloque `@theme` de `src/index.css`». La comprobación del principio 1 no cambia, porque los nombres que lleguen a `src/index.css` saldrán de `tokens.json`.
-
-### 2. Capas
-
+- Los tokens usan el formato DTCG 2025.10, y cada grupo lleva su `$type`.
 - De momento solo existe la capa de **primitivos**: valores en bruto, sin significado, como `gris-500` o `espaciado-400`.
 - Cómo los usarán los componentes se decidirá en otro ADR. Por ejemplo, con otra capa de tokens con significado, como «fondo», «texto» o «peligro».
 - **El principio 4 del ADR-001 (claro y oscuro) se aplica a los tokens de color con significado, no a los primitivos.** Un primitivo es un valor fijo, como `marca-400`, y no cambia con el modo. Lo que cambia con el modo es a qué primitivo apunta cada token con significado.
 
-### 3. Nombres
+### 2. Nombres
 
 - **En español y sin tildes ni eñe:** `tamano-texto`, `familia-tipografica`. Así se resuelve la duda que dejó abierta el ADR-001.
 - **Se mantienen tal cual:**
@@ -66,7 +57,7 @@ Al prepararlos aparecieron tres choques con el ADR-001, que se decidieron así:
 
 No hay tokens de animación.
 
-### 4. Colores
+### 3. Colores
 
 - **Gris:** la familia `mauve` de Tailwind, tal cual. `#EBE9EB` tiene exactamente su tono (325,6°) y una claridad entre `mauve-100` y `mauve-200`.
 - **Azul, rojo, naranja y verde:** `blue`, `red`, `orange` y `green` de Tailwind, tal cual. Los valores en OKLCH están copiados de Tailwind. El hexadecimal es el color que pinta el navegador en pantallas normales, y coincide con el que publica Tailwind.
@@ -74,7 +65,7 @@ No hay tokens de animación.
   - `#79DF88` es exactamente `marca-400`.
   - El resto de la escala sigue la curva de claridad e intensidad del verde de Tailwind, con el tono de la marca, para que se comporte como las demás escalas.
 
-### 5. Marca
+### 4. Marca
 
 Sustituye a la marca del ADR-001:
 
@@ -89,12 +80,11 @@ Sustituye a la marca del ADR-001:
 
 **Lo que ganamos**
 
-- Todos los valores están en un único archivo, en un formato estándar.
+- Los nombres de los tokens se leen igual en el código, en Storybook y en el glosario, y todos están en español.
 - La página **Fundamentos/Primitivos** de Storybook se pinta leyendo ese archivo: lo que se ve es lo que hay.
 
 **El trabajo que hay que hacer**
 
-- **Generar el bloque `@theme`** a partir de `tokens.json` y conectarlo a Tailwind. Hasta entonces, los componentes siguen como estaban.
 - **Decidir en otro ADR la capa con significado** (fondo, texto, borde, peligro…), con un valor para el modo claro y otro para el oscuro.
 - **Tener en cuenta el contraste de la marca.**
   - `#79DF88` es un verde claro: con texto blanco encima da 1,65:1.
@@ -105,5 +95,5 @@ Sustituye a la marca del ADR-001:
 
 **Lo que no cambia**
 
-- El resto del ADR-001: alcance, accesibilidad, idioma y principios 2, 3 y 5.
+- El resto del ADR-001: alcance, dónde viven los tokens, accesibilidad, idioma y principios 1, 2, 3 y 5.
 - Los componentes: esta decisión todavía no los toca.

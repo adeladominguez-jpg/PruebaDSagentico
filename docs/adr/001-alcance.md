@@ -9,7 +9,7 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 **Aceptado** el 2 de diciembre de 2026, después de revisar que cada uno de sus cinco principios se puede comprobar. Se propuso el 18 de noviembre de 2026.
 
-El [ADR-002](002-tokens.md) (propuesto) cambia tres partes de este ADR: dónde se definen los tokens (principio 1), a qué tokens se aplica el modo oscuro (principio 4) y la marca.
+El [ADR-002](002-tokens.md) (propuesto) cambia dos partes de este ADR: a qué tokens se aplica el modo oscuro (principio 4) y la marca.
 
 Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
 
@@ -33,7 +33,7 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 **Qué es el design system:** el conjunto de valores con nombre propio (los *tokens*), componentes y reglas con que se construyen todas las pantallas web de Faro.
 
 - **Tecnología:** React con TypeScript sobre Vite, componentes propios hechos desde cero, Tailwind para los estilos y Tabler Icons para los iconos. No se usan librerías de componentes.
-- **Tokens:** se definen en el tema de Tailwind, para que se usen como clases normales (por ejemplo, un token de color `principal` se usa como `bg-principal`). Hay tokens de color, espaciado, radio, tipografía, sombra y tamaño de icono.
+- **Tokens:** se definen en `tokens/tokens.json`, en el formato estándar DTCG, y de ahí pasan al tema de Tailwind para que se usen como clases normales (por ejemplo, un token de color `principal` se usa como `bg-principal`). Hay tokens de color, espaciado, radio, tipografía, sombra y tamaño de icono.
 - **Marca:**
   - El color principal es el verde azulado `teal-700` de Tailwind (`#00786f`).
   - La tipografía es la del sistema de cada dispositivo, la que Tailwind trae por defecto: San Francisco en Apple, Segoe UI en Windows y Roboto en Android.
@@ -57,7 +57,7 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 Cada principio dice qué se mira y qué resultado tiene que salir, para que la respuesta sea «sí» o «no» y no dependa de opiniones. Se comprueba de dos formas: **revisando el código**, buscando en los archivos, o **mirándolo en Storybook**.
 
 **1. Todo valor visual sale de un token.**
-Los componentes y las pantallas no escriben colores, radios, sombras, tamaños de texto, tipografías ni tamaños de icono: usan siempre un token. Los tokens se definen en un solo sitio: el bloque `@theme` de `src/index.css`. Los espaciados usan la escala de Tailwind, que sale de un único valor: pasos de 4 px.
+Los componentes y las pantallas no escriben colores, radios, sombras, tamaños de texto, tipografías ni tamaños de icono: usan siempre un token. Los tokens se definen en un solo sitio: `tokens/tokens.json`. El bloque `@theme` de `src/index.css` se genera a partir de ese archivo y nunca se edita a mano. Los espaciados usan la escala de Tailwind, que sale de un único valor: pasos de 4 px.
 *Cómo se comprueba, revisando el código:* en `src/components/` y `src/screens/`:
 - toda clase de color, radio, sombra, tamaño de texto o tipografía usa un nombre definido en `src/index.css`. Las únicas excepciones son `rounded-none` y `rounded-full`, que no son medidas sino «sin redondeo» y «redondo del todo»;
 - no hay colores en hexadecimal;
@@ -120,7 +120,7 @@ Cada nombre propio del design system (tokens, componentes, opciones y valores de
 
 **Qué hace falta para poder hacer estas comprobaciones.** Hoy el código todavía no cumple los principios: ese es el trabajo que recogen las Consecuencias. Además, algunas comprobaciones necesitan algo que aún no existe:
 
-- **Principios 1 y 4:** los tokens, en el bloque `@theme` de `src/index.css`.
+- **Principios 1 y 4:** los tokens en `tokens/tokens.json` y el bloque `@theme` de `src/index.css` generado a partir de ese archivo.
 - **Principios 3 y 4:** añadir a Storybook el panel de accesibilidad (`@storybook/addon-a11y`) y un selector de modo claro y oscuro (`@storybook/addon-themes`). El cambio de ancho de pantalla ya viene incluido.
 - **Principio 5:** el glosario, `docs/glosario.md`.
 
@@ -135,7 +135,7 @@ Cada nombre propio del design system (tokens, componentes, opciones y valores de
 
 **El trabajo que hay que hacer**
 
-- **Crear los tokens** en el bloque `@theme` de `src/index.css`, cada color con su valor claro y oscuro. Esto incluye elegir el valor oscuro del color de marca: `teal-700` vale como fondo de un botón con texto blanco (5,4:1), pero como color de texto sobre un fondo oscuro se queda en 3,3–3,8:1, por debajo del 4,5:1 que pide AA.
+- **Crear los tokens** en `tokens/tokens.json`, cada color con su valor claro y oscuro, y **generar a partir de ese archivo el bloque `@theme`** de `src/index.css`. Esto incluye elegir el valor oscuro del color de marca: `teal-700` vale como fondo de un botón con texto blanco (5,4:1), pero como color de texto sobre un fondo oscuro se queda en 3,3–3,8:1, por debajo del 4,5:1 que pide AA.
 - **Rehacer los cuatro componentes** para que usen los tokens.
 - **Renombrar todo a español:**
   - los componentes, sus opciones y sus variantes, por ejemplo `variant` y `size`;
