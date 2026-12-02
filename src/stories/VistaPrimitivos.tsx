@@ -85,6 +85,7 @@ function Nota({ children }: { children: ReactNode }) {
 }
 
 // Colores: una fila por familia, con el nombre de cada tono y su valor.
+// Un color suelto, como white, se muestra como una familia de un solo tono.
 export function MuestrasColor({ grupo }: { grupo: Grupo }) {
   return (
     <div>
@@ -99,7 +100,10 @@ export function MuestrasColor({ grupo }: { grupo: Grupo }) {
               gap: 8,
             }}
           >
-            {tokensDe<string>(tonos).map(([tono, valor]) => (
+            {('$value' in tonos
+              ? [['', tonos.$value as string] as [string, string]]
+              : tokensDe<string>(tonos)
+            ).map(([tono, valor]) => (
               <figure key={tono} style={{ margin: 0, fontSize: 11 }}>
                 <div
                   style={{
@@ -111,7 +115,7 @@ export function MuestrasColor({ grupo }: { grupo: Grupo }) {
                 />
                 <figcaption style={{ marginTop: 6, lineHeight: 1.4 }}>
                   <strong style={{ display: 'block', fontSize: 12 }}>
-                    {familia}-{tono}
+                    {tono ? `${familia}-${tono}` : familia}
                   </strong>
                   <span style={{ display: 'block' }}>{valor}</span>
                 </figcaption>

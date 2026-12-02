@@ -18,7 +18,7 @@ component.button.background.primary
 
 | Nivel | Dónde vive en `tokens.json` | Qué es | Su valor |
 | --- | --- | --- | --- |
-| **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind, más la escala de la marca. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
+| **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind (las escalas de `gray`, `blue`, `red`, `orange` y `green`, y `white`), más la escala de la marca, `brand`. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
 | **semantic** | Dentro del grupo `semantic` | Para qué sirve el valor: el fondo de marca, el texto de peligro, el espacio medio… Es lo que cambiará entre el modo claro y el oscuro. | **Siempre** un alias a un primitivo. |
 | **component** | Dentro del grupo `component` (todavía no existe) | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
 
