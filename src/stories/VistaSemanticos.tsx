@@ -1,0 +1,431 @@
+// Piezas de la página «Fundamentos/Semánticos» de Storybook.
+// Leen el grupo «semantic» de tokens/tokens.json y siguen cada alias hasta su
+// primitivo: no guardan ningún valor propio.
+import '@fontsource/space-grotesk/400.css'
+import '@fontsource/space-grotesk/500.css'
+import '@fontsource/space-grotesk/600.css'
+import '@fontsource/space-grotesk/700.css'
+import { IconHeartbeat } from '@tabler/icons-react'
+import type { CSSProperties, ReactNode } from 'react'
+
+type Nodo = Record<string, unknown>
+type Token = { $value: unknown; $description?: string }
+type Entrada = { nombre: string; token: Token }
+
+const hijo = (nodo: Nodo, clave: string) => nodo[clave] as Nodo
+
+function buscar(raiz: Nodo, ruta: string): Token {
+  return ruta.split('.').reduce<Nodo>((nodo, clave) => hijo(nodo, clave), raiz) as Token
+}
+
+// Sigue los alias («{color.gray.50}») hasta el valor de verdad.
+function resolver(raiz: Nodo, valor: unknown): unknown {
+  if (typeof valor === 'string' && valor.startsWith('{')) {
+    return resolver(raiz, buscar(raiz, valor.slice(1, -1)).$value)
+  }
+  return valor
+}
+
+// Los tokens de un grupo, con su nombre corto: «neutral», «neutral.subtle»…
+// El token «$root» de un grupo se nombra como el propio grupo.
+function tokensDe(grupo: Nodo, prefijo = ''): Entrada[] {
+  const salida: Entrada[] = []
+  for (const [clave, valor] of Object.entries(grupo)) {
+    if (clave.startsWith('$') && clave !== '$root') continue
+    const nodo = valor as Nodo
+    const nombre = clave === '$root' ? prefijo : prefijo ? `${prefijo}.${clave}` : clave
+    if ('$value' in nodo) salida.push({ nombre, token: nodo as Token })
+    else salida.push(...tokensDe(nodo, nombre))
+  }
+  return salida
+}
+
+// Un token por su nombre corto dentro de un grupo («brand.hover», «neutral»).
+function porNombre(grupo: Nodo, nombre: string): Token {
+  const nodo = nombre.split('.').reduce<Nodo>((n, clave) => hijo(n, clave), grupo)
+  return ('$value' in nodo ? nodo : hijo(nodo, '$root')) as Token
+}
+
+function luminancia(hex: string) {
+  const canal = (i: number) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * canal(1) + 0.7152 * canal(3) + 0.0722 * canal(5)
+}
+
+function contraste(a: string, b: string) {
+  const [l1, l2] = [luminancia(a), luminancia(b)].sort((x, y) => y - x)
+  return (l1 + 0.05) / (l2 + 0.05)
+}
+
+const semantic = (tokens: Nodo) => hijo(tokens, 'semantic')
+const color = (tokens: Nodo, elemento: string) => hijo(hijo(semantic(tokens), 'color'), elemento)
+const familiaSans = (tokens: Nodo) =>
+  (buscar(tokens, 'font-family.sans').$value as string[])
+    .map((f) => (f.includes(' ') ? `"${f}"` : f))
+    .join(', ')
+
+// Con qué texto se usa cada fondo, y sobre qué fondo se usa cada texto o icono.
+function textoSobreFondo(nombre: string) {
+  const [rol, modo] = nombre.split('.')
+  if (rol === 'neutral') {
+    if (modo === 'inverted') return 'neutral.inverted'
+    if (modo === 'disabled') return 'neutral.disabled'
+    return 'neutral'
+  }
+  return modo === 'subtle' ? rol : `${rol}.inverted`
+}
+
+function fondoDe(nombre: string) {
+  const [rol, modo] = nombre.split('.')
+  if (modo === 'inverted') return rol === 'neutral' ? 'neutral.inverted' : rol
+  if (modo === 'disabled') return 'neutral.disabled'
+  return 'neutral'
+}
+
+const estilos = {
+  nota: { margin: '0 0 16px', fontSize: 14, opacity: 0.75 } satisfies CSSProperties,
+  rejilla: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+    gap: 12,
+  } satisfies CSSProperties,
+  tarjeta: {
+    border: '1px solid color-mix(in srgb, currentColor 15%, transparent)',
+    borderRadius: 10,
+    overflow: 'hidden',
+    fontSize: 12,
+  } satisfies CSSProperties,
+  pie: { padding: '8px 10px', lineHeight: 1.45 } satisfies CSSProperties,
+  codigo: {
+    fontFamily: 'ui-monospace, Menlo, monospace',
+    fontSize: 12,
+    overflowWrap: 'anywhere',
+  } satisfies CSSProperties,
+  fila: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 16,
+    padding: '6px 0',
+  } satisfies CSSProperties,
+}
+
+function Nota({ children }: { children: ReactNode }) {
+  return <p style={estilos.nota}>{children}</p>
+}
+
+// Nombre del token, primitivo al que apunta y valor final.
+function Ficha({
+  nombre,
+  alias,
+  valor,
+  extra,
+}: {
+  nombre: string
+  alias: string
+  valor: string
+  extra?: ReactNode
+}) {
+  return (
+    <div style={estilos.pie}>
+      <strong style={{ ...estilos.codigo, display: 'block' }}>{nombre}</strong>
+      <span style={{ ...estilos.codigo, display: 'block', opacity: 0.8 }}>
+        → {alias} · {valor}
+      </span>
+      {extra}
+    </div>
+  )
+}
+
+function Contraste({ valor, minimo }: { valor: number; minimo?: number }) {
+  const cumple = minimo === undefined || valor >= minimo
+  return (
+    <span style={{ display: 'block' }}>
+      Contraste {valor.toFixed(2)}:1
+      {minimo !== undefined && (cumple ? ` ✓ (mínimo ${minimo}:1)` : ` ✗ (mínimo ${minimo}:1)`)}
+    </span>
+  )
+}
+
+// Fondos: cada fondo con el texto que lleva encima.
+export function ColoresFondo({ tokens }: { tokens: Nodo }) {
+  const fondos = color(tokens, 'background')
+  const textos = color(tokens, 'text')
+  return (
+    <div style={estilos.rejilla}>
+      {tokensDe(fondos).map(({ nombre, token }) => {
+        const fondo = resolver(tokens, token.$value) as string
+        const nombreTexto = textoSobreFondo(nombre)
+        const texto = resolver(tokens, porNombre(textos, nombreTexto).$value) as string
+        return (
+          <div key={nombre} style={estilos.tarjeta} title={token.$description}>
+            <div style={{ background: fondo, color: texto, padding: '18px 12px', fontSize: 15 }}>
+              Aa · text.{nombreTexto}
+            </div>
+            <Ficha
+              nombre={`color.background.${nombre}`}
+              alias={String(token.$value)}
+              valor={fondo}
+              extra={
+                <Contraste
+                  valor={contraste(texto, fondo)}
+                  minimo={nombre.endsWith('disabled') ? undefined : 4.5}
+                />
+              }
+            />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Textos e iconos: cada uno sobre el fondo en el que se usa, con su contraste.
+export function ColoresTexto({ tokens, elemento }: { tokens: Nodo; elemento: 'text' | 'icon' }) {
+  const fondos = color(tokens, 'background')
+  return (
+    <div style={estilos.rejilla}>
+      {tokensDe(color(tokens, elemento)).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        const nombreFondo = fondoDe(nombre)
+        const fondo = resolver(tokens, porNombre(fondos, nombreFondo).$value) as string
+        return (
+          <div key={nombre} style={estilos.tarjeta} title={token.$description}>
+            <div
+              style={{
+                background: fondo,
+                color: valor,
+                padding: '16px 12px',
+                fontSize: 15,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
+              {elemento === 'icon' ? (
+                <IconHeartbeat size={24} aria-hidden="true" />
+              ) : (
+                <span>Tu próxima cita es el martes</span>
+              )}
+              <span style={{ fontSize: 11, opacity: 0.85 }}>sobre background.{nombreFondo}</span>
+            </div>
+            <Ficha
+              nombre={`color.${elemento}.${nombre}`}
+              alias={String(token.$value)}
+              valor={valor}
+              extra={
+                <Contraste
+                  valor={contraste(valor, fondo)}
+                  minimo={nombre.endsWith('disabled') ? undefined : elemento === 'text' ? 4.5 : 3}
+                />
+              }
+            />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Bordes: una caja con cada borde sobre el fondo principal.
+export function ColoresBorde({ tokens }: { tokens: Nodo }) {
+  const fondo = resolver(tokens, porNombre(color(tokens, 'background'), 'neutral').$value) as string
+  return (
+    <div style={estilos.rejilla}>
+      {tokensDe(color(tokens, 'border')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        const esFoco = nombre === 'focus'
+        const decorativo = nombre === 'neutral'
+        return (
+          <div key={nombre} style={estilos.tarjeta} title={token.$description}>
+            <div style={{ background: fondo, padding: 16 }}>
+              <div
+                style={{
+                  height: 40,
+                  borderRadius: 8,
+                  border: esFoco ? '1px solid transparent' : `2px solid ${valor}`,
+                  outline: esFoco ? `2px solid ${valor}` : undefined,
+                  outlineOffset: esFoco ? 2 : undefined,
+                }}
+              />
+            </div>
+            <Ficha
+              nombre={`color.border.${nombre}`}
+              alias={String(token.$value)}
+              valor={valor}
+              extra={
+                <Contraste
+                  valor={contraste(valor, fondo)}
+                  minimo={decorativo ? undefined : 3}
+                />
+              }
+            />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Estilos de texto: una frase de ejemplo con cada uno.
+export function EstilosTexto({ tokens }: { tokens: Nodo }) {
+  const tipografia = hijo(semantic(tokens), 'typography')
+  const sans = familiaSans(tokens)
+  return (
+    <div>
+      {Object.entries(tipografia)
+        .filter(([clave]) => !clave.startsWith('$'))
+        .map(([nombre, nodo]) => {
+          const estilo = nodo as Nodo
+          const pieza = (p: string) => estilo[p] as Token
+          const valor = (p: string) => resolver(tokens, pieza(p).$value) as string | number
+          return (
+            <div
+              key={nombre}
+              style={{
+                padding: '14px 0',
+                borderBottom: '1px solid color-mix(in srgb, currentColor 15%, transparent)',
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: sans,
+                  fontSize: valor('font-size'),
+                  lineHeight: valor('line-height'),
+                  fontWeight: valor('font-weight'),
+                }}
+              >
+                {nombre === 'display' ? '12.480 pasos' : 'Revisión anual de la vista'}
+              </div>
+              <div style={{ ...estilos.codigo, marginTop: 6, opacity: 0.85 }}>
+                <strong>typography.{nombre}</strong> · {String(estilo.$description ?? '')}
+                <br />
+                font-size → {String(pieza('font-size').$value)} · {valor('font-size')} | line-height →{' '}
+                {String(pieza('line-height').$value)} · {valor('line-height')} | font-weight →{' '}
+                {String(pieza('font-weight').$value)} · {valor('font-weight')}
+              </div>
+            </div>
+          )
+        })}
+    </div>
+  )
+}
+
+function enPx(medida: string) {
+  const numero = parseFloat(medida)
+  return medida.endsWith('rem') ? numero * 16 : numero
+}
+
+// Espaciado: barras del ancho de cada talla.
+export function Espacios({ tokens }: { tokens: Nodo }) {
+  return (
+    <div>
+      {tokensDe(hijo(semantic(tokens), 'space')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        return (
+          <div key={nombre} style={estilos.fila} title={token.$description}>
+            <span style={{ ...estilos.codigo, width: 260, flexShrink: 0 }}>
+              <strong>space.{nombre}</strong> → {String(token.$value)}
+            </span>
+            <span style={{ width: 60, flexShrink: 0, fontSize: 12 }}>{enPx(valor)}px</span>
+            <div style={{ width: valor, height: 16, borderRadius: 3, background: 'currentColor' }} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Radios: un cuadrado por talla.
+export function RadiosSemanticos({ tokens }: { tokens: Nodo }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+      {tokensDe(hijo(semantic(tokens), 'radius')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        return (
+          <div key={nombre} style={{ textAlign: 'center', fontSize: 12 }} title={token.$description}>
+            <div
+              style={{
+                width: 72,
+                height: 72,
+                margin: '0 auto 6px',
+                borderRadius: valor,
+                border: '2px solid currentColor',
+              }}
+            />
+            <strong style={estilos.codigo}>radius.{nombre}</strong>
+            <br />
+            <span style={estilos.codigo}>→ {String(token.$value)}</span>
+            <br />
+            {nombre === 'full' ? 'redondo del todo' : valor}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Grosores de borde: una caja por grosor.
+export function GrosoresSemanticos({ tokens }: { tokens: Nodo }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+      {tokensDe(hijo(semantic(tokens), 'border-width')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        return (
+          <div key={nombre} style={{ textAlign: 'center', fontSize: 12 }} title={token.$description}>
+            <div
+              style={{
+                width: 88,
+                height: 48,
+                margin: '0 auto 6px',
+                borderRadius: 8,
+                border: `${valor} solid currentColor`,
+              }}
+            />
+            <strong style={estilos.codigo}>border-width.{nombre}</strong>
+            <br />
+            <span style={estilos.codigo}>→ {String(token.$value)}</span>
+            <br />
+            {valor}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Elevación: una tarjeta con cada sombra, montada con sus piezas.
+export function Elevaciones({ tokens }: { tokens: Nodo }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, padding: '8px 0 24px' }}>
+      {tokensDe(hijo(semantic(tokens), 'elevation')).map(({ nombre, token }) => {
+        const piezas = token.$value as Record<string, string>
+        const v = (p: string) => resolver(tokens, piezas[p]) as string
+        const sombra = `${v('offsetX')} ${v('offsetY')} ${v('blur')} ${v('spread')} ${v('color')}`
+        return (
+          <div key={nombre} style={{ fontSize: 12, width: 240 }} title={token.$description}>
+            <div
+              style={{
+                height: 80,
+                borderRadius: 10,
+                background: 'Canvas',
+                boxShadow: sombra,
+                marginBottom: 12,
+              }}
+            />
+            <strong style={estilos.codigo}>elevation.{nombre}</strong>
+            <div style={{ ...estilos.codigo, opacity: 0.85, lineHeight: 1.5 }}>
+              offsetY → {piezas.offsetY} · {v('offsetY')}
+              <br />
+              blur → {piezas.blur} · {v('blur')}
+              <br />
+              color → {piezas.color} · {v('color')}
+            </div>
+            <Nota>{token.$description}</Nota>
+          </div>
+        )
+      })}
+    </div>
+  )
+}

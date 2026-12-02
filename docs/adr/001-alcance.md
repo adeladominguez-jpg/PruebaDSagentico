@@ -31,7 +31,7 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 **Qué es el design system:** el conjunto de valores con nombre propio (los *tokens*), componentes y reglas con que se construyen todas las pantallas web de Faro.
 
 - **Tecnología:** React con TypeScript sobre Vite, componentes propios hechos desde cero, Tailwind para los estilos y Tabler Icons para los iconos. No se usan librerías de componentes.
-- **Tokens:** se definen en `tokens/tokens.json`, en el formato estándar DTCG, y de ahí pasan al tema de Tailwind para que se usen como clases normales (por ejemplo, un token de color `primary` se usa como `bg-primary`). Los primitivos siguen las escalas de Tailwind: color, espaciado, radios, tipografía, bordes, sombras y breakpoints.
+- **Tokens:** se definen en `tokens/tokens.json`, en el formato estándar DTCG, y de ahí pasan al tema de Tailwind para que se usen como clases normales (por ejemplo, un token de color `primary` se usa como `bg-primary`). Los primitivos siguen las escalas de Tailwind: color, espaciado, radios, tipografía, bordes, sombras y breakpoints. Encima, la capa `semantic` dice para qué sirve cada valor. Cómo se construye cada token está en `tokens/README.md`.
 - **Marca:**
   - El color principal es `#79DF88` (`color.brand.400` en `tokens/tokens.json`), con su escala de 50 a 950.
   - El gris es el `gray` de Tailwind.
@@ -103,7 +103,9 @@ Cada token de color con significado (fondo, texto, borde…) tiene un valor para
 **5. Un nombre por idea, en inglés.**
 Los nombres propios del design system (tokens, componentes, opciones y valores de variante) van en inglés, como en las clases. Una misma idea se llama igual en todos los componentes: por ejemplo, `danger` en todos, y no `danger` en uno y `error` en otro.
 *Cómo se comprueba, revisando el código:*
-- los grupos de `tokens/tokens.json` son solo estos: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`;
+- los grupos de `tokens/tokens.json` son solo estos:
+  - los de los primitivos: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`;
+  - `semantic`, que dentro tiene `color`, `typography`, `space`, `radius`, `border-width` y `elevation`;
 - en `src/components/`, los valores de `variant` y `size` salen de esta lista cerrada: `primary`, `secondary`, `ghost`, `danger`, `neutral`, `info`, `success`, `warning`, `outlined`, `elevated`, `sm`, `md` y `lg`. Para usar uno nuevo, antes se añade a esta lista;
 - en `src/components/` y `src/screens/` no hay nombres propios en español.
 

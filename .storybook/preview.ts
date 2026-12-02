@@ -8,7 +8,9 @@ const preview: Preview = {
     controls: { expanded: true },
     options: {
       // Orden del menú lateral: Status, los fundamentos y después los componentes.
-      storySort: { order: ['Status', 'Fundamentos', 'Componentes'] },
+      storySort: {
+        order: ['Status', 'Fundamentos', ['Primitivos', 'Semánticos'], 'Componentes'],
+      },
     },
   },
 }
