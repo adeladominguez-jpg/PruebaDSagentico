@@ -13,17 +13,27 @@ export type BadgeProps = ComponentProps<'span'> & {
   icon?: TablerIcon
 }
 
+// Fondo y texto de cada variante, con sus tokens de componente.
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-slate-100 text-slate-700',
-  info: 'bg-sky-100 text-sky-800',
-  success: 'bg-green-100 text-green-800',
-  warning: 'bg-amber-100 text-amber-800',
-  danger: 'bg-red-100 text-red-800',
+  neutral: 'bg-badge-background-neutral-subtle text-badge-text-neutral-subtle',
+  info: 'bg-badge-background-info-subtle text-badge-text-info',
+  success: 'bg-badge-background-success-subtle text-badge-text-success',
+  warning: 'bg-badge-background-warning-subtle text-badge-text-warning',
+  danger: 'bg-badge-background-danger-subtle text-badge-text-danger',
+}
+
+// Color del icono de cada variante.
+const iconClasses: Record<BadgeVariant, string> = {
+  neutral: 'text-badge-icon-neutral-subtle',
+  info: 'text-badge-icon-info',
+  success: 'text-badge-icon-success',
+  warning: 'text-badge-icon-warning',
+  danger: 'text-badge-icon-danger',
 }
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: 'gap-1 px-2 py-0.5 text-xs',
-  md: 'gap-1.5 px-2.5 py-1 text-sm',
+  sm: 'gap-badge-gap-sm px-badge-padding-x-sm py-badge-padding-y-sm text-badge-font-size-sm leading-badge-line-height-sm',
+  md: 'gap-badge-gap-md px-badge-padding-x-md py-badge-padding-y-md text-badge-font-size-md leading-badge-line-height-md',
 }
 
 const iconSizes: Record<BadgeSize, number> = {
@@ -40,7 +50,7 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const classes = [
-    'inline-flex items-center rounded-full font-medium whitespace-nowrap',
+    'inline-flex items-center rounded-badge-radius font-badge-font-weight whitespace-nowrap',
     variantClasses[variant],
     sizeClasses[size],
     className,
@@ -51,7 +61,11 @@ export function Badge({
   return (
     <span className={classes} {...props}>
       {Icon && (
-        <Icon size={iconSizes[size]} aria-hidden="true" className="shrink-0" />
+        <Icon
+          size={iconSizes[size]}
+          aria-hidden="true"
+          className={`shrink-0 ${iconClasses[variant]}`}
+        />
       )}
       {children}
     </span>

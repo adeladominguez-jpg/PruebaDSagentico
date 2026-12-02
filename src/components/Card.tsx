@@ -32,8 +32,8 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
 }
 
 const variantClasses: Record<CardVariant, string> = {
-  outlined: 'border border-slate-200 bg-white',
-  elevated: 'bg-white shadow-md ring-1 ring-slate-900/5',
+  outlined: 'border-card-border-width border-card-border-neutral',
+  elevated: 'shadow-card-shadow',
 }
 
 export function Card({
@@ -52,7 +52,7 @@ export function Card({
   const hasContent = hasHeader || hasChildren || Boolean(footer)
 
   const classes = [
-    'flex flex-col rounded-xl text-slate-900',
+    'flex flex-col rounded-card-radius bg-card-background-neutral text-card-text-neutral',
     // Recorta las esquinas de la imagen para que sigan el redondeo de la tarjeta.
     image && 'overflow-hidden',
     variantClasses[variant],
@@ -64,7 +64,7 @@ export function Card({
   return (
     <div className={classes} {...props}>
       {image && (
-        <div className="aspect-video bg-slate-100">
+        <div className="aspect-video bg-card-background-neutral-subtle">
           <img
             src={image.src}
             alt={image.alt}
@@ -74,25 +74,31 @@ export function Card({
         </div>
       )}
       {(hasContent || !image) && (
-        <div className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-card-gap p-card-padding">
           {hasHeader && (
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-card-header-gap">
               {Icon && (
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-card-icon-radius bg-card-background-brand-subtle text-card-icon-brand">
                   <Icon size={20} aria-hidden="true" />
                 </span>
               )}
-              <div className="flex min-w-0 flex-col gap-1">
-                {title && <h3 className="text-base font-semibold">{title}</h3>}
+              <div className="flex min-w-0 flex-col gap-card-text-gap">
+                {title && (
+                  <h3 className="text-card-font-size-title leading-card-line-height-title font-card-font-weight-title">
+                    {title}
+                  </h3>
+                )}
                 {description && (
-                  <p className="text-sm text-slate-600">{description}</p>
+                  <p className="text-card-font-size-description leading-card-line-height-description font-card-font-weight-description text-card-text-neutral-subtle">
+                    {description}
+                  </p>
                 )}
               </div>
             </div>
           )}
           {hasChildren && <div>{children}</div>}
           {footer && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
+            <div className="flex flex-wrap items-center gap-card-footer-gap border-t-card-border-width border-card-border-neutral pt-card-footer-padding-top">
               {footer}
             </div>
           )}

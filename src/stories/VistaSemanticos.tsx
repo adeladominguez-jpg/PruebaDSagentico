@@ -1,6 +1,7 @@
 // Piezas de la página «Fundamentos/Semánticos» de Storybook.
 // Leen el grupo «semantic» de tokens/tokens.json y siguen cada alias hasta su
-// primitivo: no guardan ningún valor propio.
+// primitivo: no guardan ningún valor propio. La clase de Tailwind de cada token
+// sale de src/styles/token-classes.json, que genera «npm run tokens».
 import '@fontsource/space-grotesk/400.css'
 import '@fontsource/space-grotesk/500.css'
 import '@fontsource/space-grotesk/600.css'
@@ -11,6 +12,8 @@ import type { CSSProperties, ReactNode } from 'react'
 type Nodo = Record<string, unknown>
 type Token = { $value: unknown; $description?: string }
 type Entrada = { nombre: string; token: Token }
+// Clases de Tailwind de cada token, por su nombre completo sin «$root».
+type Clases = Record<string, string[]>
 
 const hijo = (nodo: Nodo, clave: string) => nodo[clave] as Nodo
 
@@ -115,16 +118,40 @@ function Nota({ children }: { children: ReactNode }) {
   return <p style={estilos.nota}>{children}</p>
 }
 
+// Las clases de Tailwind de un token, separadas por «·».
+function ListaClases({ clases, token }: { clases: Clases; token: string }) {
+  return (
+    <>
+      {(clases[token] ?? []).map((clase, i) => (
+        <span key={clase}>
+          {i > 0 && ' · '}
+          <code style={{ ...estilos.codigo, fontWeight: 600 }}>{clase}</code>
+        </span>
+      ))}
+    </>
+  )
+}
+
+function ClaseTailwind({ clases, token }: { clases: Clases; token: string }) {
+  return (
+    <span style={{ ...estilos.codigo, display: 'block', marginTop: 2 }}>
+      clase: <ListaClases clases={clases} token={token} />
+    </span>
+  )
+}
+
 // Nombre del token, primitivo al que apunta y valor final.
 function Ficha({
   nombre,
   alias,
   valor,
+  clases,
   extra,
 }: {
   nombre: string
   alias: string
   valor: string
+  clases: Clases
   extra?: ReactNode
 }) {
   return (
@@ -133,6 +160,7 @@ function Ficha({
       <span style={{ ...estilos.codigo, display: 'block', opacity: 0.8 }}>
         → {alias} · {valor}
       </span>
+      <ClaseTailwind clases={clases} token={`semantic.${nombre}`} />
       {extra}
     </div>
   )
@@ -149,7 +177,7 @@ function Contraste({ valor, minimo }: { valor: number; minimo?: number }) {
 }
 
 // Fondos: cada fondo con el texto que lleva encima.
-export function ColoresFondo({ tokens }: { tokens: Nodo }) {
+export function ColoresFondo({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const fondos = color(tokens, 'background')
   const textos = color(tokens, 'text')
   return (
@@ -167,6 +195,7 @@ export function ColoresFondo({ tokens }: { tokens: Nodo }) {
               nombre={`color.background.${nombre}`}
               alias={String(token.$value)}
               valor={fondo}
+              clases={clases}
               extra={
                 <Contraste
                   valor={contraste(texto, fondo)}
@@ -182,7 +211,15 @@ export function ColoresFondo({ tokens }: { tokens: Nodo }) {
 }
 
 // Textos e iconos: cada uno sobre el fondo en el que se usa, con su contraste.
-export function ColoresTexto({ tokens, elemento }: { tokens: Nodo; elemento: 'text' | 'icon' }) {
+export function ColoresTexto({
+  tokens,
+  clases,
+  elemento,
+}: {
+  tokens: Nodo
+  clases: Clases
+  elemento: 'text' | 'icon'
+}) {
   const fondos = color(tokens, 'background')
   return (
     <div style={estilos.rejilla}>
@@ -214,6 +251,7 @@ export function ColoresTexto({ tokens, elemento }: { tokens: Nodo; elemento: 'te
               nombre={`color.${elemento}.${nombre}`}
               alias={String(token.$value)}
               valor={valor}
+              clases={clases}
               extra={
                 <Contraste
                   valor={contraste(valor, fondo)}
@@ -229,7 +267,7 @@ export function ColoresTexto({ tokens, elemento }: { tokens: Nodo; elemento: 'te
 }
 
 // Bordes: una caja con cada borde sobre el fondo principal.
-export function ColoresBorde({ tokens }: { tokens: Nodo }) {
+export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const fondo = resolver(tokens, porNombre(color(tokens, 'background'), 'neutral').$value) as string
   return (
     <div style={estilos.rejilla}>
@@ -254,6 +292,7 @@ export function ColoresBorde({ tokens }: { tokens: Nodo }) {
               nombre={`color.border.${nombre}`}
               alias={String(token.$value)}
               valor={valor}
+              clases={clases}
               extra={
                 <Contraste
                   valor={contraste(valor, fondo)}
@@ -269,7 +308,7 @@ export function ColoresBorde({ tokens }: { tokens: Nodo }) {
 }
 
 // Estilos de texto: una frase de ejemplo con cada uno.
-export function EstilosTexto({ tokens }: { tokens: Nodo }) {
+export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const tipografia = hijo(semantic(tokens), 'typography')
   const sans = familiaSans(tokens)
   return (
@@ -301,6 +340,11 @@ export function EstilosTexto({ tokens }: { tokens: Nodo }) {
               <div style={{ ...estilos.codigo, marginTop: 6, opacity: 0.85 }}>
                 <strong>typography.{nombre}</strong> · {String(estilo.$description ?? '')}
                 <br />
+                clase: <ListaClases clases={clases} token={`semantic.typography.${nombre}.font-size`} />{' '}
+                (tamaño, interlineado y peso juntos; por separado:{' '}
+                <ListaClases clases={clases} token={`semantic.typography.${nombre}.line-height`} /> y{' '}
+                <ListaClases clases={clases} token={`semantic.typography.${nombre}.font-weight`} />)
+                <br />
                 font-size → {String(pieza('font-size').$value)} · {valor('font-size')} | line-height →{' '}
                 {String(pieza('line-height').$value)} · {valor('line-height')} | font-weight →{' '}
                 {String(pieza('font-weight').$value)} · {valor('font-weight')}
@@ -318,7 +362,7 @@ function enPx(medida: string) {
 }
 
 // Espaciado: barras del ancho de cada talla.
-export function Espacios({ tokens }: { tokens: Nodo }) {
+export function Espacios({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   return (
     <div>
       {tokensDe(hijo(semantic(tokens), 'space')).map(({ nombre, token }) => {
@@ -327,6 +371,9 @@ export function Espacios({ tokens }: { tokens: Nodo }) {
           <div key={nombre} style={estilos.fila} title={token.$description}>
             <span style={{ ...estilos.codigo, width: 260, flexShrink: 0 }}>
               <strong>space.{nombre}</strong> → {String(token.$value)}
+            </span>
+            <span style={{ ...estilos.codigo, width: 230, flexShrink: 0 }}>
+              <ListaClases clases={clases} token={`semantic.space.${nombre}`} />
             </span>
             <span style={{ width: 60, flexShrink: 0, fontSize: 12 }}>{enPx(valor)}px</span>
             <div style={{ width: valor, height: 16, borderRadius: 3, background: 'currentColor' }} />
@@ -338,7 +385,7 @@ export function Espacios({ tokens }: { tokens: Nodo }) {
 }
 
 // Radios: un cuadrado por talla.
-export function RadiosSemanticos({ tokens }: { tokens: Nodo }) {
+export function RadiosSemanticos({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {tokensDe(hijo(semantic(tokens), 'radius')).map(({ nombre, token }) => {
@@ -359,6 +406,8 @@ export function RadiosSemanticos({ tokens }: { tokens: Nodo }) {
             <span style={estilos.codigo}>→ {String(token.$value)}</span>
             <br />
             {nombre === 'full' ? 'redondo del todo' : valor}
+            <br />
+            <ListaClases clases={clases} token={`semantic.radius.${nombre}`} />
           </div>
         )
       })}
@@ -367,7 +416,7 @@ export function RadiosSemanticos({ tokens }: { tokens: Nodo }) {
 }
 
 // Grosores de borde: una caja por grosor.
-export function GrosoresSemanticos({ tokens }: { tokens: Nodo }) {
+export function GrosoresSemanticos({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {tokensDe(hijo(semantic(tokens), 'border-width')).map(({ nombre, token }) => {
@@ -388,6 +437,8 @@ export function GrosoresSemanticos({ tokens }: { tokens: Nodo }) {
             <span style={estilos.codigo}>→ {String(token.$value)}</span>
             <br />
             {valor}
+            <br />
+            <ListaClases clases={clases} token={`semantic.border-width.${nombre}`} />
           </div>
         )
       })}
@@ -396,7 +447,7 @@ export function GrosoresSemanticos({ tokens }: { tokens: Nodo }) {
 }
 
 // Elevación: una tarjeta con cada sombra, montada con sus piezas.
-export function Elevaciones({ tokens }: { tokens: Nodo }) {
+export function Elevaciones({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, padding: '8px 0 24px' }}>
       {tokensDe(hijo(semantic(tokens), 'elevation')).map(({ nombre, token }) => {
@@ -415,6 +466,7 @@ export function Elevaciones({ tokens }: { tokens: Nodo }) {
               }}
             />
             <strong style={estilos.codigo}>elevation.{nombre}</strong>
+            <ClaseTailwind clases={clases} token={`semantic.elevation.${nombre}`} />
             <div style={{ ...estilos.codigo, opacity: 0.85, lineHeight: 1.5 }}>
               offsetY → {piezas.offsetY} · {v('offsetY')}
               <br />
@@ -520,7 +572,7 @@ const celdaCodigo: CSSProperties = {
   padding: '6px 8px',
 }
 
-export function TokensComponente({ tokens }: { tokens: Nodo }) {
+export function TokensComponente({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const componentes = hijo(tokens, 'component')
   return (
     <div>
@@ -538,6 +590,7 @@ export function TokensComponente({ tokens }: { tokens: Nodo }) {
                   <thead>
                     <tr style={{ textAlign: 'left' }}>
                       <th style={{ padding: '6px 8px' }}>Token</th>
+                      <th style={{ padding: '6px 8px' }}>Clase de Tailwind</th>
                       <th style={{ padding: '6px 8px' }}>Apunta a</th>
                       <th style={{ padding: '6px 8px' }}>Valor</th>
                       <th style={{ padding: '6px 8px' }}>Muestra</th>
@@ -554,6 +607,9 @@ export function TokensComponente({ tokens }: { tokens: Nodo }) {
                       >
                         <td style={{ ...celdaCodigo, fontWeight: 600 }}>
                           {componente}.{nombre}
+                        </td>
+                        <td style={celdaCodigo}>
+                          <ListaClases clases={clases} token={`component.${componente}.${nombre}`} />
                         </td>
                         <td style={celdaCodigo}>
                           {String(token.$value)}

@@ -130,7 +130,7 @@ export const SoloContenido: Story = {
     title: undefined,
     description: undefined,
     children: (
-      <p className="text-sm text-slate-700">
+      <p className="text-body text-text-neutral">
         Tarjeta sin título: solo con el contenido que se pone dentro.
       </p>
     ),
