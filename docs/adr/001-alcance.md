@@ -7,7 +7,9 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 ## Estado
 
-**Aceptado.** Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
+**Aceptado** el 2 de diciembre de 2026, después de revisar que cada uno de sus cinco principios se puede comprobar. Se propuso el 18 de noviembre de 2026.
+
+Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
 
 ## Contexto
 
@@ -44,44 +46,81 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
   - las apps nativas para iPhone o Android;
   - la lógica de la app: datos, cuentas y el agente de IA;
   - los textos de cada pantalla.
-- **Accesibilidad:** todo cumple el nivel **AA de las pautas WCAG 2.2**.
+- **Accesibilidad:** el nivel de referencia es el **AA de las pautas WCAG 2.2**. El principio 3 dice qué se comprueba en cada componente.
 - **Idioma:** todos los nombres propios del design system van en **español**: tokens, componentes, opciones (props), variantes y archivos.
   - Quedan en inglés solo los nombres que vienen de fuera y no se pueden cambiar: las opciones de HTML y React (`onClick`, `disabled`, `className`…), las clases de Tailwind y los nombres de los iconos de Tabler (`IconPill`…).
 
 ### Principios
 
-Cada principio se puede comprobar: dice qué se mira y qué resultado tiene que salir.
+Cada principio dice qué se mira y qué resultado tiene que salir, para que la respuesta sea «sí» o «no» y no dependa de opiniones. Se comprueba de dos formas: **revisando el código**, buscando en los archivos, o **mirándolo en Storybook**.
 
 **1. Todo valor visual sale de un token.**
-Los componentes no escriben colores, medidas, radios, tamaños de texto, sombras ni tamaños de icono: usan siempre un token.
-*Cómo se comprueba:* en `src/components/` y `src/screens/` hay **0 resultados** al buscar:
-- colores de la paleta de Tailwind (como `teal-700` o `slate-100`);
-- colores en hexadecimal;
-- valores entre corchetes (como `max-w-[85%]`);
-- tamaños de icono escritos como número.
+Los componentes y las pantallas no escriben colores, radios, sombras, tamaños de texto, tipografías ni tamaños de icono: usan siempre un token. Los tokens se definen en un solo sitio: el bloque `@theme` de `src/index.css`. Los espaciados usan la escala de Tailwind, que sale de un único valor: pasos de 4 px.
+*Cómo se comprueba, revisando el código:* en `src/components/` y `src/screens/`:
+- toda clase de color, radio, sombra, tamaño de texto o tipografía usa un nombre definido en `src/index.css`. Las únicas excepciones son `rounded-none` y `rounded-full`, que no son medidas sino «sin redondeo» y «redondo del todo»;
+- no hay colores en hexadecimal;
+- no hay valores entre corchetes, como `max-w-[85%]`;
+- no hay tamaños de icono escritos como número, como `size={22}`.
 
 **2. Las pantallas solo colocan componentes.**
-Una pantalla decide dónde va cada componente (separaciones entre bloques, columnas y anchos), pero no le da estilo. Si a una pantalla le falta una pieza, no se copia a mano: se crea el componente en `src/components/`, con su historia en Storybook.
-*Cómo se comprueba:* en `src/screens/` no aparece ninguna clase de color, borde, radio, sombra, tipografía ni tamaño de texto. Tampoco aparecen piezas HTML que ya existen como componente, como `<button>` o `<input>`.
+Una pantalla decide dónde va cada componente, pero no le da estilo. Si a una pantalla le falta una pieza, no se copia a mano: se crea el componente en `src/components/`, con su historia en Storybook.
+*Cómo se comprueba, revisando el código:* en `src/screens/`:
+- solo hay clases de esta lista cerrada de colocación, también con prefijos de ancho de pantalla como `sm:` o `md:`:
+  - `flex` y `grid` y sus ajustes (`flex-col`, `flex-1`, `shrink-0`, `grid-cols-*`);
+  - alineaciones (`items-*`, `justify-*`);
+  - separaciones (`gap-*`, `p-*`, `m-*`);
+  - tamaños (`w-*`, `h-*`, `min-*`, `max-*`, `size-*`);
+  - desbordamiento (`overflow-*`);
+  - posición (`relative`, `absolute`, `sticky`, `inset-*`);
+  - mostrar u ocultar (`hidden`, `block`);
+- no aparece ningún elemento HTML que ya tenga componente: hoy, `<button>` e `<input>`.
 
-**3. Todo cumple WCAG 2.2 AA.**
-*Cómo se comprueba:*
-- **Contraste:** el texto normal tiene al menos 4,5:1 con su fondo, y el texto grande (24 px, o 18,66 px en negrita) al menos 3:1. Los bordes que sirven para reconocer un control, los iconos que informan y la marca del foco tienen al menos 3:1.
-- **Teclado:** todo se puede usar solo con el teclado, y el foco siempre se ve.
-- **Nombres para lectores de pantalla:** cada campo y cada botón tiene un nombre que pueden leer, aunque no se vea.
-- **Tamaño mínimo:** todo lo que se pulsa mide al menos 24 × 24 px.
-- **Revisión automática:** cada historia de Storybook pasa una revisión automática de accesibilidad sin errores.
+**3. Cada componente cumple los criterios medibles de WCAG 2.2 AA.**
+Son estos cinco:
+- **Contraste del texto (criterio 1.4.3):** al menos 4,5:1 con su fondo, o 3:1 si es texto grande (24 px, o 18,66 px en negrita).
+- **Contraste de lo que no es texto (1.4.11):** al menos 3:1 en los bordes que sirven para reconocer un control, en los iconos que informan y en la marca del foco.
+- **Teclado y foco visible (2.1.1 y 2.4.7):** todo se puede usar solo con el teclado, y el foco siempre se ve.
+- **Nombre para lectores de pantalla (4.1.2):** cada control tiene un nombre que pueden leer, aunque no se vea.
+- **Tamaño mínimo (2.5.8):** todo lo que se pulsa mide al menos 24 × 24 px.
+
+*Cómo se comprueba, mirándolo en Storybook:* en cada historia, en modo claro y en modo oscuro:
+- el panel de accesibilidad muestra 0 problemas. Ese panel revisa solo el contraste del texto, los nombres y los tamaños;
+- el contraste de bordes, iconos y foco se mide a mano con el selector de color del navegador, y da 3:1 o más;
+- al recorrer la historia con el tabulador, se llega a todo y el foco se ve siempre.
 
 **4. Funciona en claro y en oscuro, y en móvil y en ordenador.**
 Cada token de color tiene un valor para el modo claro y otro para el oscuro. Los componentes nunca eligen colores según el modo: el cambio viene de los tokens.
 *Cómo se comprueba:*
-- Cada token de color está definido dos veces, una para cada modo.
-- En `src/components/` no aparece ninguna clase `dark:`.
-- Cada historia se ve bien en los dos modos y a 390 px y 1280 px de ancho, sin desplazamiento lateral.
+- **Revisando el código:**
+  - cada token de color de `src/index.css` tiene un valor para cada modo;
+  - en `src/components/` y `src/screens/` hay 0 clases `dark:`.
+- **Mirándolo en Storybook:** cada historia se revisa en cuatro combinaciones (claro y oscuro, a 390 px y a 1280 px de ancho). En las cuatro:
+  - no hay desplazamiento lateral;
+  - ningún texto queda cortado ni tapado;
+  - se cumple el contraste del principio 3.
 
 **5. Un nombre por idea, en español.**
-Una misma idea se llama igual en todos los componentes: por ejemplo, un solo nombre para «peligro», y no `danger` en uno y `error` en otro. Cada nombre propio está apuntado en un glosario, `docs/glosario.md`, con lo que significa.
-*Cómo se comprueba:* todos los tokens, componentes, opciones y variantes aparecen en el glosario y están en español. Las únicas palabras en inglés son las que vienen de HTML, React, Tailwind o Tabler.
+Cada nombre propio del design system (tokens, componentes, opciones y valores de variante) está en el glosario, `docs/glosario.md`. Allí está en español, con lo que significa y con las palabras que **no** se usan para esa idea. Por ejemplo: «peligro», y no `danger` ni `error`.
+*Cómo se comprueba, revisando el código:* en `src/components/` y `src/screens/`:
+- todos los nombres propios aparecen en el glosario;
+- no aparece ninguna de las palabras que el glosario marca como «no usar»;
+- las únicas palabras que no están en el glosario son las que vienen de HTML, React, Tailwind o Tabler.
+
+### Cómo se comprueba cada principio
+
+| Principio | Cómo se comprueba | Se cumple si… |
+| --- | --- | --- |
+| 1. Todo valor visual sale de un token | Revisando el código | En `src/components/` y `src/screens/` todos los colores, radios, sombras, tamaños de texto y tipografías son tokens de `src/index.css`. No hay hexadecimales, ni valores entre corchetes, ni tamaños de icono escritos como número. |
+| 2. Las pantallas solo colocan componentes | Revisando el código | En `src/screens/` solo hay clases de la lista cerrada de colocación, y ningún `<button>` ni `<input>`. |
+| 3. Cada componente cumple los criterios medibles de WCAG 2.2 AA | Mirándolo en Storybook | En cada historia, en claro y en oscuro: el panel de accesibilidad da 0 problemas, bordes, iconos y foco miden 3:1 o más, y todo se usa con el teclado con el foco visible. |
+| 4. Funciona en claro y en oscuro, y en móvil y en ordenador | Revisando el código y mirándolo en Storybook | En el código, cada token de color tiene dos valores y no hay clases `dark:`. En Storybook, en las cuatro combinaciones no hay desplazamiento lateral ni texto cortado, y se cumple el contraste. |
+| 5. Un nombre por idea, en español | Revisando el código | Todos los nombres propios están en `docs/glosario.md`, y no aparece ninguna palabra marcada como «no usar». |
+
+**Qué hace falta para poder hacer estas comprobaciones.** Hoy el código todavía no cumple los principios: ese es el trabajo que recogen las Consecuencias. Además, algunas comprobaciones necesitan algo que aún no existe:
+
+- **Principios 1 y 4:** los tokens, en el bloque `@theme` de `src/index.css`.
+- **Principios 3 y 4:** añadir a Storybook el panel de accesibilidad (`@storybook/addon-a11y`) y un selector de modo claro y oscuro (`@storybook/addon-themes`). El cambio de ancho de pantalla ya viene incluido.
+- **Principio 5:** el glosario, `docs/glosario.md`.
 
 ## Consecuencias
 
@@ -94,15 +133,15 @@ Una misma idea se llama igual en todos los componentes: por ejemplo, un solo nom
 
 **El trabajo que hay que hacer**
 
-- **Crear los tokens** en el tema de Tailwind, cada color con su valor claro y oscuro. Esto incluye elegir el valor oscuro del color de marca: `teal-700` vale como fondo de un botón con texto blanco (5,4:1), pero como color de texto sobre un fondo oscuro se queda en 3,3–3,8:1, por debajo del 4,5:1 que pide AA.
+- **Crear los tokens** en el bloque `@theme` de `src/index.css`, cada color con su valor claro y oscuro. Esto incluye elegir el valor oscuro del color de marca: `teal-700` vale como fondo de un botón con texto blanco (5,4:1), pero como color de texto sobre un fondo oscuro se queda en 3,3–3,8:1, por debajo del 4,5:1 que pide AA.
 - **Rehacer los cuatro componentes** para que usen los tokens.
 - **Renombrar todo a español:**
   - los componentes, sus opciones y sus variantes, por ejemplo `variant` y `size`;
   - las historias de Storybook y `docs/componentes.md`.
   - Antes hay que decidir cómo se escriben las tildes y la eñe en el código: por ejemplo, `tamaño` o `tamano`.
-- **Escribir el glosario** `docs/glosario.md`.
+- **Escribir el glosario** `docs/glosario.md`, con lo que significa cada nombre y las palabras que no se usan para esa idea.
 - **Corregir lo que hoy no llega a WCAG 2.2 AA.** Por ejemplo, el borde de los campos (`slate-300` sobre blanco) da 1,5:1 y necesita 3:1. Además, Input tiene que permitir ocultar su etiqueta a la vista sin quitársela a los lectores de pantalla, como pide un chat.
-- **Añadir a Storybook una revisión automática de accesibilidad.**
+- **Añadir a Storybook el panel de accesibilidad y un selector de modo claro y oscuro.**
 - **Crear los componentes nuevos:** los gráficos del panel, la burbuja de mensaje y el avatar. Después, rehacer la pantalla del asistente con ellos. Habrá que decidir en otro ADR si los gráficos se dibujan desde cero o con una librería que solo dibuje y use nuestros tokens.
 - **Igualar el color del favicon** con el token de marca.
 - **Añadir estos principios a `AGENTS.md`,** para que cualquier agente los lea antes de cada tarea.
