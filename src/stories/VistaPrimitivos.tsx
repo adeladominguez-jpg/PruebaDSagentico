@@ -7,20 +7,12 @@ import '@fontsource/space-grotesk/600.css'
 import '@fontsource/space-grotesk/700.css'
 import type { CSSProperties, ReactNode } from 'react'
 
-type ValorColor = {
-  colorSpace: 'oklch' | 'srgb'
-  // Tailwind escribe «none» como tono de los grises totalmente neutros.
-  components: (number | 'none')[]
-  alpha?: number
-  hex: string
-}
-type ValorMedida = { value: number; unit: 'px' | 'rem' }
 type Grupo = Record<string, unknown>
 
 // Devuelve los tokens de un grupo (sin $type ni $description), en orden.
 // Los nombres que son números se ordenan por su valor: así «050» va entre «0» y «100»
 // (al leer el archivo, el navegador pondría «050» al final). Los demás, como las
-// tallas de texto o «completo», mantienen el orden del archivo, después de los números.
+// tallas de texto o «full», mantienen el orden del archivo, después de los números.
 function tokensDe<V>(grupo: Grupo): [string, V][] {
   const esNumero = (nombre: string) => /^\d+$/.test(nombre)
   return Object.entries(grupo)
@@ -42,27 +34,14 @@ function descripcion(grupo: Grupo) {
   return typeof grupo.$description === 'string' ? grupo.$description : undefined
 }
 
-function cssColor(v: ValorColor) {
-  const alfa = v.alpha === undefined ? '' : ` / ${v.alpha}`
-  if (v.colorSpace === 'oklch') {
-    const [l, c, h] = v.components
-    const claridad = typeof l === 'number' ? `${+(l * 100).toFixed(2)}%` : l
-    return `oklch(${claridad} ${c} ${h}${alfa})`
-  }
-  const [r, g, b] = v.components.map((c) => (typeof c === 'number' ? Math.round(c * 255) : 0))
-  return `rgb(${r} ${g} ${b}${alfa})`
+// Las medidas vienen como texto: «16px» o «1.5rem».
+function enPx(medida: string) {
+  const numero = parseFloat(medida)
+  return medida.endsWith('rem') ? numero * 16 : numero
 }
 
-function cssMedida(m: ValorMedida) {
-  return `${m.value}${m.unit}`
-}
-
-function enPx(m: ValorMedida) {
-  return m.unit === 'rem' ? m.value * 16 : m.value
-}
-
-function textoMedida(m: ValorMedida) {
-  return m.unit === 'rem' ? `${m.value}rem · ${enPx(m)}px` : `${m.value}px`
+function textoMedida(medida: string) {
+  return medida.endsWith('rem') ? `${medida} · ${enPx(medida)}px` : medida
 }
 
 function cssFamilia(familia: string[]) {
@@ -105,7 +84,7 @@ function Nota({ children }: { children: ReactNode }) {
   return <p style={estilos.nota}>{children}</p>
 }
 
-// Colores: una fila por familia, con su nombre, el valor en OKLCH y en hexadecimal.
+// Colores: una fila por familia, con el nombre de cada tono y su valor.
 export function MuestrasColor({ grupo }: { grupo: Grupo }) {
   return (
     <div>
@@ -120,13 +99,13 @@ export function MuestrasColor({ grupo }: { grupo: Grupo }) {
               gap: 8,
             }}
           >
-            {tokensDe<ValorColor>(tonos).map(([tono, valor]) => (
+            {tokensDe<string>(tonos).map(([tono, valor]) => (
               <figure key={tono} style={{ margin: 0, fontSize: 11 }}>
                 <div
                   style={{
                     height: 56,
                     borderRadius: 8,
-                    background: cssColor(valor),
+                    background: valor,
                     border: estilos.borde,
                   }}
                 />
@@ -134,10 +113,7 @@ export function MuestrasColor({ grupo }: { grupo: Grupo }) {
                   <strong style={{ display: 'block', fontSize: 12 }}>
                     {familia}-{tono}
                   </strong>
-                  <span style={{ display: 'block' }}>{valor.hex}</span>
-                  <span style={{ display: 'block', opacity: 0.7 }}>
-                    {cssColor(valor).replace('oklch', '')}
-                  </span>
+                  <span style={{ display: 'block' }}>{valor}</span>
                 </figcaption>
               </figure>
             ))}
@@ -153,17 +129,12 @@ export function BarrasEspaciado({ grupo }: { grupo: Grupo }) {
   return (
     <div>
       <Nota>{descripcion(grupo)}</Nota>
-      {tokensDe<ValorMedida>(grupo).map(([nombre, valor]) => (
+      {tokensDe<string>(grupo).map(([nombre, valor]) => (
         <div key={nombre} style={estilos.fila}>
-          <span style={estilos.nombre}>espaciado-{nombre}</span>
+          <span style={estilos.nombre}>spacing-{nombre}</span>
           <span style={estilos.valor}>{textoMedida(valor)}</span>
           <div
-            style={{
-              width: cssMedida(valor),
-              height: 16,
-              borderRadius: 3,
-              background: 'currentColor',
-            }}
+            style={{ width: valor, height: 16, borderRadius: 3, background: 'currentColor' }}
           />
         </div>
       ))}
@@ -177,19 +148,19 @@ export function Radios({ grupo }: { grupo: Grupo }) {
     <div>
       <Nota>{descripcion(grupo)}</Nota>
       <div style={estilos.rejilla}>
-        {tokensDe<ValorMedida>(grupo).map(([nombre, valor]) => (
+        {tokensDe<string>(grupo).map(([nombre, valor]) => (
           <div key={nombre} style={estilos.pieza}>
             <div
               style={{
                 width: 72,
                 height: 72,
-                borderRadius: cssMedida(valor),
+                borderRadius: valor,
                 border: '2px solid currentColor',
               }}
             />
-            <strong>radio-{nombre}</strong>
+            <strong>radius-{nombre}</strong>
             <span style={{ opacity: 0.75 }}>
-              {nombre === 'completo' ? 'redondo del todo' : textoMedida(valor)}
+              {nombre === 'full' ? 'redondo del todo' : textoMedida(valor)}
             </span>
           </div>
         ))}
@@ -204,21 +175,21 @@ export function GrosoresBorde({ grupo }: { grupo: Grupo }) {
     <div>
       <Nota>{descripcion(grupo)}</Nota>
       <div style={estilos.rejilla}>
-        {tokensDe<ValorMedida>(grupo).map(([nombre, valor]) => (
+        {tokensDe<string>(grupo).map(([nombre, valor]) => (
           <div key={nombre} style={estilos.pieza}>
             <div
               style={{
                 width: 72,
                 height: 48,
                 borderRadius: 6,
-                border: `${cssMedida(valor)} solid currentColor`,
+                border: `${valor} solid currentColor`,
                 outline:
                   nombre === '0'
                     ? '1px dashed color-mix(in srgb, currentColor 35%, transparent)'
                     : undefined,
               }}
             />
-            <strong>grosor-borde-{nombre}</strong>
+            <strong>border-width-{nombre}</strong>
             <span style={{ opacity: 0.75 }}>{textoMedida(valor)}</span>
           </div>
         ))}
@@ -239,7 +210,7 @@ export function FamiliasTipograficas({ grupo }: { grupo: Grupo }) {
           </div>
           <div style={{ marginTop: 4, fontSize: 12 }}>
             <strong style={{ fontFamily: 'ui-monospace, Menlo, monospace' }}>
-              familia-tipografica-{nombre}
+              font-family-{nombre}
             </strong>
             <span style={{ opacity: 0.75 }}> · {familia.join(', ')}</span>
           </div>
@@ -254,14 +225,14 @@ export function TamanosTexto({ grupo, familia }: { grupo: Grupo; familia: string
   return (
     <div>
       <Nota>{descripcion(grupo)}</Nota>
-      {tokensDe<ValorMedida>(grupo).map(([nombre, valor]) => (
+      {tokensDe<string>(grupo).map(([nombre, valor]) => (
         <div key={nombre} style={{ ...estilos.fila, alignItems: 'baseline' }}>
-          <span style={estilos.nombre}>tamano-texto-{nombre}</span>
+          <span style={estilos.nombre}>font-size-{nombre}</span>
           <span style={estilos.valor}>{textoMedida(valor)}</span>
           <span
             style={{
               fontFamily: cssFamilia(familia),
-              fontSize: cssMedida(valor),
+              fontSize: valor,
               whiteSpace: 'nowrap',
               lineHeight: 1.2,
             }}
@@ -281,10 +252,8 @@ export function PesosTexto({ grupo, familia }: { grupo: Grupo; familia: string[]
       <Nota>{descripcion(grupo)}</Nota>
       {tokensDe<number>(grupo).map(([nombre, valor]) => (
         <div key={nombre} style={{ ...estilos.fila, alignItems: 'baseline' }}>
-          <span style={estilos.nombre}>peso-texto-{nombre}</span>
-          <span
-            style={{ fontFamily: cssFamilia(familia), fontSize: 24, fontWeight: valor }}
-          >
+          <span style={estilos.nombre}>font-weight-{nombre}</span>
+          <span style={{ fontFamily: cssFamilia(familia), fontSize: 24, fontWeight: valor }}>
             Faro te acompaña
           </span>
         </div>
@@ -300,21 +269,24 @@ export function Interlineados({ grupo, familia }: { grupo: Grupo; familia: strin
     <div>
       <Nota>{descripcion(grupo)}</Nota>
       <div style={estilos.rejilla}>
-        {tokensDe<ValorMedida>(grupo).map(([nombre, valor]) => (
-          <div key={nombre} style={{ ...estilos.pieza, alignItems: 'flex-start', textAlign: 'left' }}>
+        {tokensDe<string>(grupo).map(([nombre, valor]) => (
+          <div
+            key={nombre}
+            style={{ ...estilos.pieza, alignItems: 'flex-start', textAlign: 'left' }}
+          >
             <p
               style={{
                 margin: 0,
                 width: 150,
                 fontFamily: cssFamilia(familia),
                 fontSize: 14,
-                lineHeight: cssMedida(valor),
-                backgroundImage: `repeating-linear-gradient(to bottom, color-mix(in srgb, currentColor 8%, transparent) 0 ${cssMedida(valor)}, transparent ${cssMedida(valor)} calc(2 * ${cssMedida(valor)}))`,
+                lineHeight: valor,
+                backgroundImage: `repeating-linear-gradient(to bottom, color-mix(in srgb, currentColor 8%, transparent) 0 ${valor}, transparent ${valor} calc(2 * ${valor}))`,
               }}
             >
               Toma una pastilla cada ocho horas.
             </p>
-            <strong>interlineado-{nombre}</strong>
+            <strong>line-height-{nombre}</strong>
             <span style={{ opacity: 0.75 }}>{textoMedida(valor)}</span>
           </div>
         ))}
@@ -327,25 +299,19 @@ export function Interlineados({ grupo, familia }: { grupo: Grupo; familia: strin
 // Para que se vea cada pieza, las otras dos se fijan en un valor medio.
 export function PiezasSombra({ grupo }: { grupo: Grupo }) {
   const piezas = Object.fromEntries(subgrupos(grupo))
-  const desplazamiento = tokensDe<ValorMedida>(piezas.desplazamiento)
-  const desenfoque = tokensDe<ValorMedida>(piezas.desenfoque)
-  const color = tokensDe<ValorColor>(piezas.color)
+  const offset = tokensDe<string>(piezas.offset)
+  const blur = tokensDe<string>(piezas.blur)
+  const color = tokensDe<string>(piezas.color)
   const fijo = {
-    desplazamiento: cssMedida(desplazamiento.find(([n]) => n === '400')![1]),
-    desenfoque: cssMedida(desenfoque.find(([n]) => n === '800')![1]),
-    color: cssColor(color.find(([n]) => n === '25')![1]),
+    offset: offset.find(([n]) => n === '400')![1],
+    blur: blur.find(([n]) => n === '800')![1],
+    color: color.find(([n]) => n === '25')![1],
   }
 
   const muestra = (sombra: string, nombre: string, detalle: string) => (
     <div key={nombre} style={estilos.pieza}>
       <div
-        style={{
-          width: 88,
-          height: 56,
-          borderRadius: 8,
-          background: 'Canvas',
-          boxShadow: sombra,
-        }}
+        style={{ width: 88, height: 56, borderRadius: 8, background: 'Canvas', boxShadow: sombra }}
       />
       <strong>{nombre}</strong>
       <span style={{ opacity: 0.75 }}>{detalle}</span>
@@ -356,33 +322,33 @@ export function PiezasSombra({ grupo }: { grupo: Grupo }) {
     <div>
       <Nota>{descripcion(grupo)}</Nota>
       <h3 style={{ fontSize: 15, margin: '8px 0 4px' }}>Desplazamiento</h3>
-      <Nota>{descripcion(piezas.desplazamiento)} Muestra con desenfoque 800 y color 25.</Nota>
+      <Nota>{descripcion(piezas.offset)} Muestra con blur 800 y color 25.</Nota>
       <div style={{ ...estilos.rejilla, marginBottom: 24 }}>
-        {desplazamiento.map(([n, v]) =>
-          muestra(`0 ${cssMedida(v)} ${fijo.desenfoque} ${fijo.color}`, `sombra-desplazamiento-${n}`, textoMedida(v)),
+        {offset.map(([n, v]) =>
+          muestra(`0 ${v} ${fijo.blur} ${fijo.color}`, `shadow-offset-${n}`, textoMedida(v)),
         )}
       </div>
-      <h3 style={{ fontSize: 15, margin: '8px 0 4px' }}>Desenfoque</h3>
-      <Nota>{descripcion(piezas.desenfoque)} Muestra con desplazamiento 400 y color 25.</Nota>
+      <h3 style={{ fontSize: 15, margin: '8px 0 4px' }}>Difuminado</h3>
+      <Nota>{descripcion(piezas.blur)} Muestra con offset 400 y color 25.</Nota>
       <div style={{ ...estilos.rejilla, marginBottom: 24 }}>
-        {desenfoque.map(([n, v]) =>
-          muestra(`0 ${fijo.desplazamiento} ${cssMedida(v)} ${fijo.color}`, `sombra-desenfoque-${n}`, textoMedida(v)),
+        {blur.map(([n, v]) =>
+          muestra(`0 ${fijo.offset} ${v} ${fijo.color}`, `shadow-blur-${n}`, textoMedida(v)),
         )}
       </div>
       <h3 style={{ fontSize: 15, margin: '8px 0 4px' }}>Color</h3>
-      <Nota>{descripcion(piezas.color)} Muestra con desplazamiento 400 y desenfoque 800.</Nota>
+      <Nota>{descripcion(piezas.color)} Muestra con offset 400 y blur 800.</Nota>
       <div style={estilos.rejilla}>
         {color.map(([n, v]) =>
-          muestra(`0 ${fijo.desplazamiento} ${fijo.desenfoque} ${cssColor(v)}`, `sombra-color-${n}`, `negro al ${n} %`),
+          muestra(`0 ${fijo.offset} ${fijo.blur} ${v}`, `shadow-color-${n}`, `negro al ${n} %`),
         )}
       </div>
     </div>
   )
 }
 
-// Puntos de corte: barras proporcionales al ancho de pantalla.
+// Breakpoints: barras proporcionales al ancho de pantalla.
 export function PuntosCorte({ grupo }: { grupo: Grupo }) {
-  const puntos = tokensDe<ValorMedida>(grupo)
+  const puntos = tokensDe<string>(grupo)
   const mayor = Math.max(...puntos.map(([, v]) => enPx(v)))
   const tailwind: Record<string, string> = { '100': 'sm', '200': 'md', '300': 'lg', '400': 'xl', '500': '2xl' }
   return (
@@ -390,7 +356,7 @@ export function PuntosCorte({ grupo }: { grupo: Grupo }) {
       <Nota>{descripcion(grupo)}</Nota>
       {puntos.map(([nombre, valor]) => (
         <div key={nombre} style={estilos.fila}>
-          <span style={estilos.nombre}>punto-corte-{nombre}</span>
+          <span style={estilos.nombre}>breakpoint-{nombre}</span>
           <span style={estilos.valor}>
             {textoMedida(valor)} · {tailwind[nombre]} en Tailwind
           </span>

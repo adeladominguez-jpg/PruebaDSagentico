@@ -35,4 +35,3 @@ Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por arch
 ADR del design system:
 
 - [ADR-001 · Alcance y principios](docs/adr/001-alcance.md): qué entra en el design system y sus cinco principios comprobables.
-- [ADR-002 · Tokens: nombres y marca](docs/adr/002-tokens.md) (propuesto): nombres de los tokens en español sin tildes ni eñe, la marca nueva y a qué tokens se aplica el modo oscuro.

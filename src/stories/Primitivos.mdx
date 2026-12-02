@@ -25,45 +25,45 @@ Valores en bruto del design system, sin significado: la capa de primitivos de `t
 
 ## Espaciado
 
-<BarrasEspaciado grupo={tokens.espaciado} />
+<BarrasEspaciado grupo={tokens.spacing} />
 
 ## Radio
 
-<Radios grupo={tokens.radio} />
+<Radios grupo={tokens.radius} />
 
 ## Familia tipográfica
 
-<FamiliasTipograficas grupo={tokens['familia-tipografica']} />
+<FamiliasTipograficas grupo={tokens['font-family']} />
 
 ## Tamaño de texto
 
 <TamanosTexto
-  grupo={tokens['tamano-texto']}
-  familia={tokens['familia-tipografica'].sans.$value}
+  grupo={tokens['font-size']}
+  familia={tokens['font-family'].sans.$value}
 />
 
 ## Peso de texto
 
 <PesosTexto
-  grupo={tokens['peso-texto']}
-  familia={tokens['familia-tipografica'].sans.$value}
+  grupo={tokens['font-weight']}
+  familia={tokens['font-family'].sans.$value}
 />
 
 ## Interlineado
 
 <Interlineados
-  grupo={tokens.interlineado}
-  familia={tokens['familia-tipografica'].sans.$value}
+  grupo={tokens['line-height']}
+  familia={tokens['font-family'].sans.$value}
 />
 
 ## Grosor de borde
 
-<GrosoresBorde grupo={tokens['grosor-borde']} />
+<GrosoresBorde grupo={tokens['border-width']} />
 
 ## Sombra
 
-<PiezasSombra grupo={tokens.sombra} />
+<PiezasSombra grupo={tokens.shadow} />
 
-## Punto de corte
+## Breakpoint
 
-<PuntosCorte grupo={tokens['punto-corte']} />
+<PuntosCorte grupo={tokens.breakpoint} />

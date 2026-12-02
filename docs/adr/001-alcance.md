@@ -9,8 +9,6 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 **Aceptado** el 2 de diciembre de 2026, después de revisar que cada uno de sus cinco principios se puede comprobar. Se propuso el 18 de noviembre de 2026.
 
-El [ADR-002](002-tokens.md) (propuesto) cambia dos partes de este ADR: a qué tokens se aplica el modo oscuro (principio 4) y la marca.
-
 Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
 
 ## Contexto
@@ -33,10 +31,11 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 **Qué es el design system:** el conjunto de valores con nombre propio (los *tokens*), componentes y reglas con que se construyen todas las pantallas web de Faro.
 
 - **Tecnología:** React con TypeScript sobre Vite, componentes propios hechos desde cero, Tailwind para los estilos y Tabler Icons para los iconos. No se usan librerías de componentes.
-- **Tokens:** se definen en `tokens/tokens.json`, en el formato estándar DTCG, y de ahí pasan al tema de Tailwind para que se usen como clases normales (por ejemplo, un token de color `principal` se usa como `bg-principal`). Hay tokens de color, espaciado, radio, tipografía, sombra y tamaño de icono.
+- **Tokens:** se definen en `tokens/tokens.json`, en el formato estándar DTCG, y de ahí pasan al tema de Tailwind para que se usen como clases normales (por ejemplo, un token de color `primary` se usa como `bg-primary`). Los primitivos siguen las escalas de Tailwind: color, espaciado, radios, tipografía, bordes, sombras y breakpoints.
 - **Marca:**
-  - El color principal es el verde azulado `teal-700` de Tailwind (`#00786f`).
-  - La tipografía es la del sistema de cada dispositivo, la que Tailwind trae por defecto: San Francisco en Apple, Segoe UI en Windows y Roboto en Android.
+  - El color principal es `#79DF88` (`color.brand.400` en `tokens/tokens.json`), con su escala de 50 a 950.
+  - El gris es el `gray` de Tailwind.
+  - La tipografía es **Space Grotesk** (`font-family.sans`), con la del sistema de respaldo. Se sirve desde el propio proyecto, sin pedirla a servidores externos.
 - **Entra en la primera versión:**
   - los tokens;
   - los componentes base: botón, campo de texto, tarjeta y etiqueta;
@@ -49,8 +48,8 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
   - la lógica de la app: datos, cuentas y el agente de IA;
   - los textos de cada pantalla.
 - **Accesibilidad:** el nivel de referencia es el **AA de las pautas WCAG 2.2**. El principio 3 dice qué se comprueba en cada componente.
-- **Idioma:** todos los nombres propios del design system van en **español**: tokens, componentes, opciones (props), variantes y archivos.
-  - Quedan en inglés solo los nombres que vienen de fuera y no se pueden cambiar: las opciones de HTML y React (`onClick`, `disabled`, `className`…), las clases de Tailwind y los nombres de los iconos de Tabler (`IconPill`…).
+- **Idioma:** los nombres propios del design system van en **inglés**, como en las clases: tokens, componentes, opciones (props) y valores de variante. Los textos que se ven en la app, la documentación, los commits y las PR van en español.
+  - Los archivos de pantallas y páginas de Storybook pueden llamarse en español, como `src/screens/antes.tsx` o `src/stories/Primitivos.mdx`.
 
 ### Principios
 
@@ -91,22 +90,22 @@ Son estos cinco:
 - al recorrer la historia con el tabulador, se llega a todo y el foco se ve siempre.
 
 **4. Funciona en claro y en oscuro, y en móvil y en ordenador.**
-Cada token de color tiene un valor para el modo claro y otro para el oscuro. Los componentes nunca eligen colores según el modo: el cambio viene de los tokens.
+Cada token de color con significado (fondo, texto, borde…) tiene un valor para el modo claro y otro para el oscuro. Los primitivos de `tokens/tokens.json` son valores fijos y no cambian con el modo: lo que cambia es a qué primitivo apunta cada token con significado. Los componentes nunca eligen colores según el modo: el cambio viene de los tokens.
 *Cómo se comprueba:*
 - **Revisando el código:**
-  - cada token de color de `src/index.css` tiene un valor para cada modo;
+  - cada token de color con significado tiene un valor para cada modo;
   - en `src/components/` y `src/screens/` hay 0 clases `dark:`.
 - **Mirándolo en Storybook:** cada historia se revisa en cuatro combinaciones (claro y oscuro, a 390 px y a 1280 px de ancho). En las cuatro:
   - no hay desplazamiento lateral;
   - ningún texto queda cortado ni tapado;
   - se cumple el contraste del principio 3.
 
-**5. Un nombre por idea, en español.**
-Cada nombre propio del design system (tokens, componentes, opciones y valores de variante) está en el glosario, `docs/glosario.md`. Allí está en español, con lo que significa y con las palabras que **no** se usan para esa idea. Por ejemplo: «peligro», y no `danger` ni `error`.
-*Cómo se comprueba, revisando el código:* en `src/components/` y `src/screens/`:
-- todos los nombres propios aparecen en el glosario;
-- no aparece ninguna de las palabras que el glosario marca como «no usar»;
-- las únicas palabras que no están en el glosario son las que vienen de HTML, React, Tailwind o Tabler.
+**5. Un nombre por idea, en inglés.**
+Los nombres propios del design system (tokens, componentes, opciones y valores de variante) van en inglés, como en las clases. Una misma idea se llama igual en todos los componentes: por ejemplo, `danger` en todos, y no `danger` en uno y `error` en otro.
+*Cómo se comprueba, revisando el código:*
+- los grupos de `tokens/tokens.json` son solo estos: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`;
+- en `src/components/`, los valores de `variant` y `size` salen de esta lista cerrada: `primary`, `secondary`, `ghost`, `danger`, `neutral`, `info`, `success`, `warning`, `outlined`, `elevated`, `sm`, `md` y `lg`. Para usar uno nuevo, antes se añade a esta lista;
+- en `src/components/` y `src/screens/` no hay nombres propios en español.
 
 ### Cómo se comprueba cada principio
 
@@ -115,14 +114,13 @@ Cada nombre propio del design system (tokens, componentes, opciones y valores de
 | 1. Todo valor visual sale de un token | Revisando el código | En `src/components/` y `src/screens/` todos los colores, radios, sombras, tamaños de texto y tipografías son tokens de `src/index.css`. No hay hexadecimales, ni valores entre corchetes, ni tamaños de icono escritos como número. |
 | 2. Las pantallas solo colocan componentes | Revisando el código | En `src/screens/` solo hay clases de la lista cerrada de colocación, y ningún `<button>` ni `<input>`. |
 | 3. Cada componente cumple los criterios medibles de WCAG 2.2 AA | Mirándolo en Storybook | En cada historia, en claro y en oscuro: el panel de accesibilidad da 0 problemas, bordes, iconos y foco miden 3:1 o más, y todo se usa con el teclado con el foco visible. |
-| 4. Funciona en claro y en oscuro, y en móvil y en ordenador | Revisando el código y mirándolo en Storybook | En el código, cada token de color tiene dos valores y no hay clases `dark:`. En Storybook, en las cuatro combinaciones no hay desplazamiento lateral ni texto cortado, y se cumple el contraste. |
-| 5. Un nombre por idea, en español | Revisando el código | Todos los nombres propios están en `docs/glosario.md`, y no aparece ninguna palabra marcada como «no usar». |
+| 4. Funciona en claro y en oscuro, y en móvil y en ordenador | Revisando el código y mirándolo en Storybook | En el código, cada token de color con significado tiene dos valores y no hay clases `dark:`. En Storybook, en las cuatro combinaciones no hay desplazamiento lateral ni texto cortado, y se cumple el contraste. |
+| 5. Un nombre por idea, en inglés | Revisando el código | Los grupos de `tokens/tokens.json` y los valores de `variant` y `size` salen de sus listas cerradas, y no hay nombres propios en español. |
 
 **Qué hace falta para poder hacer estas comprobaciones.** Hoy el código todavía no cumple los principios: ese es el trabajo que recogen las Consecuencias. Además, algunas comprobaciones necesitan algo que aún no existe:
 
 - **Principios 1 y 4:** los tokens en `tokens/tokens.json` y el bloque `@theme` de `src/index.css` generado a partir de ese archivo.
 - **Principios 3 y 4:** añadir a Storybook el panel de accesibilidad (`@storybook/addon-a11y`) y un selector de modo claro y oscuro (`@storybook/addon-themes`). El cambio de ancho de pantalla ya viene incluido.
-- **Principio 5:** el glosario, `docs/glosario.md`.
 
 ## Consecuencias
 
@@ -135,20 +133,17 @@ Cada nombre propio del design system (tokens, componentes, opciones y valores de
 
 **El trabajo que hay que hacer**
 
-- **Crear los tokens** en `tokens/tokens.json`, cada color con su valor claro y oscuro, y **generar a partir de ese archivo el bloque `@theme`** de `src/index.css`. Esto incluye elegir el valor oscuro del color de marca: `teal-700` vale como fondo de un botón con texto blanco (5,4:1), pero como color de texto sobre un fondo oscuro se queda en 3,3–3,8:1, por debajo del 4,5:1 que pide AA.
+- **Crear los tokens con significado** en `tokens/tokens.json`, cada color con su valor claro y oscuro (los primitivos ya están), y **generar a partir de ese archivo el bloque `@theme`** de `src/index.css`.
+- **Tener en cuenta el contraste de la marca:** `#79DF88` es un verde claro. Con texto blanco encima da 1,65:1. Para texto blanco hace falta `brand.700` o un tono más oscuro (4,82:1), y sobre `brand.400` el texto tiene que ser oscuro (12,2:1 con `gray.950`).
 - **Rehacer los cuatro componentes** para que usen los tokens.
-- **Renombrar todo a español:**
-  - los componentes, sus opciones y sus variantes, por ejemplo `variant` y `size`;
-  - las historias de Storybook y `docs/componentes.md`.
-  - Antes hay que decidir cómo se escriben las tildes y la eñe en el código: por ejemplo, `tamaño` o `tamano`.
-- **Escribir el glosario** `docs/glosario.md`, con lo que significa cada nombre y las palabras que no se usan para esa idea.
 - **Corregir lo que hoy no llega a WCAG 2.2 AA.** Por ejemplo, el borde de los campos (`slate-300` sobre blanco) da 1,5:1 y necesita 3:1. Además, Input tiene que permitir ocultar su etiqueta a la vista sin quitársela a los lectores de pantalla, como pide un chat.
 - **Añadir a Storybook el panel de accesibilidad y un selector de modo claro y oscuro.**
 - **Crear los componentes nuevos:** los gráficos del panel, la burbuja de mensaje y el avatar. Después, rehacer la pantalla del asistente con ellos. Habrá que decidir en otro ADR si los gráficos se dibujan desde cero o con una librería que solo dibuje y use nuestros tokens.
+- **Cargar Space Grotesk en la app** cuando se conecten los tokens. Hoy solo se carga en la página de primitivos de Storybook.
 - **Igualar el color del favicon** con el token de marca.
 - **Añadir estos principios a `AGENTS.md`,** para que cualquier agente los lea antes de cada tarea.
 
 **Lo que no cambia**
 
-- Las opciones que vienen de HTML y React, las clases de Tailwind y los nombres de los iconos de Tabler siguen en inglés, así que la mezcla de idiomas no desaparece del todo: la regla se aplica a nuestros nombres.
+- Los textos que se ven en la app, la documentación, los commits y las PR siguen en español.
 - La rama `antes` no se toca: es la referencia para comparar en los evals de la clase 15.
