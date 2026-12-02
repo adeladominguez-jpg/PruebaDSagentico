@@ -1,0 +1,676 @@
+{
+  "semantic.color.background.neutral": [
+    "bg-background-neutral"
+  ],
+  "semantic.color.background.neutral.subtle": [
+    "bg-background-neutral-subtle"
+  ],
+  "semantic.color.background.neutral.strong": [
+    "bg-background-neutral-strong"
+  ],
+  "semantic.color.background.neutral.inverted": [
+    "bg-background-neutral-inverted"
+  ],
+  "semantic.color.background.neutral.hover": [
+    "bg-background-neutral-hover"
+  ],
+  "semantic.color.background.neutral.pressed": [
+    "bg-background-neutral-pressed"
+  ],
+  "semantic.color.background.neutral.disabled": [
+    "bg-background-neutral-disabled"
+  ],
+  "semantic.color.background.brand": [
+    "bg-background-brand"
+  ],
+  "semantic.color.background.brand.subtle": [
+    "bg-background-brand-subtle"
+  ],
+  "semantic.color.background.brand.hover": [
+    "bg-background-brand-hover"
+  ],
+  "semantic.color.background.brand.pressed": [
+    "bg-background-brand-pressed"
+  ],
+  "semantic.color.background.info": [
+    "bg-background-info"
+  ],
+  "semantic.color.background.info.subtle": [
+    "bg-background-info-subtle"
+  ],
+  "semantic.color.background.success": [
+    "bg-background-success"
+  ],
+  "semantic.color.background.success.subtle": [
+    "bg-background-success-subtle"
+  ],
+  "semantic.color.background.warning": [
+    "bg-background-warning"
+  ],
+  "semantic.color.background.warning.subtle": [
+    "bg-background-warning-subtle"
+  ],
+  "semantic.color.background.danger": [
+    "bg-background-danger"
+  ],
+  "semantic.color.background.danger.subtle": [
+    "bg-background-danger-subtle"
+  ],
+  "semantic.color.background.danger.hover": [
+    "bg-background-danger-hover"
+  ],
+  "semantic.color.background.danger.pressed": [
+    "bg-background-danger-pressed"
+  ],
+  "semantic.color.text.neutral": [
+    "text-text-neutral"
+  ],
+  "semantic.color.text.neutral.subtle": [
+    "text-text-neutral-subtle"
+  ],
+  "semantic.color.text.neutral.inverted": [
+    "text-text-neutral-inverted"
+  ],
+  "semantic.color.text.neutral.disabled": [
+    "text-text-neutral-disabled"
+  ],
+  "semantic.color.text.brand": [
+    "text-text-brand"
+  ],
+  "semantic.color.text.brand.inverted": [
+    "text-text-brand-inverted"
+  ],
+  "semantic.color.text.info": [
+    "text-text-info"
+  ],
+  "semantic.color.text.info.inverted": [
+    "text-text-info-inverted"
+  ],
+  "semantic.color.text.success": [
+    "text-text-success"
+  ],
+  "semantic.color.text.success.inverted": [
+    "text-text-success-inverted"
+  ],
+  "semantic.color.text.warning": [
+    "text-text-warning"
+  ],
+  "semantic.color.text.warning.inverted": [
+    "text-text-warning-inverted"
+  ],
+  "semantic.color.text.danger": [
+    "text-text-danger"
+  ],
+  "semantic.color.text.danger.inverted": [
+    "text-text-danger-inverted"
+  ],
+  "semantic.color.icon.neutral": [
+    "text-icon-neutral"
+  ],
+  "semantic.color.icon.neutral.subtle": [
+    "text-icon-neutral-subtle"
+  ],
+  "semantic.color.icon.neutral.inverted": [
+    "text-icon-neutral-inverted"
+  ],
+  "semantic.color.icon.neutral.disabled": [
+    "text-icon-neutral-disabled"
+  ],
+  "semantic.color.icon.brand": [
+    "text-icon-brand"
+  ],
+  "semantic.color.icon.brand.inverted": [
+    "text-icon-brand-inverted"
+  ],
+  "semantic.color.icon.info": [
+    "text-icon-info"
+  ],
+  "semantic.color.icon.info.inverted": [
+    "text-icon-info-inverted"
+  ],
+  "semantic.color.icon.success": [
+    "text-icon-success"
+  ],
+  "semantic.color.icon.success.inverted": [
+    "text-icon-success-inverted"
+  ],
+  "semantic.color.icon.warning": [
+    "text-icon-warning"
+  ],
+  "semantic.color.icon.warning.inverted": [
+    "text-icon-warning-inverted"
+  ],
+  "semantic.color.icon.danger": [
+    "text-icon-danger"
+  ],
+  "semantic.color.icon.danger.inverted": [
+    "text-icon-danger-inverted"
+  ],
+  "semantic.color.border.neutral": [
+    "border-border-neutral",
+    "outline-border-neutral"
+  ],
+  "semantic.color.border.neutral.strong": [
+    "border-border-neutral-strong",
+    "outline-border-neutral-strong"
+  ],
+  "semantic.color.border.brand": [
+    "border-border-brand",
+    "outline-border-brand"
+  ],
+  "semantic.color.border.info": [
+    "border-border-info",
+    "outline-border-info"
+  ],
+  "semantic.color.border.success": [
+    "border-border-success",
+    "outline-border-success"
+  ],
+  "semantic.color.border.warning": [
+    "border-border-warning",
+    "outline-border-warning"
+  ],
+  "semantic.color.border.danger": [
+    "border-border-danger",
+    "outline-border-danger"
+  ],
+  "semantic.color.border.focus": [
+    "border-border-focus",
+    "outline-border-focus"
+  ],
+  "semantic.typography.display.font-size": [
+    "text-display"
+  ],
+  "semantic.typography.display.line-height": [
+    "leading-display"
+  ],
+  "semantic.typography.display.font-weight": [
+    "font-display"
+  ],
+  "semantic.typography.heading.font-size": [
+    "text-heading"
+  ],
+  "semantic.typography.heading.line-height": [
+    "leading-heading"
+  ],
+  "semantic.typography.heading.font-weight": [
+    "font-heading"
+  ],
+  "semantic.typography.title.font-size": [
+    "text-title"
+  ],
+  "semantic.typography.title.line-height": [
+    "leading-title"
+  ],
+  "semantic.typography.title.font-weight": [
+    "font-title"
+  ],
+  "semantic.typography.body.font-size": [
+    "text-body"
+  ],
+  "semantic.typography.body.line-height": [
+    "leading-body"
+  ],
+  "semantic.typography.body.font-weight": [
+    "font-body"
+  ],
+  "semantic.typography.label.font-size": [
+    "text-label"
+  ],
+  "semantic.typography.label.line-height": [
+    "leading-label"
+  ],
+  "semantic.typography.label.font-weight": [
+    "font-label"
+  ],
+  "semantic.typography.caption.font-size": [
+    "text-caption"
+  ],
+  "semantic.typography.caption.line-height": [
+    "leading-caption"
+  ],
+  "semantic.typography.caption.font-weight": [
+    "font-caption"
+  ],
+  "semantic.space.none": [
+    "p-space-none",
+    "gap-space-none"
+  ],
+  "semantic.space.2xs": [
+    "p-space-2xs",
+    "gap-space-2xs"
+  ],
+  "semantic.space.xs": [
+    "p-space-xs",
+    "gap-space-xs"
+  ],
+  "semantic.space.sm": [
+    "p-space-sm",
+    "gap-space-sm"
+  ],
+  "semantic.space.md": [
+    "p-space-md",
+    "gap-space-md"
+  ],
+  "semantic.space.lg": [
+    "p-space-lg",
+    "gap-space-lg"
+  ],
+  "semantic.space.xl": [
+    "p-space-xl",
+    "gap-space-xl"
+  ],
+  "semantic.space.2xl": [
+    "p-space-2xl",
+    "gap-space-2xl"
+  ],
+  "semantic.space.3xl": [
+    "p-space-3xl",
+    "gap-space-3xl"
+  ],
+  "semantic.space.4xl": [
+    "p-space-4xl",
+    "gap-space-4xl"
+  ],
+  "semantic.radius.none": [
+    "rounded-radius-none"
+  ],
+  "semantic.radius.sm": [
+    "rounded-radius-sm"
+  ],
+  "semantic.radius.md": [
+    "rounded-radius-md"
+  ],
+  "semantic.radius.lg": [
+    "rounded-radius-lg"
+  ],
+  "semantic.radius.xl": [
+    "rounded-radius-xl"
+  ],
+  "semantic.radius.full": [
+    "rounded-radius-full"
+  ],
+  "semantic.border-width.default": [
+    "border-width-default",
+    "outline-width-default"
+  ],
+  "semantic.border-width.strong": [
+    "border-width-strong",
+    "outline-width-strong"
+  ],
+  "semantic.border-width.focus": [
+    "border-width-focus",
+    "outline-width-focus"
+  ],
+  "semantic.elevation.sm": [
+    "shadow-elevation-sm"
+  ],
+  "semantic.elevation.md": [
+    "shadow-elevation-md"
+  ],
+  "semantic.elevation.lg": [
+    "shadow-elevation-lg"
+  ],
+  "component.button.background.brand": [
+    "bg-button-background-brand"
+  ],
+  "component.button.background.brand.hover": [
+    "bg-button-background-brand-hover"
+  ],
+  "component.button.background.brand.pressed": [
+    "bg-button-background-brand-pressed"
+  ],
+  "component.button.background.neutral": [
+    "bg-button-background-neutral"
+  ],
+  "component.button.background.neutral.hover": [
+    "bg-button-background-neutral-hover"
+  ],
+  "component.button.background.neutral.pressed": [
+    "bg-button-background-neutral-pressed"
+  ],
+  "component.button.background.neutral.disabled": [
+    "bg-button-background-neutral-disabled"
+  ],
+  "component.button.background.danger": [
+    "bg-button-background-danger"
+  ],
+  "component.button.background.danger.hover": [
+    "bg-button-background-danger-hover"
+  ],
+  "component.button.background.danger.pressed": [
+    "bg-button-background-danger-pressed"
+  ],
+  "component.button.text.brand": [
+    "text-button-text-brand"
+  ],
+  "component.button.text.brand.inverted": [
+    "text-button-text-brand-inverted"
+  ],
+  "component.button.text.neutral": [
+    "text-button-text-neutral"
+  ],
+  "component.button.text.neutral.disabled": [
+    "text-button-text-neutral-disabled"
+  ],
+  "component.button.text.danger.inverted": [
+    "text-button-text-danger-inverted"
+  ],
+  "component.button.icon.brand": [
+    "text-button-icon-brand"
+  ],
+  "component.button.icon.brand.inverted": [
+    "text-button-icon-brand-inverted"
+  ],
+  "component.button.icon.neutral": [
+    "text-button-icon-neutral"
+  ],
+  "component.button.icon.neutral.disabled": [
+    "text-button-icon-neutral-disabled"
+  ],
+  "component.button.icon.danger.inverted": [
+    "text-button-icon-danger-inverted"
+  ],
+  "component.button.border.neutral.strong": [
+    "border-button-border-neutral-strong",
+    "outline-button-border-neutral-strong"
+  ],
+  "component.button.border.focus": [
+    "border-button-border-focus",
+    "outline-button-border-focus"
+  ],
+  "component.button.font-size.sm": [
+    "text-button-font-size-sm"
+  ],
+  "component.button.font-size.md": [
+    "text-button-font-size-md"
+  ],
+  "component.button.font-size.lg": [
+    "text-button-font-size-lg"
+  ],
+  "component.button.line-height.sm": [
+    "leading-button-line-height-sm"
+  ],
+  "component.button.line-height.md": [
+    "leading-button-line-height-md"
+  ],
+  "component.button.line-height.lg": [
+    "leading-button-line-height-lg"
+  ],
+  "component.button.font-weight": [
+    "font-button-font-weight"
+  ],
+  "component.button.padding-x.sm": [
+    "px-button-padding-x-sm"
+  ],
+  "component.button.padding-x.md": [
+    "px-button-padding-x-md"
+  ],
+  "component.button.padding-x.lg": [
+    "px-button-padding-x-lg"
+  ],
+  "component.button.gap.sm": [
+    "gap-button-gap-sm"
+  ],
+  "component.button.gap.md": [
+    "gap-button-gap-md"
+  ],
+  "component.button.gap.lg": [
+    "gap-button-gap-lg"
+  ],
+  "component.button.radius": [
+    "rounded-button-radius"
+  ],
+  "component.button.border-width.default": [
+    "border-button-border-width-default",
+    "outline-button-border-width-default"
+  ],
+  "component.button.border-width.focus": [
+    "border-button-border-width-focus",
+    "outline-button-border-width-focus"
+  ],
+  "component.button.focus-offset": [
+    "outline-offset-button-focus-offset"
+  ],
+  "component.input.background.neutral": [
+    "bg-input-background-neutral"
+  ],
+  "component.input.background.neutral.disabled": [
+    "bg-input-background-neutral-disabled"
+  ],
+  "component.input.text.neutral": [
+    "text-input-text-neutral"
+  ],
+  "component.input.text.neutral.subtle": [
+    "text-input-text-neutral-subtle"
+  ],
+  "component.input.text.neutral.disabled": [
+    "text-input-text-neutral-disabled"
+  ],
+  "component.input.text.danger": [
+    "text-input-text-danger"
+  ],
+  "component.input.icon.neutral.subtle": [
+    "text-input-icon-neutral-subtle"
+  ],
+  "component.input.icon.danger": [
+    "text-input-icon-danger"
+  ],
+  "component.input.border.neutral.strong": [
+    "border-input-border-neutral-strong",
+    "outline-input-border-neutral-strong"
+  ],
+  "component.input.border.focus": [
+    "border-input-border-focus",
+    "outline-input-border-focus"
+  ],
+  "component.input.border.danger": [
+    "border-input-border-danger",
+    "outline-input-border-danger"
+  ],
+  "component.input.font-size.label": [
+    "text-input-font-size-label"
+  ],
+  "component.input.font-size.value": [
+    "text-input-font-size-value"
+  ],
+  "component.input.font-size.message": [
+    "text-input-font-size-message"
+  ],
+  "component.input.line-height.label": [
+    "leading-input-line-height-label"
+  ],
+  "component.input.line-height.value": [
+    "leading-input-line-height-value"
+  ],
+  "component.input.line-height.message": [
+    "leading-input-line-height-message"
+  ],
+  "component.input.font-weight.label": [
+    "font-input-font-weight-label"
+  ],
+  "component.input.font-weight.value": [
+    "font-input-font-weight-value"
+  ],
+  "component.input.font-weight.message": [
+    "font-input-font-weight-message"
+  ],
+  "component.input.padding-x.sm": [
+    "px-input-padding-x-sm"
+  ],
+  "component.input.padding-x.md": [
+    "px-input-padding-x-md"
+  ],
+  "component.input.padding-x.lg": [
+    "px-input-padding-x-lg"
+  ],
+  "component.input.gap": [
+    "gap-input-gap"
+  ],
+  "component.input.message-gap": [
+    "gap-input-message-gap"
+  ],
+  "component.input.radius": [
+    "rounded-input-radius"
+  ],
+  "component.input.border-width.default": [
+    "border-input-border-width-default",
+    "outline-input-border-width-default"
+  ],
+  "component.input.border-width.focus": [
+    "border-input-border-width-focus",
+    "outline-input-border-width-focus"
+  ],
+  "component.card.background.neutral": [
+    "bg-card-background-neutral"
+  ],
+  "component.card.background.neutral.subtle": [
+    "bg-card-background-neutral-subtle"
+  ],
+  "component.card.background.brand.subtle": [
+    "bg-card-background-brand-subtle"
+  ],
+  "component.card.text.neutral": [
+    "text-card-text-neutral"
+  ],
+  "component.card.text.neutral.subtle": [
+    "text-card-text-neutral-subtle"
+  ],
+  "component.card.icon.brand": [
+    "text-card-icon-brand"
+  ],
+  "component.card.border.neutral": [
+    "border-card-border-neutral",
+    "outline-card-border-neutral"
+  ],
+  "component.card.font-size.title": [
+    "text-card-font-size-title"
+  ],
+  "component.card.font-size.description": [
+    "text-card-font-size-description"
+  ],
+  "component.card.line-height.title": [
+    "leading-card-line-height-title"
+  ],
+  "component.card.line-height.description": [
+    "leading-card-line-height-description"
+  ],
+  "component.card.font-weight.title": [
+    "font-card-font-weight-title"
+  ],
+  "component.card.font-weight.description": [
+    "font-card-font-weight-description"
+  ],
+  "component.card.padding": [
+    "p-card-padding"
+  ],
+  "component.card.gap": [
+    "gap-card-gap"
+  ],
+  "component.card.header-gap": [
+    "gap-card-header-gap"
+  ],
+  "component.card.text-gap": [
+    "gap-card-text-gap"
+  ],
+  "component.card.footer-gap": [
+    "gap-card-footer-gap"
+  ],
+  "component.card.footer-padding-top": [
+    "pt-card-footer-padding-top"
+  ],
+  "component.card.radius": [
+    "rounded-card-radius"
+  ],
+  "component.card.icon-radius": [
+    "rounded-card-icon-radius"
+  ],
+  "component.card.border-width": [
+    "border-card-border-width",
+    "outline-card-border-width"
+  ],
+  "component.card.shadow": [
+    "shadow-card-shadow"
+  ],
+  "component.badge.background.neutral.subtle": [
+    "bg-badge-background-neutral-subtle"
+  ],
+  "component.badge.background.info.subtle": [
+    "bg-badge-background-info-subtle"
+  ],
+  "component.badge.background.success.subtle": [
+    "bg-badge-background-success-subtle"
+  ],
+  "component.badge.background.warning.subtle": [
+    "bg-badge-background-warning-subtle"
+  ],
+  "component.badge.background.danger.subtle": [
+    "bg-badge-background-danger-subtle"
+  ],
+  "component.badge.text.neutral.subtle": [
+    "text-badge-text-neutral-subtle"
+  ],
+  "component.badge.text.info": [
+    "text-badge-text-info"
+  ],
+  "component.badge.text.success": [
+    "text-badge-text-success"
+  ],
+  "component.badge.text.warning": [
+    "text-badge-text-warning"
+  ],
+  "component.badge.text.danger": [
+    "text-badge-text-danger"
+  ],
+  "component.badge.icon.neutral.subtle": [
+    "text-badge-icon-neutral-subtle"
+  ],
+  "component.badge.icon.info": [
+    "text-badge-icon-info"
+  ],
+  "component.badge.icon.success": [
+    "text-badge-icon-success"
+  ],
+  "component.badge.icon.warning": [
+    "text-badge-icon-warning"
+  ],
+  "component.badge.icon.danger": [
+    "text-badge-icon-danger"
+  ],
+  "component.badge.font-size.sm": [
+    "text-badge-font-size-sm"
+  ],
+  "component.badge.font-size.md": [
+    "text-badge-font-size-md"
+  ],
+  "component.badge.line-height.sm": [
+    "leading-badge-line-height-sm"
+  ],
+  "component.badge.line-height.md": [
+    "leading-badge-line-height-md"
+  ],
+  "component.badge.font-weight": [
+    "font-badge-font-weight"
+  ],
+  "component.badge.padding-x.sm": [
+    "px-badge-padding-x-sm"
+  ],
+  "component.badge.padding-x.md": [
+    "px-badge-padding-x-md"
+  ],
+  "component.badge.padding-y.sm": [
+    "py-badge-padding-y-sm"
+  ],
+  "component.badge.padding-y.md": [
+    "py-badge-padding-y-md"
+  ],
+  "component.badge.gap.sm": [
+    "gap-badge-gap-sm"
+  ],
+  "component.badge.gap.md": [
+    "gap-badge-gap-md"
+  ],
+  "component.badge.radius": [
+    "rounded-badge-radius"
+  ]
+}

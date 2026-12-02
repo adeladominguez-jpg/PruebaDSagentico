@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import tokens from '../../tokens/tokens.json'
+import clases from '../styles/token-classes.json'
 import {
   ColoresBorde,
   ColoresFondo,
@@ -18,54 +19,56 @@ import {
 
 Tokens con significado: dicen para qué sirve cada valor. Todos viven en el grupo `semantic` de `tokens/tokens.json` y solo apuntan a primitivos. Cada muestra enseña el nombre del token, el primitivo al que apunta (→) y el valor que resulta. Esta página lee ese archivo, así que si el archivo cambia, la página cambia sola.
 
+Debajo de cada token está su **clase de Tailwind**: la que usan los componentes para aplicarlo, como `bg-background-brand` o `p-space-md`. La lista completa y cómo se forma cada nombre están en `docs/tokens.md`.
+
 De momento, los colores solo tienen el valor del modo claro. Los nombres se muestran sin el prefijo `semantic.`. El valor base de cada grupo, que en el archivo se llama `$root`, se muestra con el nombre del grupo: `color.background.neutral` es `semantic.color.background.neutral.$root`.
 
 ## Color de fondo
 
 Cada fondo, con el texto que lleva encima y su contraste.
 
-<ColoresFondo tokens={tokens} />
+<ColoresFondo tokens={tokens} clases={clases} />
 
 ## Color de texto
 
 Cada texto, sobre el fondo en el que se usa. El mínimo es 4,5:1; el texto desactivado no lo necesita.
 
-<ColoresTexto tokens={tokens} elemento="text" />
+<ColoresTexto tokens={tokens} clases={clases} elemento="text" />
 
 ## Color de icono
 
 Cada icono, sobre el fondo en el que se usa. El mínimo es 3:1.
 
-<ColoresTexto tokens={tokens} elemento="icon" />
+<ColoresTexto tokens={tokens} clases={clases} elemento="icon" />
 
 ## Color de borde
 
 Cada borde, sobre el fondo principal. Los bordes que sirven para reconocer un control piden 3:1. `border.neutral` es decorativo y no lo necesita. `border.focus` se ve como el contorno del elemento activo con el teclado.
 
-<ColoresBorde tokens={tokens} />
+<ColoresBorde tokens={tokens} clases={clases} />
 
 ## Estilos de texto
 
-<EstilosTexto tokens={tokens} />
+<EstilosTexto tokens={tokens} clases={clases} />
 
 ## Espaciado
 
-<Espacios tokens={tokens} />
+<Espacios tokens={tokens} clases={clases} />
 
 ## Radio
 
-<RadiosSemanticos tokens={tokens} />
+<RadiosSemanticos tokens={tokens} clases={clases} />
 
 ## Grosor de borde
 
-<GrosoresSemanticos tokens={tokens} />
+<GrosoresSemanticos tokens={tokens} clases={clases} />
 
 ## Elevación
 
-<Elevaciones tokens={tokens} />
+<Elevaciones tokens={tokens} clases={clases} />
 
 ## Tokens de componente
 
-El valor que usa cada parte de cada componente. Viven en el grupo `component` de `tokens/tokens.json` y solo apuntan a semánticos, nunca a primitivos. Se muestran sin el prefijo `component.`; la columna «Apunta a» enseña el alias tal como está en el archivo.
+El valor que usa cada parte de cada componente. Viven en el grupo `component` de `tokens/tokens.json` y solo apuntan a semánticos, nunca a primitivos. Se muestran sin el prefijo `component.`; la columna «Apunta a» enseña el alias tal como está en el archivo, y «Clase de Tailwind», la clase que usa el componente.
 
-<TokensComponente tokens={tokens} />
+<TokensComponente tokens={tokens} clases={clases} />

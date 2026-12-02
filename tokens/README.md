@@ -109,7 +109,7 @@ Los tokens de componente viven en el grupo `component`, en el mismo orden que lo
   - `component.button.radius` → `{semantic.radius.md}`
   - `component.input.font-size.label` → `{semantic.typography.label.font-size}`
   - `component.card.shadow` → `{semantic.elevation.sm}`
-- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `gap`, `header-gap`, `text-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight` y `shadow`.
+- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `footer-padding-top`, `gap`, `header-gap`, `text-gap`, `footer-gap`, `message-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight` y `shadow`.
 - **Un token por cada parte que tiene color, espaciado, borde, radio, tipografía o sombra,** y por cada variante, talla o estado que cambia algo.
 
 Como en todo el design system, los nombres van en inglés (ADR-001, principio 5), en minúsculas y con guiones entre palabras (`border-width`).
@@ -193,6 +193,18 @@ DTCG es el formato estándar para guardar tokens en un archivo JSON que entiende
 5. **Escribe su `$description`,** en español.
 6. **Comprueba que tiene `$type`,** en su grupo o, si el grupo mezcla tipos, en el propio token.
 7. **Si es un color semántico,** comprueba el contraste con su fondo o su texto: AA de WCAG 2.2, como dice el principio 3 del ADR-001. El texto pide 4,5:1; los iconos y los bordes que informan, 3:1. La página **Fundamentos/Semánticos** de Storybook lo calcula.
+8. **Ejecuta `npm run tokens`** y sube los archivos que cambien en la misma PR que `tokens.json`. Si el token es de un componente y su propiedad es nueva (por ejemplo, `icon-size`), el script avisa de que no sabe qué clase darle: hay que añadir la regla en `scripts/build-tokens.mjs`.
+
+## 5. De `tokens.json` al código
+
+El navegador no lee `tokens.json`. El comando `npm run tokens` (el script `scripts/build-tokens.mjs`) genera a partir de él estos archivos, que no se editan a mano:
+
+- **`src/styles/tokens.css`:** una variable CSS por token, como `--ds-component-button-background-brand`. Los alias apuntan a la variable de su token, así que la cadena componente → semántico → primitivo se mantiene.
+- **`src/styles/theme.css`:** el bloque `@theme` de Tailwind. Convierte cada token semántico y de componente en una clase, como `bg-button-background-brand`.
+- **`src/styles/token-classes.json`:** la clase de cada token, para la página **Fundamentos/Semánticos** de Storybook.
+- **[`docs/tokens.md`](../docs/tokens.md):** la tabla de cada token con su clase, y cómo se forma el nombre de una clase.
+
+Los componentes usan esas clases y nunca un valor de la paleta o de las escalas de Tailwind: `bg-button-background-brand`, y no `bg-teal-700`. Antes de escribir, el script comprueba que ninguna clase nueva se llama igual que una de Tailwind y que no cambia ninguna de sus escalas. Si algo choca, se para y no escribe nada.
 
 ## Cómo se comprueba
 
@@ -202,6 +214,7 @@ Revisando `tokens.json`:
 - **Los primitivos** no tienen ningún alias.
 - **Los semánticos y los de componente** tienen siempre un alias, nunca un valor escrito a mano. En las sombras, lo es cada pieza. El alias apunta a un token que existe, del mismo tipo y del nivel de abajo.
 - **Los tokens semánticos de color** siguen la fórmula, y cada parte sale de su lista cerrada.
+- **Los archivos generados están al día:** `npm run tokens -- --check` lo comprueba sin escribir nada, y da error si alguno no coincide con `tokens.json`.
 
 ## Pendiente
 

@@ -1,0 +1,393 @@
+/*
+ * ARCHIVO GENERADO: no lo edites a mano.
+ * Sale de tokens/tokens.json con «npm run tokens» (scripts/build-tokens.mjs).
+ *
+ * Una variable CSS por token. Los alias apuntan a la variable de su token,
+ * así que la cadena componente → semántico → primitivo se mantiene también
+ * en el navegador: si cambia un primitivo, cambian los tokens que lo usan.
+ */
+
+:root {
+  /* Primitivos */
+  --ds-color-gray-50: #f9fafb;
+  --ds-color-gray-100: #f3f4f6;
+  --ds-color-gray-200: #e5e7eb;
+  --ds-color-gray-300: #d1d5dc;
+  --ds-color-gray-400: #99a1af;
+  --ds-color-gray-500: #6a7282;
+  --ds-color-gray-600: #4a5565;
+  --ds-color-gray-700: #364153;
+  --ds-color-gray-800: #1e2939;
+  --ds-color-gray-900: #101828;
+  --ds-color-gray-950: #030712;
+
+  --ds-color-blue-50: #eff6ff;
+  --ds-color-blue-100: #dbeafe;
+  --ds-color-blue-200: #bedbff;
+  --ds-color-blue-300: #8ec5ff;
+  --ds-color-blue-400: #51a2ff;
+  --ds-color-blue-500: #2b7fff;
+  --ds-color-blue-600: #155dfc;
+  --ds-color-blue-700: #1447e6;
+  --ds-color-blue-800: #193cb8;
+  --ds-color-blue-900: #1c398e;
+  --ds-color-blue-950: #162456;
+
+  --ds-color-red-50: #fef2f2;
+  --ds-color-red-100: #ffe2e2;
+  --ds-color-red-200: #ffc9c9;
+  --ds-color-red-300: #ffa2a2;
+  --ds-color-red-400: #ff6467;
+  --ds-color-red-500: #fb2c36;
+  --ds-color-red-600: #e7000b;
+  --ds-color-red-700: #c10007;
+  --ds-color-red-800: #9f0712;
+  --ds-color-red-900: #82181a;
+  --ds-color-red-950: #460809;
+
+  --ds-color-orange-50: #fff7ed;
+  --ds-color-orange-100: #ffedd4;
+  --ds-color-orange-200: #ffd6a7;
+  --ds-color-orange-300: #ffb86a;
+  --ds-color-orange-400: #ff8904;
+  --ds-color-orange-500: #ff6900;
+  --ds-color-orange-600: #f54900;
+  --ds-color-orange-700: #ca3500;
+  --ds-color-orange-800: #9f2d00;
+  --ds-color-orange-900: #7e2a0c;
+  --ds-color-orange-950: #441306;
+
+  --ds-color-green-50: #f0fdf4;
+  --ds-color-green-100: #dcfce7;
+  --ds-color-green-200: #b9f8cf;
+  --ds-color-green-300: #7bf1a8;
+  --ds-color-green-400: #05df72;
+  --ds-color-green-500: #00c950;
+  --ds-color-green-600: #00a63e;
+  --ds-color-green-700: #008236;
+  --ds-color-green-800: #016630;
+  --ds-color-green-900: #0d542b;
+  --ds-color-green-950: #032e15;
+
+  --ds-color-brand-50: #f4fcf4;
+  --ds-color-brand-100: #e7fbe8;
+  --ds-color-brand-200: #d0f7d3;
+  --ds-color-brand-300: #a9f0b1;
+  --ds-color-brand-400: #79df88;
+  --ds-color-brand-500: #5bc86e;
+  --ds-color-brand-600: #47a558;
+  --ds-color-brand-700: #3a8046;
+  --ds-color-brand-800: #326439;
+  --ds-color-brand-900: #2b5131;
+  --ds-color-brand-950: #142c17;
+
+  --ds-color-white: #ffffff;
+
+  --ds-spacing-0: 0px;
+  --ds-spacing-050: 2px;
+  --ds-spacing-100: 4px;
+  --ds-spacing-150: 6px;
+  --ds-spacing-200: 8px;
+  --ds-spacing-300: 12px;
+  --ds-spacing-400: 16px;
+  --ds-spacing-500: 20px;
+  --ds-spacing-600: 24px;
+  --ds-spacing-800: 32px;
+  --ds-spacing-1000: 40px;
+  --ds-spacing-1200: 48px;
+  --ds-spacing-1600: 64px;
+  --ds-spacing-2000: 80px;
+  --ds-spacing-2400: 96px;
+
+  --ds-radius-0: 0px;
+  --ds-radius-050: 2px;
+  --ds-radius-100: 4px;
+  --ds-radius-150: 6px;
+  --ds-radius-200: 8px;
+  --ds-radius-300: 12px;
+  --ds-radius-400: 16px;
+  --ds-radius-600: 24px;
+  --ds-radius-full: 9999px;
+
+  --ds-border-width-0: 0px;
+  --ds-border-width-1: 1px;
+  --ds-border-width-2: 2px;
+  --ds-border-width-4: 4px;
+  --ds-border-width-8: 8px;
+
+  --ds-font-family-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-base: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-size-xl: 1.25rem;
+  --ds-font-size-2xl: 1.5rem;
+  --ds-font-size-3xl: 1.875rem;
+  --ds-font-size-4xl: 2.25rem;
+  --ds-font-size-5xl: 3rem;
+
+  --ds-font-weight-400: 400;
+  --ds-font-weight-500: 500;
+  --ds-font-weight-600: 600;
+  --ds-font-weight-700: 700;
+
+  --ds-line-height-400: 1rem;
+  --ds-line-height-500: 1.25rem;
+  --ds-line-height-600: 1.5rem;
+  --ds-line-height-700: 1.75rem;
+  --ds-line-height-800: 2rem;
+  --ds-line-height-900: 2.25rem;
+  --ds-line-height-1000: 2.5rem;
+  --ds-line-height-1200: 3rem;
+
+  --ds-shadow-offset-0: 0px;
+  --ds-shadow-offset-100: 1px;
+  --ds-shadow-offset-200: 2px;
+  --ds-shadow-offset-400: 4px;
+  --ds-shadow-offset-800: 8px;
+  --ds-shadow-blur-100: 1px;
+  --ds-shadow-blur-200: 2px;
+  --ds-shadow-blur-400: 4px;
+  --ds-shadow-blur-800: 8px;
+  --ds-shadow-blur-1600: 16px;
+  --ds-shadow-color-5: #0000000d;
+  --ds-shadow-color-10: #0000001a;
+  --ds-shadow-color-25: #00000040;
+
+  --ds-breakpoint-100: 640px;
+  --ds-breakpoint-200: 768px;
+  --ds-breakpoint-300: 1024px;
+  --ds-breakpoint-400: 1280px;
+  --ds-breakpoint-500: 1536px;
+
+  /* Semánticos */
+  --ds-semantic-color-background-neutral: var(--ds-color-white);
+  --ds-semantic-color-background-neutral-subtle: var(--ds-color-gray-100);
+  --ds-semantic-color-background-neutral-strong: var(--ds-color-gray-200);
+  --ds-semantic-color-background-neutral-inverted: var(--ds-color-gray-900);
+  --ds-semantic-color-background-neutral-hover: var(--ds-color-gray-100);
+  --ds-semantic-color-background-neutral-pressed: var(--ds-color-gray-200);
+  --ds-semantic-color-background-neutral-disabled: var(--ds-color-gray-100);
+  --ds-semantic-color-background-brand: var(--ds-color-brand-400);
+  --ds-semantic-color-background-brand-subtle: var(--ds-color-brand-50);
+  --ds-semantic-color-background-brand-hover: var(--ds-color-brand-500);
+  --ds-semantic-color-background-brand-pressed: var(--ds-color-brand-600);
+  --ds-semantic-color-background-info: var(--ds-color-blue-600);
+  --ds-semantic-color-background-info-subtle: var(--ds-color-blue-50);
+  --ds-semantic-color-background-success: var(--ds-color-green-700);
+  --ds-semantic-color-background-success-subtle: var(--ds-color-green-50);
+  --ds-semantic-color-background-warning: var(--ds-color-orange-400);
+  --ds-semantic-color-background-warning-subtle: var(--ds-color-orange-50);
+  --ds-semantic-color-background-danger: var(--ds-color-red-600);
+  --ds-semantic-color-background-danger-subtle: var(--ds-color-red-50);
+  --ds-semantic-color-background-danger-hover: var(--ds-color-red-700);
+  --ds-semantic-color-background-danger-pressed: var(--ds-color-red-800);
+
+  --ds-semantic-color-text-neutral: var(--ds-color-gray-900);
+  --ds-semantic-color-text-neutral-subtle: var(--ds-color-gray-600);
+  --ds-semantic-color-text-neutral-inverted: var(--ds-color-white);
+  --ds-semantic-color-text-neutral-disabled: var(--ds-color-gray-400);
+  --ds-semantic-color-text-brand: var(--ds-color-brand-800);
+  --ds-semantic-color-text-brand-inverted: var(--ds-color-gray-950);
+  --ds-semantic-color-text-info: var(--ds-color-blue-700);
+  --ds-semantic-color-text-info-inverted: var(--ds-color-white);
+  --ds-semantic-color-text-success: var(--ds-color-green-800);
+  --ds-semantic-color-text-success-inverted: var(--ds-color-white);
+  --ds-semantic-color-text-warning: var(--ds-color-orange-800);
+  --ds-semantic-color-text-warning-inverted: var(--ds-color-gray-950);
+  --ds-semantic-color-text-danger: var(--ds-color-red-700);
+  --ds-semantic-color-text-danger-inverted: var(--ds-color-white);
+
+  --ds-semantic-color-icon-neutral: var(--ds-color-gray-700);
+  --ds-semantic-color-icon-neutral-subtle: var(--ds-color-gray-500);
+  --ds-semantic-color-icon-neutral-inverted: var(--ds-color-white);
+  --ds-semantic-color-icon-neutral-disabled: var(--ds-color-gray-300);
+  --ds-semantic-color-icon-brand: var(--ds-color-brand-700);
+  --ds-semantic-color-icon-brand-inverted: var(--ds-color-gray-950);
+  --ds-semantic-color-icon-info: var(--ds-color-blue-600);
+  --ds-semantic-color-icon-info-inverted: var(--ds-color-white);
+  --ds-semantic-color-icon-success: var(--ds-color-green-700);
+  --ds-semantic-color-icon-success-inverted: var(--ds-color-white);
+  --ds-semantic-color-icon-warning: var(--ds-color-orange-600);
+  --ds-semantic-color-icon-warning-inverted: var(--ds-color-gray-950);
+  --ds-semantic-color-icon-danger: var(--ds-color-red-600);
+  --ds-semantic-color-icon-danger-inverted: var(--ds-color-white);
+
+  --ds-semantic-color-border-neutral: var(--ds-color-gray-200);
+  --ds-semantic-color-border-neutral-strong: var(--ds-color-gray-500);
+  --ds-semantic-color-border-brand: var(--ds-color-brand-700);
+  --ds-semantic-color-border-info: var(--ds-color-blue-600);
+  --ds-semantic-color-border-success: var(--ds-color-green-700);
+  --ds-semantic-color-border-warning: var(--ds-color-orange-600);
+  --ds-semantic-color-border-danger: var(--ds-color-red-600);
+  --ds-semantic-color-border-focus: var(--ds-color-brand-700);
+
+  --ds-semantic-typography-display-font-size: var(--ds-font-size-5xl);
+  --ds-semantic-typography-display-line-height: var(--ds-line-height-1200);
+  --ds-semantic-typography-display-font-weight: var(--ds-font-weight-700);
+  --ds-semantic-typography-heading-font-size: var(--ds-font-size-3xl);
+  --ds-semantic-typography-heading-line-height: var(--ds-line-height-900);
+  --ds-semantic-typography-heading-font-weight: var(--ds-font-weight-700);
+  --ds-semantic-typography-title-font-size: var(--ds-font-size-xl);
+  --ds-semantic-typography-title-line-height: var(--ds-line-height-700);
+  --ds-semantic-typography-title-font-weight: var(--ds-font-weight-600);
+  --ds-semantic-typography-body-font-size: var(--ds-font-size-base);
+  --ds-semantic-typography-body-line-height: var(--ds-line-height-600);
+  --ds-semantic-typography-body-font-weight: var(--ds-font-weight-400);
+  --ds-semantic-typography-label-font-size: var(--ds-font-size-sm);
+  --ds-semantic-typography-label-line-height: var(--ds-line-height-500);
+  --ds-semantic-typography-label-font-weight: var(--ds-font-weight-500);
+  --ds-semantic-typography-caption-font-size: var(--ds-font-size-xs);
+  --ds-semantic-typography-caption-line-height: var(--ds-line-height-400);
+  --ds-semantic-typography-caption-font-weight: var(--ds-font-weight-400);
+
+  --ds-semantic-space-none: var(--ds-spacing-0);
+  --ds-semantic-space-2xs: var(--ds-spacing-050);
+  --ds-semantic-space-xs: var(--ds-spacing-100);
+  --ds-semantic-space-sm: var(--ds-spacing-200);
+  --ds-semantic-space-md: var(--ds-spacing-300);
+  --ds-semantic-space-lg: var(--ds-spacing-400);
+  --ds-semantic-space-xl: var(--ds-spacing-600);
+  --ds-semantic-space-2xl: var(--ds-spacing-800);
+  --ds-semantic-space-3xl: var(--ds-spacing-1200);
+  --ds-semantic-space-4xl: var(--ds-spacing-1600);
+
+  --ds-semantic-radius-none: var(--ds-radius-0);
+  --ds-semantic-radius-sm: var(--ds-radius-100);
+  --ds-semantic-radius-md: var(--ds-radius-200);
+  --ds-semantic-radius-lg: var(--ds-radius-300);
+  --ds-semantic-radius-xl: var(--ds-radius-400);
+  --ds-semantic-radius-full: var(--ds-radius-full);
+
+  --ds-semantic-border-width-default: var(--ds-border-width-1);
+  --ds-semantic-border-width-strong: var(--ds-border-width-2);
+  --ds-semantic-border-width-focus: var(--ds-border-width-2);
+
+  --ds-semantic-elevation-sm: var(--ds-shadow-offset-0) var(--ds-shadow-offset-100) var(--ds-shadow-blur-200) var(--ds-shadow-offset-0) var(--ds-shadow-color-10);
+  --ds-semantic-elevation-md: var(--ds-shadow-offset-0) var(--ds-shadow-offset-400) var(--ds-shadow-blur-800) var(--ds-shadow-offset-0) var(--ds-shadow-color-10);
+  --ds-semantic-elevation-lg: var(--ds-shadow-offset-0) var(--ds-shadow-offset-800) var(--ds-shadow-blur-1600) var(--ds-shadow-offset-0) var(--ds-shadow-color-25);
+
+  /* Componentes */
+  --ds-component-button-background-brand: var(--ds-semantic-color-background-brand);
+  --ds-component-button-background-brand-hover: var(--ds-semantic-color-background-brand-hover);
+  --ds-component-button-background-brand-pressed: var(--ds-semantic-color-background-brand-pressed);
+  --ds-component-button-background-neutral: var(--ds-semantic-color-background-neutral);
+  --ds-component-button-background-neutral-hover: var(--ds-semantic-color-background-neutral-hover);
+  --ds-component-button-background-neutral-pressed: var(--ds-semantic-color-background-neutral-pressed);
+  --ds-component-button-background-neutral-disabled: var(--ds-semantic-color-background-neutral-disabled);
+  --ds-component-button-background-danger: var(--ds-semantic-color-background-danger);
+  --ds-component-button-background-danger-hover: var(--ds-semantic-color-background-danger-hover);
+  --ds-component-button-background-danger-pressed: var(--ds-semantic-color-background-danger-pressed);
+  --ds-component-button-text-brand: var(--ds-semantic-color-text-brand);
+  --ds-component-button-text-brand-inverted: var(--ds-semantic-color-text-brand-inverted);
+  --ds-component-button-text-neutral: var(--ds-semantic-color-text-neutral);
+  --ds-component-button-text-neutral-disabled: var(--ds-semantic-color-text-neutral-disabled);
+  --ds-component-button-text-danger-inverted: var(--ds-semantic-color-text-danger-inverted);
+  --ds-component-button-icon-brand: var(--ds-semantic-color-icon-brand);
+  --ds-component-button-icon-brand-inverted: var(--ds-semantic-color-icon-brand-inverted);
+  --ds-component-button-icon-neutral: var(--ds-semantic-color-icon-neutral);
+  --ds-component-button-icon-neutral-disabled: var(--ds-semantic-color-icon-neutral-disabled);
+  --ds-component-button-icon-danger-inverted: var(--ds-semantic-color-icon-danger-inverted);
+  --ds-component-button-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
+  --ds-component-button-border-focus: var(--ds-semantic-color-border-focus);
+  --ds-component-button-font-size-sm: var(--ds-semantic-typography-label-font-size);
+  --ds-component-button-font-size-md: var(--ds-semantic-typography-label-font-size);
+  --ds-component-button-font-size-lg: var(--ds-semantic-typography-body-font-size);
+  --ds-component-button-line-height-sm: var(--ds-semantic-typography-label-line-height);
+  --ds-component-button-line-height-md: var(--ds-semantic-typography-label-line-height);
+  --ds-component-button-line-height-lg: var(--ds-semantic-typography-body-line-height);
+  --ds-component-button-font-weight: var(--ds-semantic-typography-label-font-weight);
+  --ds-component-button-padding-x-sm: var(--ds-semantic-space-md);
+  --ds-component-button-padding-x-md: var(--ds-semantic-space-lg);
+  --ds-component-button-padding-x-lg: var(--ds-semantic-space-xl);
+  --ds-component-button-gap-sm: var(--ds-semantic-space-xs);
+  --ds-component-button-gap-md: var(--ds-semantic-space-sm);
+  --ds-component-button-gap-lg: var(--ds-semantic-space-sm);
+  --ds-component-button-radius: var(--ds-semantic-radius-md);
+  --ds-component-button-border-width-default: var(--ds-semantic-border-width-default);
+  --ds-component-button-border-width-focus: var(--ds-semantic-border-width-focus);
+  --ds-component-button-focus-offset: var(--ds-semantic-space-2xs);
+
+  --ds-component-input-background-neutral: var(--ds-semantic-color-background-neutral);
+  --ds-component-input-background-neutral-disabled: var(--ds-semantic-color-background-neutral-disabled);
+  --ds-component-input-text-neutral: var(--ds-semantic-color-text-neutral);
+  --ds-component-input-text-neutral-subtle: var(--ds-semantic-color-text-neutral-subtle);
+  --ds-component-input-text-neutral-disabled: var(--ds-semantic-color-text-neutral-disabled);
+  --ds-component-input-text-danger: var(--ds-semantic-color-text-danger);
+  --ds-component-input-icon-neutral-subtle: var(--ds-semantic-color-icon-neutral-subtle);
+  --ds-component-input-icon-danger: var(--ds-semantic-color-icon-danger);
+  --ds-component-input-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
+  --ds-component-input-border-focus: var(--ds-semantic-color-border-focus);
+  --ds-component-input-border-danger: var(--ds-semantic-color-border-danger);
+  --ds-component-input-font-size-label: var(--ds-semantic-typography-label-font-size);
+  --ds-component-input-font-size-value: var(--ds-semantic-typography-body-font-size);
+  --ds-component-input-font-size-message: var(--ds-semantic-typography-caption-font-size);
+  --ds-component-input-line-height-label: var(--ds-semantic-typography-label-line-height);
+  --ds-component-input-line-height-value: var(--ds-semantic-typography-body-line-height);
+  --ds-component-input-line-height-message: var(--ds-semantic-typography-caption-line-height);
+  --ds-component-input-font-weight-label: var(--ds-semantic-typography-label-font-weight);
+  --ds-component-input-font-weight-value: var(--ds-semantic-typography-body-font-weight);
+  --ds-component-input-font-weight-message: var(--ds-semantic-typography-caption-font-weight);
+  --ds-component-input-padding-x-sm: var(--ds-semantic-space-sm);
+  --ds-component-input-padding-x-md: var(--ds-semantic-space-md);
+  --ds-component-input-padding-x-lg: var(--ds-semantic-space-lg);
+  --ds-component-input-gap: var(--ds-semantic-space-sm);
+  --ds-component-input-message-gap: var(--ds-semantic-space-xs);
+  --ds-component-input-radius: var(--ds-semantic-radius-md);
+  --ds-component-input-border-width-default: var(--ds-semantic-border-width-default);
+  --ds-component-input-border-width-focus: var(--ds-semantic-border-width-focus);
+
+  --ds-component-card-background-neutral: var(--ds-semantic-color-background-neutral);
+  --ds-component-card-background-neutral-subtle: var(--ds-semantic-color-background-neutral-subtle);
+  --ds-component-card-background-brand-subtle: var(--ds-semantic-color-background-brand-subtle);
+  --ds-component-card-text-neutral: var(--ds-semantic-color-text-neutral);
+  --ds-component-card-text-neutral-subtle: var(--ds-semantic-color-text-neutral-subtle);
+  --ds-component-card-icon-brand: var(--ds-semantic-color-icon-brand);
+  --ds-component-card-border-neutral: var(--ds-semantic-color-border-neutral);
+  --ds-component-card-font-size-title: var(--ds-semantic-typography-title-font-size);
+  --ds-component-card-font-size-description: var(--ds-semantic-typography-body-font-size);
+  --ds-component-card-line-height-title: var(--ds-semantic-typography-title-line-height);
+  --ds-component-card-line-height-description: var(--ds-semantic-typography-body-line-height);
+  --ds-component-card-font-weight-title: var(--ds-semantic-typography-title-font-weight);
+  --ds-component-card-font-weight-description: var(--ds-semantic-typography-body-font-weight);
+  --ds-component-card-padding: var(--ds-semantic-space-xl);
+  --ds-component-card-gap: var(--ds-semantic-space-lg);
+  --ds-component-card-header-gap: var(--ds-semantic-space-md);
+  --ds-component-card-text-gap: var(--ds-semantic-space-xs);
+  --ds-component-card-footer-gap: var(--ds-semantic-space-sm);
+  --ds-component-card-footer-padding-top: var(--ds-semantic-space-lg);
+  --ds-component-card-radius: var(--ds-semantic-radius-lg);
+  --ds-component-card-icon-radius: var(--ds-semantic-radius-md);
+  --ds-component-card-border-width: var(--ds-semantic-border-width-default);
+  --ds-component-card-shadow: var(--ds-semantic-elevation-sm);
+
+  --ds-component-badge-background-neutral-subtle: var(--ds-semantic-color-background-neutral-subtle);
+  --ds-component-badge-background-info-subtle: var(--ds-semantic-color-background-info-subtle);
+  --ds-component-badge-background-success-subtle: var(--ds-semantic-color-background-success-subtle);
+  --ds-component-badge-background-warning-subtle: var(--ds-semantic-color-background-warning-subtle);
+  --ds-component-badge-background-danger-subtle: var(--ds-semantic-color-background-danger-subtle);
+  --ds-component-badge-text-neutral-subtle: var(--ds-semantic-color-text-neutral-subtle);
+  --ds-component-badge-text-info: var(--ds-semantic-color-text-info);
+  --ds-component-badge-text-success: var(--ds-semantic-color-text-success);
+  --ds-component-badge-text-warning: var(--ds-semantic-color-text-warning);
+  --ds-component-badge-text-danger: var(--ds-semantic-color-text-danger);
+  --ds-component-badge-icon-neutral-subtle: var(--ds-semantic-color-icon-neutral-subtle);
+  --ds-component-badge-icon-info: var(--ds-semantic-color-icon-info);
+  --ds-component-badge-icon-success: var(--ds-semantic-color-icon-success);
+  --ds-component-badge-icon-warning: var(--ds-semantic-color-icon-warning);
+  --ds-component-badge-icon-danger: var(--ds-semantic-color-icon-danger);
+  --ds-component-badge-font-size-sm: var(--ds-semantic-typography-caption-font-size);
+  --ds-component-badge-font-size-md: var(--ds-semantic-typography-label-font-size);
+  --ds-component-badge-line-height-sm: var(--ds-semantic-typography-caption-line-height);
+  --ds-component-badge-line-height-md: var(--ds-semantic-typography-label-line-height);
+  --ds-component-badge-font-weight: var(--ds-semantic-typography-label-font-weight);
+  --ds-component-badge-padding-x-sm: var(--ds-semantic-space-sm);
+  --ds-component-badge-padding-x-md: var(--ds-semantic-space-md);
+  --ds-component-badge-padding-y-sm: var(--ds-semantic-space-2xs);
+  --ds-component-badge-padding-y-md: var(--ds-semantic-space-xs);
+  --ds-component-badge-gap-sm: var(--ds-semantic-space-xs);
+  --ds-component-badge-gap-md: var(--ds-semantic-space-xs);
+  --ds-component-badge-radius: var(--ds-semantic-radius-full);
+}

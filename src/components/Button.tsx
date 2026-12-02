@@ -21,21 +21,31 @@ export type ButtonProps = ComponentProps<'button'> & {
   fullWidth?: boolean
 }
 
+// Fondo, texto y borde de cada variante, con sus tokens de componente.
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-teal-700 text-white enabled:hover:bg-teal-800 enabled:active:bg-teal-900 focus-visible:outline-teal-700',
+    'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed',
   secondary:
-    'border border-slate-300 bg-white text-slate-900 enabled:hover:bg-slate-50 enabled:active:bg-slate-100 focus-visible:outline-teal-700',
+    'border-button-border-width-default border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
   ghost:
-    'bg-transparent text-teal-700 enabled:hover:bg-teal-50 enabled:active:bg-teal-100 focus-visible:outline-teal-700',
+    'text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
   danger:
-    'bg-red-700 text-white enabled:hover:bg-red-800 enabled:active:bg-red-900 focus-visible:outline-red-700',
+    'bg-button-background-danger text-button-text-danger-inverted enabled:hover:bg-button-background-danger-hover enabled:active:bg-button-background-danger-pressed',
+}
+
+// Color del icono de cada variante. Con el botón desactivado, el icono también
+// se apaga.
+const iconClasses: Record<ButtonVariant, string> = {
+  primary: 'text-button-icon-brand-inverted',
+  secondary: 'text-button-icon-neutral',
+  ghost: 'text-button-icon-brand',
+  danger: 'text-button-icon-danger-inverted',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-3 text-sm',
-  md: 'h-10 gap-2 px-4 text-sm',
-  lg: 'h-12 gap-2 px-5 text-base',
+  sm: 'h-8 gap-button-gap-sm px-button-padding-x-sm text-button-font-size-sm leading-button-line-height-sm',
+  md: 'h-10 gap-button-gap-md px-button-padding-x-md text-button-font-size-md leading-button-line-height-md',
+  lg: 'h-12 gap-button-gap-lg px-button-padding-x-lg text-button-font-size-lg leading-button-line-height-lg',
 }
 
 // Botón cuadrado, para cuando solo lleva icono.
@@ -65,9 +75,9 @@ export function Button({
   const iconOnly = Icon !== undefined && (children === undefined || children === null)
 
   const classes = [
-    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors',
-    'focus-visible:outline-2 focus-visible:outline-offset-2',
-    'disabled:cursor-not-allowed disabled:opacity-50',
+    'group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button-radius font-button-font-weight whitespace-nowrap transition-colors',
+    'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus',
+    'disabled:cursor-not-allowed disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
     variantClasses[variant],
     iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size],
     fullWidth && 'w-full',
@@ -77,7 +87,11 @@ export function Button({
     .join(' ')
 
   const icon = Icon && (
-    <Icon size={iconSizes[size]} aria-hidden="true" className="shrink-0" />
+    <Icon
+      size={iconSizes[size]}
+      aria-hidden="true"
+      className={`shrink-0 ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`}
+    />
   )
 
   return (

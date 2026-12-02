@@ -56,9 +56,9 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 Cada principio dice qué se mira y qué resultado tiene que salir, para que la respuesta sea «sí» o «no» y no dependa de opiniones. Se comprueba de dos formas: **revisando el código**, buscando en los archivos, o **mirándolo en Storybook**.
 
 **1. Todo valor visual sale de un token.**
-Los componentes y las pantallas no escriben colores, radios, sombras, tamaños de texto, tipografías ni tamaños de icono: usan siempre un token. Los tokens se definen en un solo sitio: `tokens/tokens.json`. El bloque `@theme` de `src/index.css` se genera a partir de ese archivo y nunca se edita a mano. Los espaciados usan la escala de Tailwind, que sale de un único valor: pasos de 4 px.
+Los componentes y las pantallas no escriben colores, radios, sombras, tamaños de texto, tipografías ni tamaños de icono: usan siempre un token. Los tokens se definen en un solo sitio: `tokens/tokens.json`. El bloque `@theme` de `src/styles/theme.css` se genera a partir de ese archivo con `npm run tokens` y nunca se edita a mano. Los espaciados usan los tokens de espacio; las medidas que todavía no tienen token, como la altura de los componentes, usan la escala de Tailwind, en pasos de 4 px.
 *Cómo se comprueba, revisando el código:* en `src/components/` y `src/screens/`:
-- toda clase de color, radio, sombra, tamaño de texto o tipografía usa un nombre definido en `src/index.css`. Las únicas excepciones son `rounded-none` y `rounded-full`, que no son medidas sino «sin redondeo» y «redondo del todo»;
+- toda clase de color, radio, sombra, tamaño de texto o tipografía usa una clase creada por `src/styles/theme.css`. Las únicas excepciones son `rounded-none` y `rounded-full`, que no son medidas sino «sin redondeo» y «redondo del todo»;
 - no hay colores en hexadecimal;
 - no hay valores entre corchetes, como `max-w-[85%]`;
 - no hay tamaños de icono escritos como número, como `size={22}`.
@@ -114,7 +114,7 @@ Los nombres propios del design system (tokens, componentes, opciones y valores d
 
 | Principio | Cómo se comprueba | Se cumple si… |
 | --- | --- | --- |
-| 1. Todo valor visual sale de un token | Revisando el código | En `src/components/` y `src/screens/` todos los colores, radios, sombras, tamaños de texto y tipografías son tokens de `src/index.css`. No hay hexadecimales, ni valores entre corchetes, ni tamaños de icono escritos como número. |
+| 1. Todo valor visual sale de un token | Revisando el código | En `src/components/` y `src/screens/` todos los colores, radios, sombras, tamaños de texto y tipografías son clases de `src/styles/theme.css`. No hay hexadecimales, ni valores entre corchetes, ni tamaños de icono escritos como número. |
 | 2. Las pantallas solo colocan componentes | Revisando el código | En `src/screens/` solo hay clases de la lista cerrada de colocación, y ningún `<button>` ni `<input>`. |
 | 3. Cada componente cumple los criterios medibles de WCAG 2.2 AA | Mirándolo en Storybook | En cada historia, en claro y en oscuro: el panel de accesibilidad da 0 problemas, bordes, iconos y foco miden 3:1 o más, y todo se usa con el teclado con el foco visible. |
 | 4. Funciona en claro y en oscuro, y en móvil y en ordenador | Revisando el código y mirándolo en Storybook | En el código, cada token de color con significado tiene dos valores y no hay clases `dark:`. En Storybook, en las cuatro combinaciones no hay desplazamiento lateral ni texto cortado, y se cumple el contraste. |
@@ -122,7 +122,7 @@ Los nombres propios del design system (tokens, componentes, opciones y valores d
 
 **Qué hace falta para poder hacer estas comprobaciones.** Hoy el código todavía no cumple los principios: ese es el trabajo que recogen las Consecuencias. Además, algunas comprobaciones necesitan algo que aún no existe:
 
-- **Principios 1 y 4:** los tokens en `tokens/tokens.json` y el bloque `@theme` de `src/index.css` generado a partir de ese archivo.
+- **Principios 1 y 4:** los tokens en `tokens/tokens.json` y el bloque `@theme` de `src/styles/theme.css` generado a partir de ese archivo.
 - **Principios 3 y 4:** añadir a Storybook el panel de accesibilidad (`@storybook/addon-a11y`) y un selector de modo claro y oscuro (`@storybook/addon-themes`). El cambio de ancho de pantalla ya viene incluido.
 
 ## Consecuencias
@@ -136,7 +136,7 @@ Los nombres propios del design system (tokens, componentes, opciones y valores d
 
 **El trabajo que hay que hacer**
 
-- **Crear los tokens con significado** en `tokens/tokens.json`, cada color con su valor claro y oscuro (los primitivos ya están), y **generar a partir de ese archivo el bloque `@theme`** de `src/index.css`.
+- **Crear los tokens con significado** en `tokens/tokens.json`, cada color con su valor claro y oscuro (los primitivos ya están), y **generar a partir de ese archivo el bloque `@theme`** de `src/styles/theme.css`.
 - **Tener en cuenta el contraste de la marca:** `#79DF88` es un verde claro. Con texto blanco encima da 1,65:1. Para texto blanco hace falta `brand.700` o un tono más oscuro (4,82:1), y sobre `brand.400` el texto tiene que ser oscuro (12,2:1 con `gray.950`).
 - **Rehacer los cuatro componentes** para que usen los tokens.
 - **Corregir lo que hoy no llega a WCAG 2.2 AA.** Por ejemplo, el borde de los campos (`slate-300` sobre blanco) da 1,5:1 y necesita 3:1. Además, Input tiene que permitir ocultar su etiqueta a la vista sin quitársela a los lectores de pantalla, como pide un chat.

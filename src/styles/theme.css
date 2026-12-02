@@ -1,0 +1,273 @@
+/*
+ * ARCHIVO GENERADO: no lo edites a mano.
+ * Sale de tokens/tokens.json con «npm run tokens» (scripts/build-tokens.mjs).
+ *
+ * Convierte los tokens semánticos y de componente en clases de Tailwind.
+ * Cada variable de este bloque crea clases: --color-background-brand crea
+ * bg-background-brand. La lista de clases está en docs/tokens.md.
+ *
+ * «inline» hace que cada clase use directamente la variable del token, la
+ * de tokens.css. Las escalas de Tailwind (bg-blue-600, p-4…) no cambian.
+ */
+
+@theme inline {
+  /* Semánticos · Color de fondo */
+  --color-background-neutral: var(--ds-semantic-color-background-neutral);
+  --color-background-neutral-subtle: var(--ds-semantic-color-background-neutral-subtle);
+  --color-background-neutral-strong: var(--ds-semantic-color-background-neutral-strong);
+  --color-background-neutral-inverted: var(--ds-semantic-color-background-neutral-inverted);
+  --color-background-neutral-hover: var(--ds-semantic-color-background-neutral-hover);
+  --color-background-neutral-pressed: var(--ds-semantic-color-background-neutral-pressed);
+  --color-background-neutral-disabled: var(--ds-semantic-color-background-neutral-disabled);
+  --color-background-brand: var(--ds-semantic-color-background-brand);
+  --color-background-brand-subtle: var(--ds-semantic-color-background-brand-subtle);
+  --color-background-brand-hover: var(--ds-semantic-color-background-brand-hover);
+  --color-background-brand-pressed: var(--ds-semantic-color-background-brand-pressed);
+  --color-background-info: var(--ds-semantic-color-background-info);
+  --color-background-info-subtle: var(--ds-semantic-color-background-info-subtle);
+  --color-background-success: var(--ds-semantic-color-background-success);
+  --color-background-success-subtle: var(--ds-semantic-color-background-success-subtle);
+  --color-background-warning: var(--ds-semantic-color-background-warning);
+  --color-background-warning-subtle: var(--ds-semantic-color-background-warning-subtle);
+  --color-background-danger: var(--ds-semantic-color-background-danger);
+  --color-background-danger-subtle: var(--ds-semantic-color-background-danger-subtle);
+  --color-background-danger-hover: var(--ds-semantic-color-background-danger-hover);
+  --color-background-danger-pressed: var(--ds-semantic-color-background-danger-pressed);
+
+  /* Semánticos · Color de texto */
+  --color-text-neutral: var(--ds-semantic-color-text-neutral);
+  --color-text-neutral-subtle: var(--ds-semantic-color-text-neutral-subtle);
+  --color-text-neutral-inverted: var(--ds-semantic-color-text-neutral-inverted);
+  --color-text-neutral-disabled: var(--ds-semantic-color-text-neutral-disabled);
+  --color-text-brand: var(--ds-semantic-color-text-brand);
+  --color-text-brand-inverted: var(--ds-semantic-color-text-brand-inverted);
+  --color-text-info: var(--ds-semantic-color-text-info);
+  --color-text-info-inverted: var(--ds-semantic-color-text-info-inverted);
+  --color-text-success: var(--ds-semantic-color-text-success);
+  --color-text-success-inverted: var(--ds-semantic-color-text-success-inverted);
+  --color-text-warning: var(--ds-semantic-color-text-warning);
+  --color-text-warning-inverted: var(--ds-semantic-color-text-warning-inverted);
+  --color-text-danger: var(--ds-semantic-color-text-danger);
+  --color-text-danger-inverted: var(--ds-semantic-color-text-danger-inverted);
+
+  /* Semánticos · Color de icono */
+  --color-icon-neutral: var(--ds-semantic-color-icon-neutral);
+  --color-icon-neutral-subtle: var(--ds-semantic-color-icon-neutral-subtle);
+  --color-icon-neutral-inverted: var(--ds-semantic-color-icon-neutral-inverted);
+  --color-icon-neutral-disabled: var(--ds-semantic-color-icon-neutral-disabled);
+  --color-icon-brand: var(--ds-semantic-color-icon-brand);
+  --color-icon-brand-inverted: var(--ds-semantic-color-icon-brand-inverted);
+  --color-icon-info: var(--ds-semantic-color-icon-info);
+  --color-icon-info-inverted: var(--ds-semantic-color-icon-info-inverted);
+  --color-icon-success: var(--ds-semantic-color-icon-success);
+  --color-icon-success-inverted: var(--ds-semantic-color-icon-success-inverted);
+  --color-icon-warning: var(--ds-semantic-color-icon-warning);
+  --color-icon-warning-inverted: var(--ds-semantic-color-icon-warning-inverted);
+  --color-icon-danger: var(--ds-semantic-color-icon-danger);
+  --color-icon-danger-inverted: var(--ds-semantic-color-icon-danger-inverted);
+
+  /* Semánticos · Color de borde */
+  --color-border-neutral: var(--ds-semantic-color-border-neutral);
+  --color-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
+  --color-border-brand: var(--ds-semantic-color-border-brand);
+  --color-border-info: var(--ds-semantic-color-border-info);
+  --color-border-success: var(--ds-semantic-color-border-success);
+  --color-border-warning: var(--ds-semantic-color-border-warning);
+  --color-border-danger: var(--ds-semantic-color-border-danger);
+  --color-border-focus: var(--ds-semantic-color-border-focus);
+
+  /* Semánticos · Estilos de texto */
+  --text-display: var(--ds-semantic-typography-display-font-size);
+  --text-display--line-height: var(--ds-semantic-typography-display-line-height);
+  --leading-display: var(--ds-semantic-typography-display-line-height);
+  --text-display--font-weight: var(--ds-semantic-typography-display-font-weight);
+  --font-weight-display: var(--ds-semantic-typography-display-font-weight);
+  --text-heading: var(--ds-semantic-typography-heading-font-size);
+  --text-heading--line-height: var(--ds-semantic-typography-heading-line-height);
+  --leading-heading: var(--ds-semantic-typography-heading-line-height);
+  --text-heading--font-weight: var(--ds-semantic-typography-heading-font-weight);
+  --font-weight-heading: var(--ds-semantic-typography-heading-font-weight);
+  --text-title: var(--ds-semantic-typography-title-font-size);
+  --text-title--line-height: var(--ds-semantic-typography-title-line-height);
+  --leading-title: var(--ds-semantic-typography-title-line-height);
+  --text-title--font-weight: var(--ds-semantic-typography-title-font-weight);
+  --font-weight-title: var(--ds-semantic-typography-title-font-weight);
+  --text-body: var(--ds-semantic-typography-body-font-size);
+  --text-body--line-height: var(--ds-semantic-typography-body-line-height);
+  --leading-body: var(--ds-semantic-typography-body-line-height);
+  --text-body--font-weight: var(--ds-semantic-typography-body-font-weight);
+  --font-weight-body: var(--ds-semantic-typography-body-font-weight);
+  --text-label: var(--ds-semantic-typography-label-font-size);
+  --text-label--line-height: var(--ds-semantic-typography-label-line-height);
+  --leading-label: var(--ds-semantic-typography-label-line-height);
+  --text-label--font-weight: var(--ds-semantic-typography-label-font-weight);
+  --font-weight-label: var(--ds-semantic-typography-label-font-weight);
+  --text-caption: var(--ds-semantic-typography-caption-font-size);
+  --text-caption--line-height: var(--ds-semantic-typography-caption-line-height);
+  --leading-caption: var(--ds-semantic-typography-caption-line-height);
+  --text-caption--font-weight: var(--ds-semantic-typography-caption-font-weight);
+  --font-weight-caption: var(--ds-semantic-typography-caption-font-weight);
+
+  /* Semánticos · Espaciado */
+  --spacing-space-none: var(--ds-semantic-space-none);
+  --spacing-space-2xs: var(--ds-semantic-space-2xs);
+  --spacing-space-xs: var(--ds-semantic-space-xs);
+  --spacing-space-sm: var(--ds-semantic-space-sm);
+  --spacing-space-md: var(--ds-semantic-space-md);
+  --spacing-space-lg: var(--ds-semantic-space-lg);
+  --spacing-space-xl: var(--ds-semantic-space-xl);
+  --spacing-space-2xl: var(--ds-semantic-space-2xl);
+  --spacing-space-3xl: var(--ds-semantic-space-3xl);
+  --spacing-space-4xl: var(--ds-semantic-space-4xl);
+
+  /* Semánticos · Radio */
+  --radius-radius-none: var(--ds-semantic-radius-none);
+  --radius-radius-sm: var(--ds-semantic-radius-sm);
+  --radius-radius-md: var(--ds-semantic-radius-md);
+  --radius-radius-lg: var(--ds-semantic-radius-lg);
+  --radius-radius-xl: var(--ds-semantic-radius-xl);
+  --radius-radius-full: var(--ds-semantic-radius-full);
+
+  /* Semánticos · Grosor de borde */
+  --border-width-width-default: var(--ds-semantic-border-width-default);
+  --outline-width-width-default: var(--ds-semantic-border-width-default);
+  --border-width-width-strong: var(--ds-semantic-border-width-strong);
+  --outline-width-width-strong: var(--ds-semantic-border-width-strong);
+  --border-width-width-focus: var(--ds-semantic-border-width-focus);
+  --outline-width-width-focus: var(--ds-semantic-border-width-focus);
+
+  /* Semánticos · Elevación */
+  --shadow-elevation-sm: var(--ds-semantic-elevation-sm);
+  --shadow-elevation-md: var(--ds-semantic-elevation-md);
+  --shadow-elevation-lg: var(--ds-semantic-elevation-lg);
+
+  /* Componentes · button */
+  --color-button-background-brand: var(--ds-component-button-background-brand);
+  --color-button-background-brand-hover: var(--ds-component-button-background-brand-hover);
+  --color-button-background-brand-pressed: var(--ds-component-button-background-brand-pressed);
+  --color-button-background-neutral: var(--ds-component-button-background-neutral);
+  --color-button-background-neutral-hover: var(--ds-component-button-background-neutral-hover);
+  --color-button-background-neutral-pressed: var(--ds-component-button-background-neutral-pressed);
+  --color-button-background-neutral-disabled: var(--ds-component-button-background-neutral-disabled);
+  --color-button-background-danger: var(--ds-component-button-background-danger);
+  --color-button-background-danger-hover: var(--ds-component-button-background-danger-hover);
+  --color-button-background-danger-pressed: var(--ds-component-button-background-danger-pressed);
+  --color-button-text-brand: var(--ds-component-button-text-brand);
+  --color-button-text-brand-inverted: var(--ds-component-button-text-brand-inverted);
+  --color-button-text-neutral: var(--ds-component-button-text-neutral);
+  --color-button-text-neutral-disabled: var(--ds-component-button-text-neutral-disabled);
+  --color-button-text-danger-inverted: var(--ds-component-button-text-danger-inverted);
+  --color-button-icon-brand: var(--ds-component-button-icon-brand);
+  --color-button-icon-brand-inverted: var(--ds-component-button-icon-brand-inverted);
+  --color-button-icon-neutral: var(--ds-component-button-icon-neutral);
+  --color-button-icon-neutral-disabled: var(--ds-component-button-icon-neutral-disabled);
+  --color-button-icon-danger-inverted: var(--ds-component-button-icon-danger-inverted);
+  --color-button-border-neutral-strong: var(--ds-component-button-border-neutral-strong);
+  --color-button-border-focus: var(--ds-component-button-border-focus);
+  --text-button-font-size-sm: var(--ds-component-button-font-size-sm);
+  --text-button-font-size-md: var(--ds-component-button-font-size-md);
+  --text-button-font-size-lg: var(--ds-component-button-font-size-lg);
+  --leading-button-line-height-sm: var(--ds-component-button-line-height-sm);
+  --leading-button-line-height-md: var(--ds-component-button-line-height-md);
+  --leading-button-line-height-lg: var(--ds-component-button-line-height-lg);
+  --font-weight-button-font-weight: var(--ds-component-button-font-weight);
+  --spacing-button-padding-x-sm: var(--ds-component-button-padding-x-sm);
+  --spacing-button-padding-x-md: var(--ds-component-button-padding-x-md);
+  --spacing-button-padding-x-lg: var(--ds-component-button-padding-x-lg);
+  --spacing-button-gap-sm: var(--ds-component-button-gap-sm);
+  --spacing-button-gap-md: var(--ds-component-button-gap-md);
+  --spacing-button-gap-lg: var(--ds-component-button-gap-lg);
+  --radius-button-radius: var(--ds-component-button-radius);
+  --border-width-button-border-width-default: var(--ds-component-button-border-width-default);
+  --outline-width-button-border-width-default: var(--ds-component-button-border-width-default);
+  --border-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
+  --outline-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
+  --outline-offset-button-focus-offset: var(--ds-component-button-focus-offset);
+
+  /* Componentes · input */
+  --color-input-background-neutral: var(--ds-component-input-background-neutral);
+  --color-input-background-neutral-disabled: var(--ds-component-input-background-neutral-disabled);
+  --color-input-text-neutral: var(--ds-component-input-text-neutral);
+  --color-input-text-neutral-subtle: var(--ds-component-input-text-neutral-subtle);
+  --color-input-text-neutral-disabled: var(--ds-component-input-text-neutral-disabled);
+  --color-input-text-danger: var(--ds-component-input-text-danger);
+  --color-input-icon-neutral-subtle: var(--ds-component-input-icon-neutral-subtle);
+  --color-input-icon-danger: var(--ds-component-input-icon-danger);
+  --color-input-border-neutral-strong: var(--ds-component-input-border-neutral-strong);
+  --color-input-border-focus: var(--ds-component-input-border-focus);
+  --color-input-border-danger: var(--ds-component-input-border-danger);
+  --text-input-font-size-label: var(--ds-component-input-font-size-label);
+  --text-input-font-size-value: var(--ds-component-input-font-size-value);
+  --text-input-font-size-message: var(--ds-component-input-font-size-message);
+  --leading-input-line-height-label: var(--ds-component-input-line-height-label);
+  --leading-input-line-height-value: var(--ds-component-input-line-height-value);
+  --leading-input-line-height-message: var(--ds-component-input-line-height-message);
+  --font-weight-input-font-weight-label: var(--ds-component-input-font-weight-label);
+  --font-weight-input-font-weight-value: var(--ds-component-input-font-weight-value);
+  --font-weight-input-font-weight-message: var(--ds-component-input-font-weight-message);
+  --spacing-input-padding-x-sm: var(--ds-component-input-padding-x-sm);
+  --spacing-input-padding-x-md: var(--ds-component-input-padding-x-md);
+  --spacing-input-padding-x-lg: var(--ds-component-input-padding-x-lg);
+  --spacing-input-gap: var(--ds-component-input-gap);
+  --spacing-input-message-gap: var(--ds-component-input-message-gap);
+  --radius-input-radius: var(--ds-component-input-radius);
+  --border-width-input-border-width-default: var(--ds-component-input-border-width-default);
+  --outline-width-input-border-width-default: var(--ds-component-input-border-width-default);
+  --border-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
+  --outline-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
+
+  /* Componentes · card */
+  --color-card-background-neutral: var(--ds-component-card-background-neutral);
+  --color-card-background-neutral-subtle: var(--ds-component-card-background-neutral-subtle);
+  --color-card-background-brand-subtle: var(--ds-component-card-background-brand-subtle);
+  --color-card-text-neutral: var(--ds-component-card-text-neutral);
+  --color-card-text-neutral-subtle: var(--ds-component-card-text-neutral-subtle);
+  --color-card-icon-brand: var(--ds-component-card-icon-brand);
+  --color-card-border-neutral: var(--ds-component-card-border-neutral);
+  --text-card-font-size-title: var(--ds-component-card-font-size-title);
+  --text-card-font-size-description: var(--ds-component-card-font-size-description);
+  --leading-card-line-height-title: var(--ds-component-card-line-height-title);
+  --leading-card-line-height-description: var(--ds-component-card-line-height-description);
+  --font-weight-card-font-weight-title: var(--ds-component-card-font-weight-title);
+  --font-weight-card-font-weight-description: var(--ds-component-card-font-weight-description);
+  --spacing-card-padding: var(--ds-component-card-padding);
+  --spacing-card-gap: var(--ds-component-card-gap);
+  --spacing-card-header-gap: var(--ds-component-card-header-gap);
+  --spacing-card-text-gap: var(--ds-component-card-text-gap);
+  --spacing-card-footer-gap: var(--ds-component-card-footer-gap);
+  --spacing-card-footer-padding-top: var(--ds-component-card-footer-padding-top);
+  --radius-card-radius: var(--ds-component-card-radius);
+  --radius-card-icon-radius: var(--ds-component-card-icon-radius);
+  --border-width-card-border-width: var(--ds-component-card-border-width);
+  --outline-width-card-border-width: var(--ds-component-card-border-width);
+  --shadow-card-shadow: var(--ds-component-card-shadow);
+
+  /* Componentes · badge */
+  --color-badge-background-neutral-subtle: var(--ds-component-badge-background-neutral-subtle);
+  --color-badge-background-info-subtle: var(--ds-component-badge-background-info-subtle);
+  --color-badge-background-success-subtle: var(--ds-component-badge-background-success-subtle);
+  --color-badge-background-warning-subtle: var(--ds-component-badge-background-warning-subtle);
+  --color-badge-background-danger-subtle: var(--ds-component-badge-background-danger-subtle);
+  --color-badge-text-neutral-subtle: var(--ds-component-badge-text-neutral-subtle);
+  --color-badge-text-info: var(--ds-component-badge-text-info);
+  --color-badge-text-success: var(--ds-component-badge-text-success);
+  --color-badge-text-warning: var(--ds-component-badge-text-warning);
+  --color-badge-text-danger: var(--ds-component-badge-text-danger);
+  --color-badge-icon-neutral-subtle: var(--ds-component-badge-icon-neutral-subtle);
+  --color-badge-icon-info: var(--ds-component-badge-icon-info);
+  --color-badge-icon-success: var(--ds-component-badge-icon-success);
+  --color-badge-icon-warning: var(--ds-component-badge-icon-warning);
+  --color-badge-icon-danger: var(--ds-component-badge-icon-danger);
+  --text-badge-font-size-sm: var(--ds-component-badge-font-size-sm);
+  --text-badge-font-size-md: var(--ds-component-badge-font-size-md);
+  --leading-badge-line-height-sm: var(--ds-component-badge-line-height-sm);
+  --leading-badge-line-height-md: var(--ds-component-badge-line-height-md);
+  --font-weight-badge-font-weight: var(--ds-component-badge-font-weight);
+  --spacing-badge-padding-x-sm: var(--ds-component-badge-padding-x-sm);
+  --spacing-badge-padding-x-md: var(--ds-component-badge-padding-x-md);
+  --spacing-badge-padding-y-sm: var(--ds-component-badge-padding-y-sm);
+  --spacing-badge-padding-y-md: var(--ds-component-badge-padding-y-md);
+  --spacing-badge-gap-sm: var(--ds-component-badge-gap-sm);
+  --spacing-badge-gap-md: var(--ds-component-badge-gap-md);
+  --radius-badge-radius: var(--ds-component-badge-radius);
+}

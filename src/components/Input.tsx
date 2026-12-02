@@ -21,29 +21,33 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   className?: string
 }
 
+// Altura y relleno de la derecha de cada tamaño.
 const sizeClasses: Record<InputSize, string> = {
-  sm: 'h-8 pr-2.5 text-sm',
-  md: 'h-10 pr-3 text-sm',
-  lg: 'h-12 pr-3.5 text-base',
+  sm: 'h-8 pr-input-padding-x-sm',
+  md: 'h-10 pr-input-padding-x-md',
+  lg: 'h-12 pr-input-padding-x-lg',
 }
 
 // Espacio a la izquierda del texto: más grande si hay icono, para no taparlo.
 const paddingLeftClasses: Record<InputSize, string> = {
-  sm: 'pl-2.5',
-  md: 'pl-3',
-  lg: 'pl-3.5',
+  sm: 'pl-input-padding-x-sm',
+  md: 'pl-input-padding-x-md',
+  lg: 'pl-input-padding-x-lg',
 }
 
+// Deja sitio al icono: el relleno, el icono y unos 8 px de separación. Aún no
+// hay token para esta medida, así que usa la escala de Tailwind.
 const paddingLeftWithIconClasses: Record<InputSize, string> = {
   sm: 'pl-8',
-  md: 'pl-9',
-  lg: 'pl-10',
+  md: 'pl-10',
+  lg: 'pl-11',
 }
 
+// El icono empieza donde empezaría el texto sin icono.
 const iconPositionClasses: Record<InputSize, string> = {
-  sm: 'left-2.5',
-  md: 'left-3',
-  lg: 'left-3.5',
+  sm: 'left-input-padding-x-sm',
+  md: 'left-input-padding-x-md',
+  lg: 'left-input-padding-x-lg',
 }
 
 const iconSizes: Record<InputSize, number> = {
@@ -68,19 +72,25 @@ export function Input({
   const message = error ?? hint
 
   const inputClasses = [
-    'w-full rounded-lg border bg-white text-slate-900 transition-colors placeholder:text-slate-400',
-    'focus:ring-3 focus:outline-hidden',
-    'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500',
+    'w-full rounded-input-radius border-input-border-width-default bg-input-background-neutral transition-colors',
+    'text-input-font-size-value leading-input-line-height-value font-input-font-weight-value text-input-text-neutral',
+    'placeholder:text-input-text-neutral-subtle',
+    // Con el foco, el borde se hace más grueso: border-width.focus.
+    'focus:border-input-border-width-focus focus:outline-hidden',
+    'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
     error
-      ? 'border-red-600 focus:border-red-600 focus:ring-red-600/20'
-      : 'border-slate-300 enabled:hover:border-slate-400 focus:border-teal-700 focus:ring-teal-700/20',
+      ? 'border-input-border-danger'
+      : 'border-input-border-neutral-strong focus:border-input-border-focus',
     sizeClasses[size],
     Icon ? paddingLeftWithIconClasses[size] : paddingLeftClasses[size],
   ].join(' ')
 
   return (
-    <div className={['flex flex-col gap-1.5', className].filter(Boolean).join(' ')}>
-      <label htmlFor={inputId} className="text-sm font-medium text-slate-900">
+    <div className={['flex flex-col gap-input-gap', className].filter(Boolean).join(' ')}>
+      <label
+        htmlFor={inputId}
+        className="text-input-font-size-label leading-input-line-height-label font-input-font-weight-label text-input-text-neutral"
+      >
         {label}
       </label>
       <div className="relative">
@@ -88,7 +98,7 @@ export function Input({
           <Icon
             size={iconSizes[size]}
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-500 ${iconPositionClasses[size]}`}
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral-subtle ${iconPositionClasses[size]}`}
           />
         )}
         <input
@@ -102,14 +112,19 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={
+          className={[
+            'text-input-font-size-message leading-input-line-height-message font-input-font-weight-message',
             error
-              ? 'flex items-center gap-1 text-sm text-red-700'
-              : 'text-sm text-slate-600'
-          }
+              ? 'flex items-center gap-input-message-gap text-input-text-danger'
+              : 'text-input-text-neutral-subtle',
+          ].join(' ')}
         >
           {error && (
-            <IconAlertCircle size={16} aria-hidden="true" className="shrink-0" />
+            <IconAlertCircle
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-input-icon-danger"
+            />
           )}
           {message}
         </p>
