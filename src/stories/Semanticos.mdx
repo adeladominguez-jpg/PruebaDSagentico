@@ -9,6 +9,7 @@ import {
   EstilosTexto,
   GrosoresSemanticos,
   RadiosSemanticos,
+  TokensComponente,
 } from './VistaSemanticos'
 
 <Meta title="Fundamentos/Semánticos" />
@@ -62,3 +63,9 @@ Cada borde, sobre el fondo principal. Los bordes que sirven para reconocer un co
 ## Elevación
 
 <Elevaciones tokens={tokens} />
+
+## Tokens de componente
+
+El valor que usa cada parte de cada componente. Viven en el grupo `component` de `tokens/tokens.json` y solo apuntan a semánticos, nunca a primitivos. Se muestran sin el prefijo `component.`; la columna «Apunta a» enseña el alias tal como está en el archivo.
+
+<TokensComponente tokens={tokens} />

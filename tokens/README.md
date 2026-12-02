@@ -10,7 +10,7 @@ Cada token pertenece a uno de estos tres niveles, y **cada nivel solo apunta al 
 
 ```
 component  →  semantic  →  primitive  →  valor
-component.button.background.primary
+component.button.background.brand
            →  semantic.color.background.brand
                        →  color.brand.400
                                   →  #79df88
@@ -20,7 +20,7 @@ component.button.background.primary
 | --- | --- | --- | --- |
 | **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind (las escalas de `gray`, `blue`, `red`, `orange` y `green`, y `white`), más la escala de la marca, `brand`. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
 | **semantic** | Dentro del grupo `semantic` | Para qué sirve el valor: el fondo de marca, el texto de peligro, el espacio medio… Es lo que cambiará entre el modo claro y el oscuro. | **Siempre** un alias a un primitivo. |
-| **component** | Dentro del grupo `component` (todavía no existe) | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
+| **component** | Dentro del grupo `component`, con un grupo por componente: `button`, `input`, `card` y `badge` | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
 
 Reglas:
 
@@ -88,7 +88,29 @@ No hay tokens de layout.
 
 ### Componentes
 
-Los tokens de componente vivirán en el grupo `component`, con el nombre del componente delante y la misma fórmula. En `role` va la variante del componente: por ejemplo, `component.button.background.primary` → `{semantic.color.background.brand.$root}`.
+Los tokens de componente viven en el grupo `component`, en el mismo orden que los semánticos y con el componente delante.
+
+- **Colores:** `[componente].[element].[role].[modifier].[state]`, con el mismo rol, modificador y estado que el semántico al que apuntan.
+  - `component.button.background.brand` → `{semantic.color.background.brand.$root}`
+  - `component.button.background.brand.hover` → `{semantic.color.background.brand.hover}`
+  - `component.button.icon.brand.inverted` → `{semantic.color.icon.brand.inverted}`
+- **El rol es el del semántico, no la variante del componente.** La `$description` de cada token dice en qué variante se usa:
+
+  | Componente | Variante | Rol que usa |
+  | --- | --- | --- |
+  | Button | `primary` | `brand` (fondo de marca, texto `brand.inverted`) |
+  | Button | `secondary` | `neutral` (fondo neutro, borde `neutral.strong`) |
+  | Button | `ghost` | Sin fondo en reposo, texto e icono `brand`, y los fondos `neutral.hover` y `neutral.pressed` |
+  | Button | `danger` | `danger` |
+  | Badge | `neutral`, `info`, `success`, `warning` y `danger` | Su rol, con el fondo `subtle` |
+
+- **Las demás partes** se nombran `[componente].[propiedad]`, y si cambian con la talla o con la parte del componente, añaden la talla (`sm`, `md`, `lg`) o la parte (`label`, `value`, `message`, `title`, `description`) al final:
+  - `component.button.padding-x.md` → `{semantic.space.lg}`
+  - `component.button.radius` → `{semantic.radius.md}`
+  - `component.input.font-size.label` → `{semantic.typography.label.font-size}`
+  - `component.card.shadow` → `{semantic.elevation.sm}`
+- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `gap`, `header-gap`, `text-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight` y `shadow`.
+- **Un token por cada parte que tiene color, espaciado, borde, radio, tipografía o sombra,** y por cada variante, talla o estado que cambia algo.
 
 Como en todo el design system, los nombres van en inglés (ADR-001, principio 5), en minúsculas y con guiones entre palabras (`border-width`).
 
@@ -185,4 +207,4 @@ Revisando `tokens.json`:
 
 - **Las descripciones de los primitivos.** Hoy la descripción está en cada grupo y no en cada token. Se completará cuando se toquen los primitivos.
 - **El modo oscuro.** Los colores semánticos solo tienen el valor del modo claro. El principio 4 del ADR-001 pide uno para cada modo, y antes de añadirlo hay que decidir cómo se escriben los dos en `tokens.json`.
-- **El grupo `component`.** Antes de crear el primer token de componente hay que añadir `component` a la lista de grupos del principio 5 del ADR-001.
+- **La altura de los componentes y el tamaño de los iconos.** No hay semánticos para ellos, así que los componentes todavía no tienen tokens de altura ni de tamaño de icono.

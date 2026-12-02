@@ -429,3 +429,150 @@ export function Elevaciones({ tokens }: { tokens: Nodo }) {
     </div>
   )
 }
+
+// ---------------------------------------------------------------------------
+// Tokens de componente: cada uno con el semántico al que apunta.
+
+type EntradaTipada = Entrada & { tipo: string }
+
+// Como tokensDe, pero guarda también el $type de cada token (propio o heredado).
+function tokensConTipo(grupo: Nodo, prefijo = '', tipo = ''): EntradaTipada[] {
+  const tipoGrupo = typeof grupo.$type === 'string' ? grupo.$type : tipo
+  const salida: EntradaTipada[] = []
+  for (const [clave, valor] of Object.entries(grupo)) {
+    if (clave.startsWith('$') && clave !== '$root') continue
+    const nodo = valor as Nodo
+    const nombre = clave === '$root' ? prefijo : prefijo ? `${prefijo}.${clave}` : clave
+    if ('$value' in nodo) {
+      const tipoToken = typeof nodo.$type === 'string' ? nodo.$type : tipoGrupo
+      salida.push({ nombre, token: nodo as Token, tipo: tipoToken })
+    } else {
+      salida.push(...tokensConTipo(nodo, nombre, tipoGrupo))
+    }
+  }
+  return salida
+}
+
+// Una sombra se resuelve pieza a pieza.
+function sombraCss(tokens: Nodo, valor: unknown) {
+  const piezas = resolver(tokens, valor) as Record<string, string>
+  const v = (p: string) => resolver(tokens, piezas[p]) as string
+  return `${v('offsetX')} ${v('offsetY')} ${v('blur')} ${v('spread')} ${v('color')}`
+}
+
+function Muestra({ tokens, tipo, valor }: { tokens: Nodo; tipo: string; valor: unknown }) {
+  const final = resolver(tokens, valor)
+  if (tipo === 'color') {
+    return (
+      <span
+        style={{
+          display: 'inline-block',
+          width: 28,
+          height: 28,
+          borderRadius: 6,
+          background: final as string,
+          border: '1px solid color-mix(in srgb, currentColor 15%, transparent)',
+        }}
+      />
+    )
+  }
+  if (tipo === 'shadow') {
+    return (
+      <span
+        style={{
+          display: 'inline-block',
+          width: 48,
+          height: 28,
+          borderRadius: 6,
+          background: 'Canvas',
+          boxShadow: sombraCss(tokens, valor),
+        }}
+      />
+    )
+  }
+  if (tipo === 'fontWeight') {
+    return <span style={{ fontWeight: final as number, fontSize: 18 }}>Aa</span>
+  }
+  const px = enPx(String(final))
+  return (
+    <span
+      style={{
+        display: 'inline-block',
+        width: Math.min(px, 96),
+        height: 12,
+        borderRadius: 2,
+        background: 'currentColor',
+      }}
+    />
+  )
+}
+
+function valorFinal(tokens: Nodo, tipo: string, valor: unknown) {
+  if (tipo === 'shadow') return sombraCss(tokens, valor)
+  return String(resolver(tokens, valor))
+}
+
+// Los nombres y valores no se parten: si la tabla no cabe, se desplaza de lado.
+const celdaCodigo: CSSProperties = {
+  ...estilos.codigo,
+  overflowWrap: 'normal',
+  whiteSpace: 'nowrap',
+  padding: '6px 8px',
+}
+
+export function TokensComponente({ tokens }: { tokens: Nodo }) {
+  const componentes = hijo(tokens, 'component')
+  return (
+    <div>
+      {Object.entries(componentes)
+        .filter(([clave]) => !clave.startsWith('$'))
+        .map(([componente, grupo]) => {
+          const filas = tokensConTipo(grupo as Nodo)
+          return (
+            <section key={componente} style={{ marginBottom: 32 }}>
+              <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>
+                {componente} · {filas.length} tokens
+              </h3>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                  <thead>
+                    <tr style={{ textAlign: 'left' }}>
+                      <th style={{ padding: '6px 8px' }}>Token</th>
+                      <th style={{ padding: '6px 8px' }}>Apunta a</th>
+                      <th style={{ padding: '6px 8px' }}>Valor</th>
+                      <th style={{ padding: '6px 8px' }}>Muestra</th>
+                      <th style={{ padding: '6px 8px' }}>Para qué sirve</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filas.map(({ nombre, token, tipo }) => (
+                      <tr
+                        key={nombre}
+                        style={{
+                          borderTop: '1px solid color-mix(in srgb, currentColor 12%, transparent)',
+                        }}
+                      >
+                        <td style={{ ...celdaCodigo, fontWeight: 600 }}>
+                          {componente}.{nombre}
+                        </td>
+                        <td style={celdaCodigo}>
+                          {String(token.$value)}
+                        </td>
+                        <td style={celdaCodigo}>
+                          {valorFinal(tokens, tipo, token.$value)}
+                        </td>
+                        <td style={{ padding: '6px 8px' }}>
+                          <Muestra tokens={tokens} tipo={tipo} valor={token.$value} />
+                        </td>
+                        <td style={{ padding: '6px 8px', minWidth: 240 }}>{token.$description}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )
+        })}
+    </div>
+  )
+}
