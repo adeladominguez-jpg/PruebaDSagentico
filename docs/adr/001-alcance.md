@@ -106,6 +106,7 @@ Los nombres propios del design system (tokens, componentes, opciones y valores d
 - los grupos de `tokens/tokens.json` son solo estos:
   - los de los primitivos: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint`;
   - `semantic`, que dentro tiene `color`, `typography`, `space`, `radius`, `border-width` y `elevation`;
+  - `component`, que dentro tiene un grupo por componente: `button`, `input`, `card` y `badge`;
 - en `src/components/`, los valores de `variant` y `size` salen de esta lista cerrada: `primary`, `secondary`, `ghost`, `danger`, `neutral`, `info`, `success`, `warning`, `outlined`, `elevated`, `sm`, `md` y `lg`. Para usar uno nuevo, antes se añade a esta lista;
 - en `src/components/` y `src/screens/` no hay nombres propios en español.
 
