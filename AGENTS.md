@@ -23,3 +23,15 @@ Más contexto en el [README](README.md).
 - **Siempre en una rama con PR:** nunca subas cambios directamente a `main`. Crea una rama para cada tarea y abre una PR para que se revise.
 - **Sin jerga:** explica los cambios de forma que los entienda alguien que no programa. Cuenta qué has cambiado, por qué y cómo comprobarlo.
 - **`package.json` y `package-lock.json` van juntos:** si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
+
+## Decisiones
+
+Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por archivo. Cada una se escribe como un ADR («registro de decisión de arquitectura»).
+
+- **Léelas antes de proponer cualquier cambio** que afecte al alcance o a los principios del design system.
+- **Nunca se contradicen sin escribir un ADR nuevo.** Si una tarea choca con un ADR, no la hagas por tu cuenta: avisa del choque y propón un ADR nuevo.
+- **Cada ADR nuevo se apunta en la lista de abajo en la misma PR** en la que se crea.
+
+ADR del design system:
+
+- [ADR-001 · Alcance y principios](docs/adr/001-alcance.md): qué entra en el design system y sus cinco principios comprobables.
