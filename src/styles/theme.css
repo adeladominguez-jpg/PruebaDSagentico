@@ -8,6 +8,8 @@
  *
  * «inline» hace que cada clase use directamente la variable del token, la
  * de tokens.css. Las escalas de Tailwind (bg-blue-600, p-4…) no cambian.
+ *
+ * Al final, la letra de toda la app: la de semantic.typography.body.font-family.
  */
 
 @theme inline {
@@ -77,31 +79,37 @@
   --color-border-focus: var(--ds-semantic-color-border-focus);
 
   /* Semánticos · Estilos de texto */
+  --font-family-display: var(--ds-semantic-typography-display-font-family);
   --text-display: var(--ds-semantic-typography-display-font-size);
   --text-display--line-height: var(--ds-semantic-typography-display-line-height);
   --leading-display: var(--ds-semantic-typography-display-line-height);
   --text-display--font-weight: var(--ds-semantic-typography-display-font-weight);
   --font-weight-display: var(--ds-semantic-typography-display-font-weight);
+  --font-family-heading: var(--ds-semantic-typography-heading-font-family);
   --text-heading: var(--ds-semantic-typography-heading-font-size);
   --text-heading--line-height: var(--ds-semantic-typography-heading-line-height);
   --leading-heading: var(--ds-semantic-typography-heading-line-height);
   --text-heading--font-weight: var(--ds-semantic-typography-heading-font-weight);
   --font-weight-heading: var(--ds-semantic-typography-heading-font-weight);
+  --font-family-title: var(--ds-semantic-typography-title-font-family);
   --text-title: var(--ds-semantic-typography-title-font-size);
   --text-title--line-height: var(--ds-semantic-typography-title-line-height);
   --leading-title: var(--ds-semantic-typography-title-line-height);
   --text-title--font-weight: var(--ds-semantic-typography-title-font-weight);
   --font-weight-title: var(--ds-semantic-typography-title-font-weight);
+  --font-family-body: var(--ds-semantic-typography-body-font-family);
   --text-body: var(--ds-semantic-typography-body-font-size);
   --text-body--line-height: var(--ds-semantic-typography-body-line-height);
   --leading-body: var(--ds-semantic-typography-body-line-height);
   --text-body--font-weight: var(--ds-semantic-typography-body-font-weight);
   --font-weight-body: var(--ds-semantic-typography-body-font-weight);
+  --font-family-label: var(--ds-semantic-typography-label-font-family);
   --text-label: var(--ds-semantic-typography-label-font-size);
   --text-label--line-height: var(--ds-semantic-typography-label-line-height);
   --leading-label: var(--ds-semantic-typography-label-line-height);
   --text-label--font-weight: var(--ds-semantic-typography-label-font-weight);
   --font-weight-label: var(--ds-semantic-typography-label-font-weight);
+  --font-family-caption: var(--ds-semantic-typography-caption-font-family);
   --text-caption: var(--ds-semantic-typography-caption-font-size);
   --text-caption--line-height: var(--ds-semantic-typography-caption-line-height);
   --leading-caption: var(--ds-semantic-typography-caption-line-height);
@@ -270,4 +278,12 @@
   --spacing-badge-gap-sm: var(--ds-component-badge-gap-sm);
   --spacing-badge-gap-md: var(--ds-component-badge-gap-md);
   --radius-badge-radius: var(--ds-component-badge-radius);
+}
+
+/* La letra de toda la app: semantic.typography.body.font-family. */
+@layer base {
+  html,
+  :host {
+    font-family: var(--ds-semantic-typography-body-font-family);
+  }
 }

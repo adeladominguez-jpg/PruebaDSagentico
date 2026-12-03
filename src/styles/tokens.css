@@ -224,21 +224,27 @@
   --ds-semantic-color-border-danger: var(--ds-color-red-600);
   --ds-semantic-color-border-focus: var(--ds-color-brand-700);
 
+  --ds-semantic-typography-display-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-display-font-size: var(--ds-font-size-5xl);
   --ds-semantic-typography-display-line-height: var(--ds-line-height-1200);
   --ds-semantic-typography-display-font-weight: var(--ds-font-weight-700);
+  --ds-semantic-typography-heading-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-heading-font-size: var(--ds-font-size-3xl);
   --ds-semantic-typography-heading-line-height: var(--ds-line-height-900);
   --ds-semantic-typography-heading-font-weight: var(--ds-font-weight-700);
+  --ds-semantic-typography-title-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-title-font-size: var(--ds-font-size-xl);
   --ds-semantic-typography-title-line-height: var(--ds-line-height-700);
   --ds-semantic-typography-title-font-weight: var(--ds-font-weight-600);
+  --ds-semantic-typography-body-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-body-font-size: var(--ds-font-size-base);
   --ds-semantic-typography-body-line-height: var(--ds-line-height-600);
   --ds-semantic-typography-body-font-weight: var(--ds-font-weight-400);
+  --ds-semantic-typography-label-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-label-font-size: var(--ds-font-size-sm);
   --ds-semantic-typography-label-line-height: var(--ds-line-height-500);
   --ds-semantic-typography-label-font-weight: var(--ds-font-weight-500);
+  --ds-semantic-typography-caption-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-caption-font-size: var(--ds-font-size-xs);
   --ds-semantic-typography-caption-line-height: var(--ds-line-height-400);
   --ds-semantic-typography-caption-font-weight: var(--ds-font-weight-400);

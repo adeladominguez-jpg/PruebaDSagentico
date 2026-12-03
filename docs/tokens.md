@@ -13,6 +13,7 @@ Es la utilidad de Tailwind más el nombre del token, sin `semantic.` ni `compone
 | `semantic.color.background.brand` | `bg-` (fondo) | `bg-background-brand` |
 | `semantic.color.icon.neutral` | `text-` (color de texto e icono) | `text-icon-neutral` |
 | `semantic.typography.heading` | `text-` (estilo de texto) | `text-heading` |
+| `semantic.typography.heading.font-family` | `font-` (letra) | `font-family-heading` |
 | `semantic.space.md` | `p-` (relleno), `gap-` (separación)… | `p-space-md` |
 | `semantic.radius.md` | `rounded-` (redondeo) | `rounded-radius-md` |
 | `semantic.elevation.md` | `shadow-` (sombra) | `shadow-elevation-md` |
@@ -20,6 +21,8 @@ Es la utilidad de Tailwind más el nombre del token, sin `semantic.` ni `compone
 | `component.button.padding-x.md` | `px-` (relleno a los lados) | `px-button-padding-x-md` |
 
 Los grosores semánticos no repiten la palabra `border`: `semantic.border-width.default` es `border-width-default`.
+
+La clase de la letra lleva `family` (`font-family-heading`), porque `font-heading` ya es la del peso. **Toda la app usa la letra de `semantic.typography.body.font-family`**, así que no hace falta poner esa clase en cada texto: solo en el que tenga que usar otra letra.
 
 El valor base de un grupo, que en `tokens.json` se llama `$root`, se nombra como el grupo: `semantic.color.background.brand` es `semantic.color.background.brand.$root`.
 
@@ -38,13 +41,13 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 | Archivo | Qué es |
 | --- | --- |
 | `src/styles/tokens.css` | Una variable CSS por token, con su valor o con el token al que apunta. |
-| `src/styles/theme.css` | El bloque `@theme` de Tailwind: crea las clases de esta tabla. |
+| `src/styles/theme.css` | El bloque `@theme` de Tailwind, que crea las clases de esta tabla, y la letra de toda la app. |
 | `src/styles/token-classes.json` | La misma tabla, en el formato que lee la página **Fundamentos/Semánticos** de Storybook. |
 | `docs/tokens.md` | Esta página. |
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (97)
+## Semánticos (103)
 
 ### Color de fondo
 
@@ -127,21 +130,27 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
+| `semantic.typography.display.font-family` | `font-family-display` | `--ds-semantic-typography-display-font-family` |
 | `semantic.typography.display.font-size` | `text-display`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-display-font-size` |
 | `semantic.typography.display.line-height` | `leading-display` | `--ds-semantic-typography-display-line-height` |
 | `semantic.typography.display.font-weight` | `font-display` | `--ds-semantic-typography-display-font-weight` |
+| `semantic.typography.heading.font-family` | `font-family-heading` | `--ds-semantic-typography-heading-font-family` |
 | `semantic.typography.heading.font-size` | `text-heading`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-heading-font-size` |
 | `semantic.typography.heading.line-height` | `leading-heading` | `--ds-semantic-typography-heading-line-height` |
 | `semantic.typography.heading.font-weight` | `font-heading` | `--ds-semantic-typography-heading-font-weight` |
+| `semantic.typography.title.font-family` | `font-family-title` | `--ds-semantic-typography-title-font-family` |
 | `semantic.typography.title.font-size` | `text-title`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-title-font-size` |
 | `semantic.typography.title.line-height` | `leading-title` | `--ds-semantic-typography-title-line-height` |
 | `semantic.typography.title.font-weight` | `font-title` | `--ds-semantic-typography-title-font-weight` |
+| `semantic.typography.body.font-family` | `font-family-body` | `--ds-semantic-typography-body-font-family` |
 | `semantic.typography.body.font-size` | `text-body`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-body-font-size` |
 | `semantic.typography.body.line-height` | `leading-body` | `--ds-semantic-typography-body-line-height` |
 | `semantic.typography.body.font-weight` | `font-body` | `--ds-semantic-typography-body-font-weight` |
+| `semantic.typography.label.font-family` | `font-family-label` | `--ds-semantic-typography-label-font-family` |
 | `semantic.typography.label.font-size` | `text-label`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-label-font-size` |
 | `semantic.typography.label.line-height` | `leading-label` | `--ds-semantic-typography-label-line-height` |
 | `semantic.typography.label.font-weight` | `font-label` | `--ds-semantic-typography-label-font-weight` |
+| `semantic.typography.caption.font-family` | `font-family-caption` | `--ds-semantic-typography-caption-font-family` |
 | `semantic.typography.caption.font-size` | `text-caption`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-caption-font-size` |
 | `semantic.typography.caption.line-height` | `leading-caption` | `--ds-semantic-typography-caption-line-height` |
 | `semantic.typography.caption.font-weight` | `font-caption` | `--ds-semantic-typography-caption-font-weight` |

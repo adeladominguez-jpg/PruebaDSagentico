@@ -2,10 +2,6 @@
 // Leen el grupo «semantic» de tokens/tokens.json y siguen cada alias hasta su
 // primitivo: no guardan ningún valor propio. La clase de Tailwind de cada token
 // sale de src/styles/token-classes.json, que genera «npm run tokens».
-import '@fontsource/space-grotesk/400.css'
-import '@fontsource/space-grotesk/500.css'
-import '@fontsource/space-grotesk/600.css'
-import '@fontsource/space-grotesk/700.css'
 import { IconHeartbeat } from '@tabler/icons-react'
 import type { CSSProperties, ReactNode } from 'react'
 
@@ -64,10 +60,8 @@ function contraste(a: string, b: string) {
 
 const semantic = (tokens: Nodo) => hijo(tokens, 'semantic')
 const color = (tokens: Nodo, elemento: string) => hijo(hijo(semantic(tokens), 'color'), elemento)
-const familiaSans = (tokens: Nodo) =>
-  (buscar(tokens, 'font-family.sans').$value as string[])
-    .map((f) => (f.includes(' ') ? `"${f}"` : f))
-    .join(', ')
+// Una lista de letras («Space Grotesk», «sans-serif»…) escrita como en CSS.
+const familiaCss = (lista: string[]) => lista.map((f) => (f.includes(' ') ? `"${f}"` : f)).join(', ')
 
 // Con qué texto se usa cada fondo, y sobre qué fondo se usa cada texto o icono.
 function textoSobreFondo(nombre: string) {
@@ -310,7 +304,6 @@ export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases 
 // Estilos de texto: una frase de ejemplo con cada uno.
 export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const tipografia = hijo(semantic(tokens), 'typography')
-  const sans = familiaSans(tokens)
   return (
     <div>
       {Object.entries(tipografia)
@@ -319,6 +312,7 @@ export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases 
           const estilo = nodo as Nodo
           const pieza = (p: string) => estilo[p] as Token
           const valor = (p: string) => resolver(tokens, pieza(p).$value) as string | number
+          const familia = resolver(tokens, pieza('font-family').$value) as string[]
           return (
             <div
               key={nombre}
@@ -329,7 +323,7 @@ export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases 
             >
               <div
                 style={{
-                  fontFamily: sans,
+                  fontFamily: familiaCss(familia),
                   fontSize: valor('font-size'),
                   lineHeight: valor('line-height'),
                   fontWeight: valor('font-weight'),
@@ -344,8 +338,9 @@ export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases 
                 (tamaño, interlineado y peso juntos; por separado:{' '}
                 <ListaClases clases={clases} token={`semantic.typography.${nombre}.line-height`} /> y{' '}
                 <ListaClases clases={clases} token={`semantic.typography.${nombre}.font-weight`} />)
+                · letra: <ListaClases clases={clases} token={`semantic.typography.${nombre}.font-family`} />
                 <br />
-                font-size → {String(pieza('font-size').$value)} · {valor('font-size')} | line-height →{' '}
+                font-family → {String(pieza('font-family').$value)} · {familia[0]} | font-size → {String(pieza('font-size').$value)} · {valor('font-size')} | line-height →{' '}
                 {String(pieza('line-height').$value)} · {valor('line-height')} | font-weight →{' '}
                 {String(pieza('font-weight').$value)} · {valor('font-weight')}
               </div>

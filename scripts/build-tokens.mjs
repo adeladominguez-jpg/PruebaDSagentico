@@ -3,7 +3,8 @@
 //
 //   src/styles/tokens.css          una variable CSS por token
 //   src/styles/theme.css           el bloque @theme de Tailwind, que convierte los
-//                                  tokens semánticos y de componente en clases
+//                                  tokens semánticos y de componente en clases,
+//                                  y la letra de toda la app
 //   src/styles/token-classes.json  qué clase tiene cada token, para Storybook
 //   docs/tokens.md                 la tabla token → clase de Tailwind
 //
@@ -31,6 +32,9 @@ const ARCHIVOS = {
 }
 
 const PREFIJO = 'ds'
+
+// La letra de toda la app es la del texto normal.
+const LETRA_DE_LA_APP = ['semantic', 'typography', 'body', 'font-family']
 
 const AVISO = [
   'ARCHIVO GENERADO: no lo edites a mano.',
@@ -160,6 +164,10 @@ function clasesSemanticas(token, valor) {
   }
   if (grupo === 'typography') {
     const [estilo, pieza] = resto
+    // La clase de la letra no puede ser font-body: esa es la del peso.
+    if (pieza === 'font-family') {
+      return { tema: [[`--font-family-${estilo}`, valor]], clases: [`font-family-${estilo}`] }
+    }
     if (pieza === 'font-size') {
       return {
         tema: [[`--text-${estilo}`, valor]],
@@ -285,6 +293,11 @@ async function comprobarTailwind(filas, variablesTema, temaCss) {
         .map((v) => v.slice(prefijo.length)),
     )
   const colores = claves('--color-')
+  // Lo mismo con font-x: es letra si existe --font-x y peso si existe --font-weight-x.
+  const pesos = claves('--font-weight-')
+  for (const clave of claves('--font-')) {
+    if (!clave.startsWith('weight-') && pesos.has(clave)) problemas.push(`font-${clave} sería a la vez una letra y un peso.`)
+  }
   for (const [utilidad, prefijo] of [
     ['text', '--text-'],
     ['border', '--border-width-'],
@@ -369,7 +382,7 @@ function escribirTokensCss(tokens, valores) {
   return lineas.join('\n')
 }
 
-function escribirTemaCss(filas) {
+function escribirTemaCss(filas, letraDeLaApp) {
   const lineas = [
     ...comentarioCss([
       ...AVISO,
@@ -380,6 +393,8 @@ function escribirTemaCss(filas) {
       '',
       '«inline» hace que cada clase use directamente la variable del token, la',
       'de tokens.css. Las escalas de Tailwind (bg-blue-600, p-4…) no cambian.',
+      '',
+      `Al final, la letra de toda la app: la de ${nombreCorto(LETRA_DE_LA_APP)}.`,
     ]),
     '',
     '@theme inline {',
@@ -399,7 +414,18 @@ function escribirTemaCss(filas) {
     for (const [variable, valor] of fila.tema) lineas.push(`  ${variable}: ${valor};`)
     bloqueAnterior = bloque
   }
-  lineas.push('}', '')
+  lineas.push(
+    '}',
+    '',
+    `/* La letra de toda la app: ${nombreCorto(LETRA_DE_LA_APP)}. */`,
+    '@layer base {',
+    '  html,',
+    '  :host {',
+    `    font-family: var(${letraDeLaApp});`,
+    '  }',
+    '}',
+    '',
+  )
   return lineas.join('\n')
 }
 
@@ -450,6 +476,7 @@ function escribirTabla(filas, tokens) {
     '| `semantic.color.background.brand` | `bg-` (fondo) | `bg-background-brand` |',
     '| `semantic.color.icon.neutral` | `text-` (color de texto e icono) | `text-icon-neutral` |',
     '| `semantic.typography.heading` | `text-` (estilo de texto) | `text-heading` |',
+    '| `semantic.typography.heading.font-family` | `font-` (letra) | `font-family-heading` |',
     '| `semantic.space.md` | `p-` (relleno), `gap-` (separación)… | `p-space-md` |',
     '| `semantic.radius.md` | `rounded-` (redondeo) | `rounded-radius-md` |',
     '| `semantic.elevation.md` | `shadow-` (sombra) | `shadow-elevation-md` |',
@@ -457,6 +484,8 @@ function escribirTabla(filas, tokens) {
     '| `component.button.padding-x.md` | `px-` (relleno a los lados) | `px-button-padding-x-md` |',
     '',
     'Los grosores semánticos no repiten la palabra `border`: `semantic.border-width.default` es `border-width-default`.',
+    '',
+    `La clase de la letra lleva \`family\` (\`font-family-heading\`), porque \`font-heading\` ya es la del peso. **Toda la app usa la letra de \`${nombreCorto(LETRA_DE_LA_APP)}\`**, así que no hace falta poner esa clase en cada texto: solo en el que tenga que usar otra letra.`,
     '',
     'El valor base de un grupo, que en `tokens.json` se llama `$root`, se nombra como el grupo: `semantic.color.background.brand` es `semantic.color.background.brand.$root`.',
     '',
@@ -475,7 +504,7 @@ function escribirTabla(filas, tokens) {
     '| Archivo | Qué es |',
     '| --- | --- |',
     '| `src/styles/tokens.css` | Una variable CSS por token, con su valor o con el token al que apunta. |',
-    '| `src/styles/theme.css` | El bloque `@theme` de Tailwind: crea las clases de esta tabla. |',
+    '| `src/styles/theme.css` | El bloque `@theme` de Tailwind, que crea las clases de esta tabla, y la letra de toda la app. |',
     '| `src/styles/token-classes.json` | La misma tabla, en el formato que lee la página **Fundamentos/Semánticos** de Storybook. |',
     '| `docs/tokens.md` | Esta página. |',
     '',
@@ -530,7 +559,8 @@ async function generar() {
     filas.push({ token, ...fila })
   }
 
-  const temaCss = escribirTemaCss(filas)
+  if (!rutas.has(nombreCorto(LETRA_DE_LA_APP))) fallo(`Falta ${nombreCorto(LETRA_DE_LA_APP)}: es la letra de toda la app.`)
+  const temaCss = escribirTemaCss(filas, variableCss(LETRA_DE_LA_APP))
   const clasesComprobadas = await comprobarTailwind(filas, variablesTema, temaCss)
 
   return {
