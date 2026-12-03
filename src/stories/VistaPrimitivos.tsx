@@ -1,10 +1,6 @@
 // Piezas de la página «Fundamentos/Primitivos» de Storybook.
 // Pintan cada grupo de tokens/tokens.json tal como viene en el archivo:
 // no guardan ningún valor propio, así que si el archivo cambia, la página cambia.
-import '@fontsource/space-grotesk/400.css'
-import '@fontsource/space-grotesk/500.css'
-import '@fontsource/space-grotesk/600.css'
-import '@fontsource/space-grotesk/700.css'
 import type { CSSProperties, ReactNode } from 'react'
 
 type Grupo = Record<string, unknown>

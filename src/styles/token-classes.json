@@ -178,6 +178,9 @@
     "border-border-focus",
     "outline-border-focus"
   ],
+  "semantic.typography.display.font-family": [
+    "font-family-display"
+  ],
   "semantic.typography.display.font-size": [
     "text-display"
   ],
@@ -186,6 +189,9 @@
   ],
   "semantic.typography.display.font-weight": [
     "font-display"
+  ],
+  "semantic.typography.heading.font-family": [
+    "font-family-heading"
   ],
   "semantic.typography.heading.font-size": [
     "text-heading"
@@ -196,6 +202,9 @@
   "semantic.typography.heading.font-weight": [
     "font-heading"
   ],
+  "semantic.typography.title.font-family": [
+    "font-family-title"
+  ],
   "semantic.typography.title.font-size": [
     "text-title"
   ],
@@ -204,6 +213,9 @@
   ],
   "semantic.typography.title.font-weight": [
     "font-title"
+  ],
+  "semantic.typography.body.font-family": [
+    "font-family-body"
   ],
   "semantic.typography.body.font-size": [
     "text-body"
@@ -214,6 +226,9 @@
   "semantic.typography.body.font-weight": [
     "font-body"
   ],
+  "semantic.typography.label.font-family": [
+    "font-family-label"
+  ],
   "semantic.typography.label.font-size": [
     "text-label"
   ],
@@ -222,6 +237,9 @@
   ],
   "semantic.typography.label.font-weight": [
     "font-label"
+  ],
+  "semantic.typography.caption.font-family": [
+    "font-family-caption"
   ],
   "semantic.typography.caption.font-size": [
     "text-caption"

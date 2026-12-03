@@ -78,7 +78,7 @@ Ejemplos:
 
 | Grupo | Cómo se nombra | Ejemplo |
 | --- | --- | --- |
-| `typography` | `[estilo].[propiedad]`. Los estilos son `display`, `heading`, `title`, `body`, `label` y `caption`, y cada uno tiene `font-size`, `line-height` y `font-weight`. El interlineado es siempre un alias a la escala `line-height`, nunca una proporción como `1.5`. | `semantic.typography.body.line-height` → `{line-height.600}` |
+| `typography` | `[estilo].[propiedad]`. Los estilos son `display`, `heading`, `title`, `body`, `label` y `caption`, y cada uno tiene `font-family`, `font-size`, `line-height` y `font-weight`. La letra de `body` es la de toda la app. El interlineado es siempre un alias a la escala `line-height`, nunca una proporción como `1.5`. | `semantic.typography.body.line-height` → `{line-height.600}` |
 | `space` | En tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` y `4xl` | `semantic.space.md` → `{spacing.300}` |
 | `radius` | En tallas: `none`, `sm`, `md`, `lg`, `xl` y `full` | `semantic.radius.md` → `{radius.200}` |
 | `border-width` | `default`, `strong` y `focus` | `semantic.border-width.focus` → `{border-width.2}` |
@@ -200,7 +200,7 @@ DTCG es el formato estándar para guardar tokens en un archivo JSON que entiende
 El navegador no lee `tokens.json`. El comando `npm run tokens` (el script `scripts/build-tokens.mjs`) genera a partir de él estos archivos, que no se editan a mano:
 
 - **`src/styles/tokens.css`:** una variable CSS por token, como `--ds-component-button-background-brand`. Los alias apuntan a la variable de su token, así que la cadena componente → semántico → primitivo se mantiene.
-- **`src/styles/theme.css`:** el bloque `@theme` de Tailwind. Convierte cada token semántico y de componente en una clase, como `bg-button-background-brand`.
+- **`src/styles/theme.css`:** el bloque `@theme` de Tailwind. Convierte cada token semántico y de componente en una clase, como `bg-button-background-brand`. Además, pone en toda la app la letra de `semantic.typography.body.font-family`.
 - **`src/styles/token-classes.json`:** la clase de cada token, para la página **Fundamentos/Semánticos** de Storybook.
 - **[`docs/tokens.md`](../docs/tokens.md):** la tabla de cada token con su clase, y cómo se forma el nombre de una clase.
 
