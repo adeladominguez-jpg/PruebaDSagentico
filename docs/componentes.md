@@ -2,15 +2,22 @@
 
 Una fila por componente de `src/components/`.
 
-| Componente | Storybook | Solo tokens |
-| --- | :---: | :---: |
-| Badge | ✅ | ❌ |
-| Button | ✅ | ❌ |
-| Card | ✅ | ❌ |
-| Input | ✅ | ❌ |
+| Componente | Storybook | Solo tokens | Accesibilidad |
+| --- | :---: | :---: | :---: |
+| Badge | ✅ | ❌ | ✅ |
+| Button | ✅ | ❌ | ✅ |
+| Card | ✅ | ❌ | ✅ |
+| Input | ✅ | ❌ | ✅ |
 
 - **Storybook:** ✅ si el componente tiene historia en Storybook.
 - **Solo tokens:** ✅ si todos sus colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token, como pide el principio 1 del ADR-001 (`docs/adr/001-alcance.md`). Lo comprueba una búsqueda en el código.
+- **Accesibilidad:** ✅ si el componente pasa las cuatro reglas de `docs/accesibilidad.md`, como pide el principio 3 del ADR-001. Así se comprueba cada una:
+  - **Contraste:** `npm run contrast` da 0 parejas que no cumplen.
+  - **Navegación por teclado:** su historia **Teclado** da «PASS» en la pestaña Interactions.
+  - **Nombre accesible:** cada botón y campo de sus historias tiene nombre, y TypeScript no deja escribir uno sin él.
+  - **Lectura con lector de pantalla:** sus encabezados van en orden, sus iconos están ocultos junto a un texto que dice lo mismo, y sus imágenes de adorno llevan `alt=""`.
+
+  Además, el panel **Accessibility** de Storybook da 0 fallos en todas sus historias. Hoy se comprueba solo en modo claro, porque el modo oscuro todavía no existe. Cuando exista, hay que volver a comprobar las cuatro reglas en oscuro.
 
 ## Qué falta para el ✅ en «Solo tokens»
 

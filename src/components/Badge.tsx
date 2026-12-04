@@ -1,15 +1,24 @@
 import type { TablerIcon } from '@tabler/icons-react'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 type BadgeSize = 'sm' | 'md'
 
-export type BadgeProps = ComponentProps<'span'> & {
+export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
+  /**
+   * Texto de la etiqueta. Es obligatorio: el icono está oculto para el lector
+   * de pantalla, así que el texto es lo único que oye. Que diga lo que
+   * significa por sí solo: «Caducado», no solo «3».
+   */
+  children: Exclude<ReactNode, null | undefined | boolean>
   /** Qué comunica la etiqueta. Por defecto, 'neutral'. */
   variant?: BadgeVariant
   /** Tamaño de la etiqueta. Por defecto, 'md'. */
   size?: BadgeSize
-  /** Icono de Tabler Icons delante del texto. */
+  /**
+   * Icono de Tabler Icons delante del texto. Es decorativo: el lector de
+   * pantalla no lo dice, porque el texto ya lo cuenta.
+   */
   icon?: TablerIcon
 }
 

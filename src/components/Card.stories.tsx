@@ -110,12 +110,15 @@ export const TituloNivel2: Story = {
 
 // Con imagen
 
+// La ilustración solo adorna: el título ya dice de qué es la tarjeta. Por eso
+// lleva alt vacío, y el lector de pantalla se la salta. Si la imagen enseñara
+// algo que no dice el texto, como una gráfica, el alt lo contaría.
 export const ConImagen: Story = {
   name: 'Con imagen',
   args: {
     image: {
       src: imagenRevision,
-      alt: 'Ilustración de un estetoscopio',
+      alt: '',
     },
     title: 'Revisión de medicina general',
     description: 'Te toca una vez al año. La última fue en enero.',
