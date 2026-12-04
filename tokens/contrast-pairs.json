@@ -1,0 +1,74 @@
+{
+  "$description": "Reglas de contraste del design system, por grupos y no pareja a pareja. «npm run contrast» saca de aquí todas las parejas, calcula el contraste de cada una y lo escribe en docs/contraste.md. Un token nuevo de texto, icono o borde entra solo en su regla por su nombre. Un fondo nuevo hay que añadirlo a su grupo.",
+  "backgrounds": {
+    "$description": "Grupos de fondos semánticos. Cada fondo va en un grupo, o en «exempt» si no lleva nada que necesite contraste. Si un fondo no está en ninguno, «npm run contrast» se para y lo dice.",
+    "light": {
+      "$description": "Llevan encima texto, iconos y bordes normales, los que no terminan en inverted.",
+      "tokens": [
+        "color.background.neutral",
+        "color.background.neutral.subtle",
+        "color.background.neutral.strong",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.brand.subtle",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.danger.subtle"
+      ]
+    },
+    "strong": {
+      "$description": "Llevan encima texto e iconos inverted.",
+      "tokens": [
+        "color.background.brand",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info",
+        "color.background.success",
+        "color.background.warning",
+        "color.background.danger",
+        "color.background.danger.hover",
+        "color.background.danger.pressed",
+        "color.background.neutral.inverted"
+      ]
+    }
+  },
+  "exempt": {
+    "$description": "Tokens que no necesitan contraste, como dice el principio 3 del ADR-001. No entran en ninguna regla. Un asterisco (*) vale por cualquier texto.",
+    "*.disabled": "Lo desactivado no necesita contraste (criterios 1.4.3 y 1.4.11 de WCAG 2.2). Vale para el texto, los iconos y el fondo desactivados.",
+    "color.border.neutral": "Borde decorativo: separa zonas, como la línea del pie de una tarjeta, y no sirve para reconocer un control (criterio 1.4.11)."
+  },
+  "rules": [
+    {
+      "name": "Texto sobre fondos claros",
+      "$description": "Todo color.text que no sea inverted, sobre todos los fondos claros.",
+      "kind": "text",
+      "minContrast": 4.5,
+      "checks": [{ "foreground": "color.text", "inverted": false, "on": "light" }]
+    },
+    {
+      "name": "Texto inverted sobre fondos fuertes",
+      "$description": "Todo color.text que termine en inverted, sobre todos los fondos fuertes.",
+      "kind": "text",
+      "minContrast": 4.5,
+      "checks": [{ "foreground": "color.text", "inverted": true, "on": "strong" }]
+    },
+    {
+      "name": "Bordes sobre fondos claros",
+      "$description": "Todo color.border que no sea inverted, como color.border.neutral.strong y color.border.focus, sobre todos los fondos claros. color.border.focus.inverted es el anillo blanco del foco, que está para los fondos oscuros.",
+      "kind": "ui",
+      "minContrast": 3,
+      "checks": [{ "foreground": "color.border", "inverted": false, "on": "light" }]
+    },
+    {
+      "name": "Iconos, como el texto",
+      "$description": "Todo color.icon que no sea inverted, sobre los fondos claros, y todo color.icon que termine en inverted, sobre los fuertes.",
+      "kind": "ui",
+      "minContrast": 3,
+      "checks": [
+        { "foreground": "color.icon", "inverted": false, "on": "light" },
+        { "foreground": "color.icon", "inverted": true, "on": "strong" }
+      ]
+    }
+  ]
+}
