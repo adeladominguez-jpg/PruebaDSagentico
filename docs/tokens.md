@@ -28,9 +28,9 @@ El valor base de un grupo, que en `tokens.json` se llama `$root`, se nombra como
 
 La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mismo tipo:
 
-- **Un color** sirve con cualquier utilidad de color: `bg-`, `text-`, `border-`, `outline-`…
+- **Un color** sirve con cualquier utilidad de color: `bg-`, `text-`, `border-`, `outline-`, `ring-`…
 - **Un espacio** sirve con cualquier utilidad de medida: `p-`, `px-`, `m-`, `gap-`, `left-`…
-- **Un grosor** sirve para el borde (`border-`, `border-t-`…) y para el contorno de foco (`outline-`).
+- **Un grosor** sirve para el borde (`border-`, `border-t-`…) y para los dos anillos del foco: el de dentro (`ring-`) y el de fuera (`outline-`).
 
 **Ninguna clase se llama igual que una de Tailwind** y **las escalas de Tailwind no cambian**: `bg-blue-600`, `text-sm` o `p-4` siguen existiendo, con sus valores de siempre. `npm run tokens` lo comprueba cada vez y se para si algo choca.
 
@@ -47,7 +47,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (103)
+## Semánticos (104)
 
 ### Color de fondo
 
@@ -117,14 +117,15 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
-| `semantic.color.border.neutral` | `border-border-neutral` · `outline-border-neutral` | `--ds-semantic-color-border-neutral` |
-| `semantic.color.border.neutral.strong` | `border-border-neutral-strong` · `outline-border-neutral-strong` | `--ds-semantic-color-border-neutral-strong` |
-| `semantic.color.border.brand` | `border-border-brand` · `outline-border-brand` | `--ds-semantic-color-border-brand` |
-| `semantic.color.border.info` | `border-border-info` · `outline-border-info` | `--ds-semantic-color-border-info` |
-| `semantic.color.border.success` | `border-border-success` · `outline-border-success` | `--ds-semantic-color-border-success` |
-| `semantic.color.border.warning` | `border-border-warning` · `outline-border-warning` | `--ds-semantic-color-border-warning` |
-| `semantic.color.border.danger` | `border-border-danger` · `outline-border-danger` | `--ds-semantic-color-border-danger` |
-| `semantic.color.border.focus` | `border-border-focus` · `outline-border-focus` | `--ds-semantic-color-border-focus` |
+| `semantic.color.border.neutral` | `border-border-neutral` · `outline-border-neutral` · `ring-border-neutral` | `--ds-semantic-color-border-neutral` |
+| `semantic.color.border.neutral.strong` | `border-border-neutral-strong` · `outline-border-neutral-strong` · `ring-border-neutral-strong` | `--ds-semantic-color-border-neutral-strong` |
+| `semantic.color.border.brand` | `border-border-brand` · `outline-border-brand` · `ring-border-brand` | `--ds-semantic-color-border-brand` |
+| `semantic.color.border.info` | `border-border-info` · `outline-border-info` · `ring-border-info` | `--ds-semantic-color-border-info` |
+| `semantic.color.border.success` | `border-border-success` · `outline-border-success` · `ring-border-success` | `--ds-semantic-color-border-success` |
+| `semantic.color.border.warning` | `border-border-warning` · `outline-border-warning` · `ring-border-warning` | `--ds-semantic-color-border-warning` |
+| `semantic.color.border.danger` | `border-border-danger` · `outline-border-danger` · `ring-border-danger` | `--ds-semantic-color-border-danger` |
+| `semantic.color.border.focus` | `border-border-focus` · `outline-border-focus` · `ring-border-focus` | `--ds-semantic-color-border-focus` |
+| `semantic.color.border.focus.inverted` | `border-border-focus-inverted` · `outline-border-focus-inverted` · `ring-border-focus-inverted` | `--ds-semantic-color-border-focus-inverted` |
 
 ### Estilos de texto
 
@@ -185,9 +186,9 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
-| `semantic.border-width.default` | `border-width-default` · `outline-width-default` | `--ds-semantic-border-width-default` |
-| `semantic.border-width.strong` | `border-width-strong` · `outline-width-strong` | `--ds-semantic-border-width-strong` |
-| `semantic.border-width.focus` | `border-width-focus` · `outline-width-focus` | `--ds-semantic-border-width-focus` |
+| `semantic.border-width.default` | `border-width-default` · `outline-width-default` · `ring-width-default` | `--ds-semantic-border-width-default` |
+| `semantic.border-width.strong` | `border-width-strong` · `outline-width-strong` · `ring-width-strong` | `--ds-semantic-border-width-strong` |
+| `semantic.border-width.focus` | `border-width-focus` · `outline-width-focus` · `ring-width-focus` | `--ds-semantic-border-width-focus` |
 
 ### Elevación
 
@@ -197,9 +198,9 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.elevation.md` | `shadow-elevation-md` | `--ds-semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--ds-semantic-elevation-lg` |
 
-## Componentes (117)
+## Componentes (120)
 
-### Button (39)
+### Button (40)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -223,8 +224,9 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.button.icon.neutral` | `text-button-icon-neutral` | `--ds-component-button-icon-neutral` |
 | `component.button.icon.neutral.disabled` | `text-button-icon-neutral-disabled` | `--ds-component-button-icon-neutral-disabled` |
 | `component.button.icon.danger.inverted` | `text-button-icon-danger-inverted` | `--ds-component-button-icon-danger-inverted` |
-| `component.button.border.neutral.strong` | `border-button-border-neutral-strong` · `outline-button-border-neutral-strong` | `--ds-component-button-border-neutral-strong` |
-| `component.button.border.focus` | `border-button-border-focus` · `outline-button-border-focus` | `--ds-component-button-border-focus` |
+| `component.button.border.neutral.strong` | `border-button-border-neutral-strong` · `outline-button-border-neutral-strong` · `ring-button-border-neutral-strong` | `--ds-component-button-border-neutral-strong` |
+| `component.button.border.focus` | `border-button-border-focus` · `outline-button-border-focus` · `ring-button-border-focus` | `--ds-component-button-border-focus` |
+| `component.button.border.focus.inverted` | `border-button-border-focus-inverted` · `outline-button-border-focus-inverted` · `ring-button-border-focus-inverted` | `--ds-component-button-border-focus-inverted` |
 | `component.button.font-size.sm` | `text-button-font-size-sm` | `--ds-component-button-font-size-sm` |
 | `component.button.font-size.md` | `text-button-font-size-md` | `--ds-component-button-font-size-md` |
 | `component.button.font-size.lg` | `text-button-font-size-lg` | `--ds-component-button-font-size-lg` |
@@ -239,11 +241,11 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.button.gap.md` | `gap-button-gap-md` | `--ds-component-button-gap-md` |
 | `component.button.gap.lg` | `gap-button-gap-lg` | `--ds-component-button-gap-lg` |
 | `component.button.radius` | `rounded-button-radius` | `--ds-component-button-radius` |
-| `component.button.border-width.default` | `border-button-border-width-default` · `outline-button-border-width-default` | `--ds-component-button-border-width-default` |
-| `component.button.border-width.focus` | `border-button-border-width-focus` · `outline-button-border-width-focus` | `--ds-component-button-border-width-focus` |
+| `component.button.border-width.default` | `border-button-border-width-default` · `outline-button-border-width-default` · `ring-button-border-width-default` | `--ds-component-button-border-width-default` |
+| `component.button.border-width.focus` | `border-button-border-width-focus` · `outline-button-border-width-focus` · `ring-button-border-width-focus` | `--ds-component-button-border-width-focus` |
 | `component.button.focus-offset` | `outline-offset-button-focus-offset` | `--ds-component-button-focus-offset` |
 
-### Input (28)
+### Input (30)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -255,9 +257,10 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.input.text.danger` | `text-input-text-danger` | `--ds-component-input-text-danger` |
 | `component.input.icon.neutral.subtle` | `text-input-icon-neutral-subtle` | `--ds-component-input-icon-neutral-subtle` |
 | `component.input.icon.danger` | `text-input-icon-danger` | `--ds-component-input-icon-danger` |
-| `component.input.border.neutral.strong` | `border-input-border-neutral-strong` · `outline-input-border-neutral-strong` | `--ds-component-input-border-neutral-strong` |
-| `component.input.border.focus` | `border-input-border-focus` · `outline-input-border-focus` | `--ds-component-input-border-focus` |
-| `component.input.border.danger` | `border-input-border-danger` · `outline-input-border-danger` | `--ds-component-input-border-danger` |
+| `component.input.border.neutral.strong` | `border-input-border-neutral-strong` · `outline-input-border-neutral-strong` · `ring-input-border-neutral-strong` | `--ds-component-input-border-neutral-strong` |
+| `component.input.border.focus` | `border-input-border-focus` · `outline-input-border-focus` · `ring-input-border-focus` | `--ds-component-input-border-focus` |
+| `component.input.border.focus.inverted` | `border-input-border-focus-inverted` · `outline-input-border-focus-inverted` · `ring-input-border-focus-inverted` | `--ds-component-input-border-focus-inverted` |
+| `component.input.border.danger` | `border-input-border-danger` · `outline-input-border-danger` · `ring-input-border-danger` | `--ds-component-input-border-danger` |
 | `component.input.font-size.label` | `text-input-font-size-label` | `--ds-component-input-font-size-label` |
 | `component.input.font-size.value` | `text-input-font-size-value` | `--ds-component-input-font-size-value` |
 | `component.input.font-size.message` | `text-input-font-size-message` | `--ds-component-input-font-size-message` |
@@ -273,8 +276,9 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.input.gap` | `gap-input-gap` | `--ds-component-input-gap` |
 | `component.input.message-gap` | `gap-input-message-gap` | `--ds-component-input-message-gap` |
 | `component.input.radius` | `rounded-input-radius` | `--ds-component-input-radius` |
-| `component.input.border-width.default` | `border-input-border-width-default` · `outline-input-border-width-default` | `--ds-component-input-border-width-default` |
-| `component.input.border-width.focus` | `border-input-border-width-focus` · `outline-input-border-width-focus` | `--ds-component-input-border-width-focus` |
+| `component.input.border-width.default` | `border-input-border-width-default` · `outline-input-border-width-default` · `ring-input-border-width-default` | `--ds-component-input-border-width-default` |
+| `component.input.border-width.focus` | `border-input-border-width-focus` · `outline-input-border-width-focus` · `ring-input-border-width-focus` | `--ds-component-input-border-width-focus` |
+| `component.input.focus-offset` | `outline-offset-input-focus-offset` | `--ds-component-input-focus-offset` |
 
 ### Card (23)
 
@@ -286,7 +290,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.card.text.neutral` | `text-card-text-neutral` | `--ds-component-card-text-neutral` |
 | `component.card.text.neutral.subtle` | `text-card-text-neutral-subtle` | `--ds-component-card-text-neutral-subtle` |
 | `component.card.icon.brand` | `text-card-icon-brand` | `--ds-component-card-icon-brand` |
-| `component.card.border.neutral` | `border-card-border-neutral` · `outline-card-border-neutral` | `--ds-component-card-border-neutral` |
+| `component.card.border.neutral` | `border-card-border-neutral` · `outline-card-border-neutral` · `ring-card-border-neutral` | `--ds-component-card-border-neutral` |
 | `component.card.font-size.title` | `text-card-font-size-title` | `--ds-component-card-font-size-title` |
 | `component.card.font-size.description` | `text-card-font-size-description` | `--ds-component-card-font-size-description` |
 | `component.card.line-height.title` | `leading-card-line-height-title` | `--ds-component-card-line-height-title` |
@@ -301,7 +305,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.card.footer-padding-top` | `pt-card-footer-padding-top` | `--ds-component-card-footer-padding-top` |
 | `component.card.radius` | `rounded-card-radius` | `--ds-component-card-radius` |
 | `component.card.icon-radius` | `rounded-card-icon-radius` | `--ds-component-card-icon-radius` |
-| `component.card.border-width` | `border-card-border-width` · `outline-card-border-width` | `--ds-component-card-border-width` |
+| `component.card.border-width` | `border-card-border-width` · `outline-card-border-width` · `ring-card-border-width` | `--ds-component-card-border-width` |
 | `component.card.shadow` | `shadow-card-shadow` | `--ds-component-card-shadow` |
 
 ### Badge (27)

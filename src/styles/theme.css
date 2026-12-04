@@ -77,6 +77,7 @@
   --color-border-warning: var(--ds-semantic-color-border-warning);
   --color-border-danger: var(--ds-semantic-color-border-danger);
   --color-border-focus: var(--ds-semantic-color-border-focus);
+  --color-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
 
   /* Semánticos · Estilos de texto */
   --font-family-display: var(--ds-semantic-typography-display-font-family);
@@ -139,10 +140,13 @@
   /* Semánticos · Grosor de borde */
   --border-width-width-default: var(--ds-semantic-border-width-default);
   --outline-width-width-default: var(--ds-semantic-border-width-default);
+  --ring-width-width-default: var(--ds-semantic-border-width-default);
   --border-width-width-strong: var(--ds-semantic-border-width-strong);
   --outline-width-width-strong: var(--ds-semantic-border-width-strong);
+  --ring-width-width-strong: var(--ds-semantic-border-width-strong);
   --border-width-width-focus: var(--ds-semantic-border-width-focus);
   --outline-width-width-focus: var(--ds-semantic-border-width-focus);
+  --ring-width-width-focus: var(--ds-semantic-border-width-focus);
 
   /* Semánticos · Elevación */
   --shadow-elevation-sm: var(--ds-semantic-elevation-sm);
@@ -172,6 +176,7 @@
   --color-button-icon-danger-inverted: var(--ds-component-button-icon-danger-inverted);
   --color-button-border-neutral-strong: var(--ds-component-button-border-neutral-strong);
   --color-button-border-focus: var(--ds-component-button-border-focus);
+  --color-button-border-focus-inverted: var(--ds-component-button-border-focus-inverted);
   --text-button-font-size-sm: var(--ds-component-button-font-size-sm);
   --text-button-font-size-md: var(--ds-component-button-font-size-md);
   --text-button-font-size-lg: var(--ds-component-button-font-size-lg);
@@ -188,8 +193,10 @@
   --radius-button-radius: var(--ds-component-button-radius);
   --border-width-button-border-width-default: var(--ds-component-button-border-width-default);
   --outline-width-button-border-width-default: var(--ds-component-button-border-width-default);
+  --ring-width-button-border-width-default: var(--ds-component-button-border-width-default);
   --border-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
   --outline-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
+  --ring-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
   --outline-offset-button-focus-offset: var(--ds-component-button-focus-offset);
 
   /* Componentes · input */
@@ -203,6 +210,7 @@
   --color-input-icon-danger: var(--ds-component-input-icon-danger);
   --color-input-border-neutral-strong: var(--ds-component-input-border-neutral-strong);
   --color-input-border-focus: var(--ds-component-input-border-focus);
+  --color-input-border-focus-inverted: var(--ds-component-input-border-focus-inverted);
   --color-input-border-danger: var(--ds-component-input-border-danger);
   --text-input-font-size-label: var(--ds-component-input-font-size-label);
   --text-input-font-size-value: var(--ds-component-input-font-size-value);
@@ -221,8 +229,11 @@
   --radius-input-radius: var(--ds-component-input-radius);
   --border-width-input-border-width-default: var(--ds-component-input-border-width-default);
   --outline-width-input-border-width-default: var(--ds-component-input-border-width-default);
+  --ring-width-input-border-width-default: var(--ds-component-input-border-width-default);
   --border-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
   --outline-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
+  --ring-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
+  --outline-offset-input-focus-offset: var(--ds-component-input-focus-offset);
 
   /* Componentes · card */
   --color-card-background-neutral: var(--ds-component-card-background-neutral);
@@ -248,6 +259,7 @@
   --radius-card-icon-radius: var(--ds-component-card-icon-radius);
   --border-width-card-border-width: var(--ds-component-card-border-width);
   --outline-width-card-border-width: var(--ds-component-card-border-width);
+  --ring-width-card-border-width: var(--ds-component-card-border-width);
   --shadow-card-shadow: var(--ds-component-card-shadow);
 
   /* Componentes · badge */

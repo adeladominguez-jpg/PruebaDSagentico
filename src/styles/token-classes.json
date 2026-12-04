@@ -148,35 +148,48 @@
   ],
   "semantic.color.border.neutral": [
     "border-border-neutral",
-    "outline-border-neutral"
+    "outline-border-neutral",
+    "ring-border-neutral"
   ],
   "semantic.color.border.neutral.strong": [
     "border-border-neutral-strong",
-    "outline-border-neutral-strong"
+    "outline-border-neutral-strong",
+    "ring-border-neutral-strong"
   ],
   "semantic.color.border.brand": [
     "border-border-brand",
-    "outline-border-brand"
+    "outline-border-brand",
+    "ring-border-brand"
   ],
   "semantic.color.border.info": [
     "border-border-info",
-    "outline-border-info"
+    "outline-border-info",
+    "ring-border-info"
   ],
   "semantic.color.border.success": [
     "border-border-success",
-    "outline-border-success"
+    "outline-border-success",
+    "ring-border-success"
   ],
   "semantic.color.border.warning": [
     "border-border-warning",
-    "outline-border-warning"
+    "outline-border-warning",
+    "ring-border-warning"
   ],
   "semantic.color.border.danger": [
     "border-border-danger",
-    "outline-border-danger"
+    "outline-border-danger",
+    "ring-border-danger"
   ],
   "semantic.color.border.focus": [
     "border-border-focus",
-    "outline-border-focus"
+    "outline-border-focus",
+    "ring-border-focus"
+  ],
+  "semantic.color.border.focus.inverted": [
+    "border-border-focus-inverted",
+    "outline-border-focus-inverted",
+    "ring-border-focus-inverted"
   ],
   "semantic.typography.display.font-family": [
     "font-family-display"
@@ -310,15 +323,18 @@
   ],
   "semantic.border-width.default": [
     "border-width-default",
-    "outline-width-default"
+    "outline-width-default",
+    "ring-width-default"
   ],
   "semantic.border-width.strong": [
     "border-width-strong",
-    "outline-width-strong"
+    "outline-width-strong",
+    "ring-width-strong"
   ],
   "semantic.border-width.focus": [
     "border-width-focus",
-    "outline-width-focus"
+    "outline-width-focus",
+    "ring-width-focus"
   ],
   "semantic.elevation.sm": [
     "shadow-elevation-sm"
@@ -391,11 +407,18 @@
   ],
   "component.button.border.neutral.strong": [
     "border-button-border-neutral-strong",
-    "outline-button-border-neutral-strong"
+    "outline-button-border-neutral-strong",
+    "ring-button-border-neutral-strong"
   ],
   "component.button.border.focus": [
     "border-button-border-focus",
-    "outline-button-border-focus"
+    "outline-button-border-focus",
+    "ring-button-border-focus"
+  ],
+  "component.button.border.focus.inverted": [
+    "border-button-border-focus-inverted",
+    "outline-button-border-focus-inverted",
+    "ring-button-border-focus-inverted"
   ],
   "component.button.font-size.sm": [
     "text-button-font-size-sm"
@@ -441,11 +464,13 @@
   ],
   "component.button.border-width.default": [
     "border-button-border-width-default",
-    "outline-button-border-width-default"
+    "outline-button-border-width-default",
+    "ring-button-border-width-default"
   ],
   "component.button.border-width.focus": [
     "border-button-border-width-focus",
-    "outline-button-border-width-focus"
+    "outline-button-border-width-focus",
+    "ring-button-border-width-focus"
   ],
   "component.button.focus-offset": [
     "outline-offset-button-focus-offset"
@@ -476,15 +501,23 @@
   ],
   "component.input.border.neutral.strong": [
     "border-input-border-neutral-strong",
-    "outline-input-border-neutral-strong"
+    "outline-input-border-neutral-strong",
+    "ring-input-border-neutral-strong"
   ],
   "component.input.border.focus": [
     "border-input-border-focus",
-    "outline-input-border-focus"
+    "outline-input-border-focus",
+    "ring-input-border-focus"
+  ],
+  "component.input.border.focus.inverted": [
+    "border-input-border-focus-inverted",
+    "outline-input-border-focus-inverted",
+    "ring-input-border-focus-inverted"
   ],
   "component.input.border.danger": [
     "border-input-border-danger",
-    "outline-input-border-danger"
+    "outline-input-border-danger",
+    "ring-input-border-danger"
   ],
   "component.input.font-size.label": [
     "text-input-font-size-label"
@@ -533,11 +566,16 @@
   ],
   "component.input.border-width.default": [
     "border-input-border-width-default",
-    "outline-input-border-width-default"
+    "outline-input-border-width-default",
+    "ring-input-border-width-default"
   ],
   "component.input.border-width.focus": [
     "border-input-border-width-focus",
-    "outline-input-border-width-focus"
+    "outline-input-border-width-focus",
+    "ring-input-border-width-focus"
+  ],
+  "component.input.focus-offset": [
+    "outline-offset-input-focus-offset"
   ],
   "component.card.background.neutral": [
     "bg-card-background-neutral"
@@ -559,7 +597,8 @@
   ],
   "component.card.border.neutral": [
     "border-card-border-neutral",
-    "outline-card-border-neutral"
+    "outline-card-border-neutral",
+    "ring-card-border-neutral"
   ],
   "component.card.font-size.title": [
     "text-card-font-size-title"
@@ -605,7 +644,8 @@
   ],
   "component.card.border-width": [
     "border-card-border-width",
-    "outline-card-border-width"
+    "outline-card-border-width",
+    "ring-card-border-width"
   ],
   "component.card.shadow": [
     "shadow-card-shadow"

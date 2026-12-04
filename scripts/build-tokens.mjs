@@ -140,12 +140,14 @@ function valorCss(valor, tipo, rutas, dondeEsta) {
 // «typography.». Los grosores semánticos no repiten «border»:
 // border-width-default en lugar de border-border-width-default.
 
-// Qué utilidades usa cada color, según el elemento que pinta.
+// Qué utilidades usa cada color, según el elemento que pinta. Los colores de
+// borde sirven también para los dos anillos del foco: ring- (el de dentro) y
+// outline- (el de fuera).
 const UTILIDADES_COLOR = {
   background: ['bg'],
   text: ['text'],
   icon: ['text'],
-  border: ['border', 'outline'],
+  border: ['border', 'outline', 'ring'],
 }
 
 function utilidadesDeColor(elemento, token) {
@@ -208,8 +210,9 @@ function clasesSemanticas(token, valor) {
       tema: [
         [`--border-width-${clave}`, valor],
         [`--outline-width-${clave}`, valor],
+        [`--ring-width-${clave}`, valor],
       ],
-      clases: [`border-${clave}`, `outline-${clave}`],
+      clases: [`border-${clave}`, `outline-${clave}`, `ring-${clave}`],
     }
   }
   if (grupo === 'elevation') {
@@ -226,7 +229,10 @@ const MEDIDAS_COMPONENTE = [
   [(p) => p === 'radius' || p.endsWith('-radius'), (c) => ({ tema: [[`--radius-${c}`]], clases: [`rounded-${c}`] })],
   [
     (p) => p === 'border-width',
-    (c) => ({ tema: [[`--border-width-${c}`], [`--outline-width-${c}`]], clases: [`border-${c}`, `outline-${c}`] }),
+    (c) => ({
+      tema: [[`--border-width-${c}`], [`--outline-width-${c}`], [`--ring-width-${c}`]],
+      clases: [`border-${c}`, `outline-${c}`, `ring-${c}`],
+    }),
   ],
   [(p) => p.endsWith('offset'), (c) => ({ tema: [[`--outline-offset-${c}`]], clases: [`outline-offset-${c}`] })],
   [(p) => p === 'padding-x', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`px-${c}`] })],
@@ -302,6 +308,7 @@ async function comprobarTailwind(filas, variablesTema, temaCss) {
     ['text', '--text-'],
     ['border', '--border-width-'],
     ['outline', '--outline-width-'],
+    ['ring', '--ring-width-'],
   ]) {
     for (const clave of claves(prefijo)) {
       if (colores.has(clave)) problemas.push(`${utilidad}-${clave} sería a la vez un color y una medida.`)
@@ -491,9 +498,9 @@ function escribirTabla(filas, tokens) {
     '',
     'La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mismo tipo:',
     '',
-    '- **Un color** sirve con cualquier utilidad de color: `bg-`, `text-`, `border-`, `outline-`…',
+    '- **Un color** sirve con cualquier utilidad de color: `bg-`, `text-`, `border-`, `outline-`, `ring-`…',
     '- **Un espacio** sirve con cualquier utilidad de medida: `p-`, `px-`, `m-`, `gap-`, `left-`…',
-    '- **Un grosor** sirve para el borde (`border-`, `border-t-`…) y para el contorno de foco (`outline-`).',
+    '- **Un grosor** sirve para el borde (`border-`, `border-t-`…) y para los dos anillos del foco: el de dentro (`ring-`) y el de fuera (`outline-`).',
     '',
     '**Ninguna clase se llama igual que una de Tailwind** y **las escalas de Tailwind no cambian**: `bg-blue-600`, `text-sm` o `p-4` siguen existiendo, con sus valores de siempre. `npm run tokens` lo comprueba cada vez y se para si algo choca.',
     '',
