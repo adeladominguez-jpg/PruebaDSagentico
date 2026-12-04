@@ -222,7 +222,8 @@
   --ds-semantic-color-border-success: var(--ds-color-green-700);
   --ds-semantic-color-border-warning: var(--ds-color-orange-600);
   --ds-semantic-color-border-danger: var(--ds-color-red-600);
-  --ds-semantic-color-border-focus: var(--ds-color-brand-700);
+  --ds-semantic-color-border-focus: var(--ds-color-brand-900);
+  --ds-semantic-color-border-focus-inverted: var(--ds-color-white);
 
   --ds-semantic-typography-display-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-display-font-size: var(--ds-font-size-5xl);
@@ -298,6 +299,7 @@
   --ds-component-button-icon-danger-inverted: var(--ds-semantic-color-icon-danger-inverted);
   --ds-component-button-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
   --ds-component-button-border-focus: var(--ds-semantic-color-border-focus);
+  --ds-component-button-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
   --ds-component-button-font-size-sm: var(--ds-semantic-typography-label-font-size);
   --ds-component-button-font-size-md: var(--ds-semantic-typography-label-font-size);
   --ds-component-button-font-size-lg: var(--ds-semantic-typography-body-font-size);
@@ -314,7 +316,7 @@
   --ds-component-button-radius: var(--ds-semantic-radius-md);
   --ds-component-button-border-width-default: var(--ds-semantic-border-width-default);
   --ds-component-button-border-width-focus: var(--ds-semantic-border-width-focus);
-  --ds-component-button-focus-offset: var(--ds-semantic-space-2xs);
+  --ds-component-button-focus-offset: var(--ds-semantic-border-width-focus);
 
   --ds-component-input-background-neutral: var(--ds-semantic-color-background-neutral);
   --ds-component-input-background-neutral-disabled: var(--ds-semantic-color-background-neutral-disabled);
@@ -326,6 +328,7 @@
   --ds-component-input-icon-danger: var(--ds-semantic-color-icon-danger);
   --ds-component-input-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
   --ds-component-input-border-focus: var(--ds-semantic-color-border-focus);
+  --ds-component-input-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
   --ds-component-input-border-danger: var(--ds-semantic-color-border-danger);
   --ds-component-input-font-size-label: var(--ds-semantic-typography-label-font-size);
   --ds-component-input-font-size-value: var(--ds-semantic-typography-body-font-size);
@@ -344,6 +347,7 @@
   --ds-component-input-radius: var(--ds-semantic-radius-md);
   --ds-component-input-border-width-default: var(--ds-semantic-border-width-default);
   --ds-component-input-border-width-focus: var(--ds-semantic-border-width-focus);
+  --ds-component-input-focus-offset: var(--ds-semantic-border-width-focus);
 
   --ds-component-card-background-neutral: var(--ds-semantic-color-background-neutral);
   --ds-component-card-background-neutral-subtle: var(--ds-semantic-color-background-neutral-subtle);

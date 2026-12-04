@@ -160,11 +160,19 @@ function Ficha({
   )
 }
 
-function Contraste({ valor, minimo }: { valor: number; minimo?: number }) {
+function Contraste({
+  valor,
+  minimo,
+  etiqueta = 'Contraste',
+}: {
+  valor: number
+  minimo?: number
+  etiqueta?: string
+}) {
   const cumple = minimo === undefined || valor >= minimo
   return (
     <span style={{ display: 'block' }}>
-      Contraste {valor.toFixed(2)}:1
+      {etiqueta} {valor.toFixed(2)}:1
       {minimo !== undefined && (cumple ? ` ✓ (mínimo ${minimo}:1)` : ` ✗ (mínimo ${minimo}:1)`)}
     </span>
   )
@@ -260,14 +268,22 @@ export function ColoresTexto({
   )
 }
 
-// Bordes: una caja con cada borde sobre el fondo principal.
+// Bordes: una caja con cada borde sobre el fondo principal. Los dos anillos del
+// foco se enseñan juntos, como en los componentes: el de color (focus) sobre el
+// fondo claro y el blanco (focus.inverted) sobre el oscuro.
 export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
-  const fondo = resolver(tokens, porNombre(color(tokens, 'background'), 'neutral').$value) as string
+  const fondos = color(tokens, 'background')
+  const bordes = color(tokens, 'border')
+  const fondoClaro = resolver(tokens, porNombre(fondos, 'neutral').$value) as string
+  const fondoOscuro = resolver(tokens, porNombre(fondos, 'neutral.inverted').$value) as string
+  const anilloDentro = resolver(tokens, porNombre(bordes, 'focus').$value) as string
+  const anilloFuera = resolver(tokens, porNombre(bordes, 'focus.inverted').$value) as string
   return (
     <div style={estilos.rejilla}>
-      {tokensDe(color(tokens, 'border')).map(({ nombre, token }) => {
+      {tokensDe(bordes).map(({ nombre, token }) => {
         const valor = resolver(tokens, token.$value) as string
-        const esFoco = nombre === 'focus'
+        const esFoco = nombre === 'focus' || nombre === 'focus.inverted'
+        const fondo = nombre === 'focus.inverted' ? fondoOscuro : fondoClaro
         const decorativo = nombre === 'neutral'
         return (
           <div key={nombre} style={estilos.tarjeta} title={token.$description}>
@@ -276,8 +292,9 @@ export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases 
                 style={{
                   height: 40,
                   borderRadius: 8,
-                  border: esFoco ? '1px solid transparent' : `2px solid ${valor}`,
-                  outline: esFoco ? `2px solid ${valor}` : undefined,
+                  border: esFoco ? undefined : `2px solid ${valor}`,
+                  boxShadow: esFoco ? `0 0 0 2px ${anilloDentro}` : undefined,
+                  outline: esFoco ? `2px solid ${anilloFuera}` : undefined,
                   outlineOffset: esFoco ? 2 : undefined,
                 }}
               />
@@ -288,10 +305,19 @@ export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases 
               valor={valor}
               clases={clases}
               extra={
-                <Contraste
-                  valor={contraste(valor, fondo)}
-                  minimo={decorativo ? undefined : 3}
-                />
+                <>
+                  <Contraste
+                    valor={contraste(valor, fondo)}
+                    minimo={decorativo ? undefined : 3}
+                  />
+                  {esFoco && (
+                    <Contraste
+                      etiqueta="Entre los dos anillos"
+                      valor={contraste(anilloDentro, anilloFuera)}
+                      minimo={9}
+                    />
+                  )}
+                </>
               }
             />
           </div>

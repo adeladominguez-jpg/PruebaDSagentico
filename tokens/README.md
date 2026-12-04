@@ -45,7 +45,7 @@ Los tokens de color usan esta fórmula:
 | --- | --- | --- |
 | `category` | Qué tipo de token es | `color` |
 | `element` | Qué pinta | `background` (fondo), `text` (texto), `icon` (icono) y `border` (borde) |
-| `role` | Qué comunica | `neutral`, `brand`, `info`, `success`, `warning` y `danger`. Además, solo en `border`, `focus`: el contorno que marca el elemento activo con el teclado. |
+| `role` | Qué comunica | `neutral`, `brand`, `info`, `success`, `warning` y `danger`. Además, solo en `border`, `focus`: los dos anillos que marcan el elemento activo con el teclado. El de color va en `$root` y el blanco de fuera, en `inverted`. |
 | `modifier` | Cuánta fuerza tiene | `subtle` (más suave), `strong` (más intenso) e `inverted` (para usar encima del fondo intenso de su rol, o de un fondo oscuro) |
 | `state` | En qué momento se usa | `hover` (con el ratón encima), `pressed` (al pulsar) y `disabled` (desactivado) |
 
@@ -72,7 +72,8 @@ Ejemplos:
 | `semantic.color.background.brand.hover` | Fondo de marca con el ratón encima |
 | `semantic.color.text.danger.$root` | Texto de error sobre fondos claros |
 | `semantic.color.text.danger.inverted` | Texto sobre el fondo intenso de peligro |
-| `semantic.color.border.focus` | Contorno del elemento activo con el teclado |
+| `semantic.color.border.focus.$root` | Anillo de color del foco del teclado, pegado al elemento |
+| `semantic.color.border.focus.inverted` | Anillo blanco del foco del teclado, por fuera del de color |
 
 ### Tipografía, espaciado, radios, grosores y sombras
 

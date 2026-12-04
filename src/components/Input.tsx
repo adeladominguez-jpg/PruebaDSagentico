@@ -75,12 +75,14 @@ export function Input({
     'w-full rounded-input-radius border-input-border-width-default bg-input-background-neutral transition-colors',
     'text-input-font-size-value leading-input-line-height-value font-input-font-weight-value text-input-text-neutral',
     'placeholder:text-input-text-neutral-subtle',
-    // Con el foco, el borde se hace más grueso: border-width.focus.
-    'focus:border-input-border-width-focus focus:outline-hidden',
+    // Foco del teclado: anillo doble, como en Button. El de color (ring) va
+    // pegado al campo y el blanco (outline) justo por fuera.
+    'focus-visible:ring-input-border-width-focus focus-visible:ring-input-border-focus',
+    'focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset focus-visible:outline-input-border-focus-inverted',
     'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
     error
       ? 'border-input-border-danger'
-      : 'border-input-border-neutral-strong focus:border-input-border-focus',
+      : 'border-input-border-neutral-strong',
     sizeClasses[size],
     Icon ? paddingLeftWithIconClasses[size] : paddingLeftClasses[size],
   ].join(' ')

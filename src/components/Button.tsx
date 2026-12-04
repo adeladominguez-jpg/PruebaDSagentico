@@ -76,7 +76,10 @@ export function Button({
 
   const classes = [
     'group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button-radius font-button-font-weight whitespace-nowrap transition-colors',
-    'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus',
+    // Foco del teclado: anillo doble. El de color (ring) va pegado al botón y
+    // el blanco (outline) justo por fuera, separado lo que mide el de color.
+    'focus-visible:ring-button-border-width-focus focus-visible:ring-button-border-focus',
+    'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus-inverted',
     'disabled:cursor-not-allowed disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
     variantClasses[variant],
     iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size],
