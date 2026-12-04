@@ -193,7 +193,10 @@ DTCG es el formato estándar para guardar tokens en un archivo JSON que entiende
    - un alias al nivel de abajo si es semántico o de componente.
 5. **Escribe su `$description`,** en español.
 6. **Comprueba que tiene `$type`,** en su grupo o, si el grupo mezcla tipos, en el propio token.
-7. **Si es un color semántico,** comprueba el contraste con su fondo o su texto: AA de WCAG 2.2, como dice el principio 3 del ADR-001. El texto pide 4,5:1; los iconos y los bordes que informan, 3:1. La página **Fundamentos/Semánticos** de Storybook lo calcula.
+7. **Si es un color semántico,** comprueba su contraste: AA de WCAG 2.2, como dice el principio 3 del ADR-001. El texto pide 4,5:1; los iconos y los bordes que informan, 3:1.
+   - **Si es un fondo,** añádelo a su grupo en [`contrast-pairs.json`](contrast-pairs.json): `light` si lleva texto normal y `strong` si lleva texto `inverted`. Un texto, un icono o un borde nuevo no hace falta añadirlo: entra solo en su regla por su nombre.
+   - **Ejecuta `npm run contrast`.** Calcula el contraste de todas las parejas y lo escribe en [`docs/contraste.md`](../docs/contraste.md). Si un fondo no está en ningún grupo, se para y lo dice.
+   - La página **Fundamentos/Semánticos** de Storybook enseña cada color con su fondo.
 8. **Ejecuta `npm run tokens`** y sube los archivos que cambien en la misma PR que `tokens.json`. Si el token es de un componente y su propiedad es nueva (por ejemplo, `icon-size`), el script avisa de que no sabe qué clase darle: hay que añadir la regla en `scripts/build-tokens.mjs`.
 
 ## 5. De `tokens.json` al código

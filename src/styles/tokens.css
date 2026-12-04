@@ -210,7 +210,7 @@
   --ds-semantic-color-icon-info-inverted: var(--ds-color-white);
   --ds-semantic-color-icon-success: var(--ds-color-green-700);
   --ds-semantic-color-icon-success-inverted: var(--ds-color-white);
-  --ds-semantic-color-icon-warning: var(--ds-color-orange-600);
+  --ds-semantic-color-icon-warning: var(--ds-color-orange-700);
   --ds-semantic-color-icon-warning-inverted: var(--ds-color-gray-950);
   --ds-semantic-color-icon-danger: var(--ds-color-red-600);
   --ds-semantic-color-icon-danger-inverted: var(--ds-color-white);
@@ -220,7 +220,7 @@
   --ds-semantic-color-border-brand: var(--ds-color-brand-700);
   --ds-semantic-color-border-info: var(--ds-color-blue-600);
   --ds-semantic-color-border-success: var(--ds-color-green-700);
-  --ds-semantic-color-border-warning: var(--ds-color-orange-600);
+  --ds-semantic-color-border-warning: var(--ds-color-orange-700);
   --ds-semantic-color-border-danger: var(--ds-color-red-600);
   --ds-semantic-color-border-focus: var(--ds-color-brand-900);
   --ds-semantic-color-border-focus-inverted: var(--ds-color-white);

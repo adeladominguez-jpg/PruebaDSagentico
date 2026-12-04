@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "tokens": "node scripts/build-tokens.mjs",
+    "contrast": "node scripts/contrast.mjs",
     "storybook": "storybook dev -p 6006 --exact-port",
     "build-storybook": "storybook build",
     "abrir-storybook": "git checkout main && git pull && npm ci && npm run storybook"
