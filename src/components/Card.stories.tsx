@@ -25,6 +25,7 @@ const meta = {
   },
   argTypes: {
     variant: { control: 'inline-radio', options: ['outlined', 'elevated'] },
+    titleLevel: { control: 'inline-radio', options: [2, 3, 4, 5, 6] },
     icon: { control: 'select', options: Object.keys(icons), mapping: icons },
     footer: { control: false },
     children: { control: false },
@@ -95,6 +96,15 @@ export const Completa: Story = {
       </>
     ),
   },
+}
+
+// Nivel del título
+
+// El título sale como h3 si no se dice otra cosa. Debajo del h1 de una
+// pantalla tiene que ser h2, para no saltarse un nivel. Se ve igual.
+export const TituloNivel2: Story = {
+  name: 'Título de nivel 2',
+  args: { titleLevel: 2 },
 }
 
 // Con imagen

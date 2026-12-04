@@ -128,7 +128,7 @@ Quien usa un lector de pantalla no ve cómo está ordenada la pantalla: la escuc
 />
 ```
 
-Los encabezados van en orden: el título de Card sale como `h3`, debajo del `h2`. Y el `alt` cuenta lo que enseña la gráfica.
+Los encabezados van en orden: el título de Card sale como `h3`, su nivel si no se dice otra cosa, debajo del `h2`. Y el `alt` cuenta lo que enseña la gráfica.
 
 **❌ Así no:**
 
@@ -140,12 +140,13 @@ Los encabezados van en orden: el título de Card sale como `h3`, debajo del `h2`
 />
 ```
 
-Del `h1` se salta al `h3` del título de Card, así que parece que falta una sección. Y «gráfica» no dice qué enseña: quien no la ve se queda sin el dato.
+Del `h1` se salta al `h3` del título de Card, así que parece que falta una sección. Se arregla con `titleLevel={2}`: el título pasa a ser un `h2` y se ve igual. Y «gráfica» no dice qué enseña: quien no la ve se queda sin el dato.
 
 **Checklist**
 
 - [ ] Hay un `h1` con el título de la pantalla.
 - [ ] Los encabezados no se saltan niveles: después de `h1` va `h2`, y después de `h2`, `h3`.
+- [ ] Cada Card con título tiene el `titleLevel` que le toca por su lugar en la pantalla.
 - [ ] Cada imagen que informa tiene un `alt` que cuenta lo que enseña, no lo que es («El colesterol bajó…», no «gráfica»).
 - [ ] Cada imagen decorativa tiene `alt=""`.
 - [ ] Cada icono que acompaña a un texto tiene `aria-hidden="true"`.

@@ -2,6 +2,7 @@ import type { TablerIcon } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
 
 type CardVariant = 'outlined' | 'elevated'
+type CardTitleLevel = 2 | 3 | 4 | 5 | 6
 
 type CardImage = {
   /** Dirección de la imagen. */
@@ -21,6 +22,13 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   image?: CardImage
   /** Título de la tarjeta. */
   title?: string
+  /**
+   * Nivel del título como encabezado: 2 es h2, 3 es h3… Elige el que le toca
+   * por su lugar en la pantalla, para que los encabezados vayan en orden: si
+   * la tarjeta va justo debajo del h1, usa 2. No cambia cómo se ve.
+   * Por defecto, 3.
+   */
+  titleLevel?: CardTitleLevel
   /** Texto corto debajo del título. */
   description?: string
   /** Icono de Tabler Icons junto al título. */
@@ -39,6 +47,7 @@ const variantClasses: Record<CardVariant, string> = {
 export function Card({
   image,
   title,
+  titleLevel = 3,
   description,
   icon: Icon,
   footer,
@@ -50,6 +59,7 @@ export function Card({
   const hasHeader = Boolean(title || description || Icon)
   const hasChildren = children !== undefined && children !== null
   const hasContent = hasHeader || hasChildren || Boolean(footer)
+  const Title = `h${titleLevel}` as const
 
   const classes = [
     'flex flex-col rounded-card-radius bg-card-background-neutral text-card-text-neutral',
@@ -84,9 +94,9 @@ export function Card({
               )}
               <div className="flex min-w-0 flex-col gap-card-text-gap">
                 {title && (
-                  <h3 className="text-card-font-size-title leading-card-line-height-title font-card-font-weight-title">
+                  <Title className="text-card-font-size-title leading-card-line-height-title font-card-font-weight-title">
                     {title}
-                  </h3>
+                  </Title>
                 )}
                 {description && (
                   <p className="text-card-font-size-description leading-card-line-height-description font-card-font-weight-description text-card-text-neutral-subtle">
