@@ -4,8 +4,18 @@ import { useId, type ComponentProps } from 'react'
 type InputSize = 'sm' | 'md' | 'lg'
 
 export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
-  /** Texto que dice qué hay que escribir. Siempre se ve encima del campo. */
+  /**
+   * Etiqueta: dice qué hay que escribir. Es también el nombre del campo, el
+   * que dice el lector de pantalla, así que nunca va vacía. Se ve encima del
+   * campo, salvo con hideLabel.
+   */
   label: string
+  /**
+   * Si es true, la etiqueta no se ve, pero el lector de pantalla la sigue
+   * diciendo. Úsalo solo cuando lo que rodea al campo ya dice para qué es,
+   * como en el campo para escribir en un chat. Por defecto, false.
+   */
+  hideLabel?: boolean
   /** Texto de ayuda debajo del campo. */
   hint?: string
   /**
@@ -58,6 +68,7 @@ const iconSizes: Record<InputSize, number> = {
 
 export function Input({
   label,
+  hideLabel = false,
   hint,
   error,
   icon: Icon,
@@ -92,7 +103,13 @@ export function Input({
     <div className={['flex flex-col gap-input-gap', className].filter(Boolean).join(' ')}>
       <label
         htmlFor={inputId}
-        className="text-input-font-size-label leading-input-line-height-label font-input-font-weight-label text-input-text-neutral"
+        className={
+          // sr-only oculta la etiqueta a la vista sin quitársela al lector de
+          // pantalla, y no ocupa sitio.
+          hideLabel
+            ? 'sr-only'
+            : 'text-input-font-size-label leading-input-line-height-label font-input-font-weight-label text-input-text-neutral'
+        }
       >
         {label}
       </label>

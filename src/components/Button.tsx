@@ -1,18 +1,23 @@
 import type { TablerIcon } from '@tabler/icons-react'
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
-export type ButtonProps = ComponentProps<'button'> & {
+type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'> & {
+  /**
+   * Nombre del botón cuando solo lleva icono: el lector de pantalla lo dice
+   * al llegar. Di qué hace, no cómo es: «Cerrar», no «X». Si el botón lleva
+   * texto, no hace falta.
+   */
+  'aria-label'?: string
   /** Estilo del botón. Por defecto, 'primary'. */
   variant?: ButtonVariant
   /** Tamaño del botón. Por defecto, 'md'. */
   size?: ButtonSize
   /**
-   * Icono de Tabler Icons, por ejemplo IconPlus.
-   * Si el botón solo lleva icono (sin texto), añade aria-label para
-   * que los lectores de pantalla sepan qué hace.
+   * Icono de Tabler Icons, por ejemplo IconPlus. Si el botón no lleva texto,
+   * es obligatorio, y también aria-label.
    */
   icon?: TablerIcon
   /** Lado del texto en el que va el icono. Por defecto, 'start' (delante). */
@@ -20,6 +25,27 @@ export type ButtonProps = ComponentProps<'button'> & {
   /** Si es true, el botón ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
+
+// Todo botón tiene nombre, el que dice el lector de pantalla (regla 3 de
+// docs/accesibilidad.md). Hay dos formas de botón, y TypeScript no deja
+// escribir un botón sin nombre:
+// - con texto: el texto es su nombre;
+// - solo con icono: el nombre va en aria-label, que es obligatorio.
+type ButtonWithTextProps = ButtonBaseProps & {
+  /**
+   * Texto del botón. Es también su nombre: di qué hace, como «Guardar cita».
+   * Si no lleva texto, pon icon y aria-label.
+   */
+  children: Exclude<ReactNode, null | undefined | boolean>
+}
+
+type ButtonIconOnlyProps = ButtonBaseProps & {
+  children?: never
+  icon: TablerIcon
+  'aria-label': string
+}
+
+export type ButtonProps = ButtonWithTextProps | ButtonIconOnlyProps
 
 // Fondo, texto y borde de cada variante, con sus tokens de componente.
 const variantClasses: Record<ButtonVariant, string> = {

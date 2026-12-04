@@ -27,7 +27,7 @@ No cuenta lo que está desactivado ni lo que es solo decoración, como la línea
 - [ ] El anillo de foco tiene al menos 3:1 con lo que tiene al lado.
 - [ ] Se cumple en modo claro y en modo oscuro.
 
-Para medirlo, copia los dos colores con el selector de color del navegador y compáralos en un comprobador de contraste.
+Para medirlo, copia los dos colores con el selector de color del navegador y compáralos en un comprobador de contraste. El del texto también lo mide el panel **Accessibility** de Storybook (mira la regla 3).
 
 ## 2. Navegación por teclado
 
@@ -82,7 +82,7 @@ Un lector de pantalla es un programa que lee en voz alta lo que hay en la pantal
 Por eso, cada componente interactivo (todo lo que se puede pulsar o rellenar) tiene un nombre. Sale de uno de estos tres sitios:
 
 - **Su texto:** `<Button>Guardar cita</Button>` se llama «Guardar cita».
-- **Su etiqueta (`label`):** `<Input label="Correo electrónico" />` se llama «Correo electrónico».
+- **Su etiqueta (`label`):** `<Input label="Correo electrónico" />` se llama «Correo electrónico». La etiqueta nunca va vacía. Si no tiene que verse, como en el campo para escribir en un chat, se oculta con `hideLabel`: no se ve, pero el lector la sigue diciendo.
 - **Un `aria-label`:** un texto que no se ve, pero que el lector sí lee. Es para lo que no tiene texto, como un botón que solo lleva un icono.
 
 El nombre dice qué hace, no cómo es: «Cerrar», no «X» ni «Botón gris».
@@ -101,14 +101,23 @@ Se ve una X, y el lector dice «Cerrar, botón».
 <Button icon={IconX} />
 ```
 
-Se ve la misma X, pero el lector solo dice «botón».
+Se ve la misma X, pero el lector solo dice «botón». Por eso TypeScript no deja escribirlo: avisa de que falta el `aria-label`.
 
 **Checklist**
 
 - [ ] Cada botón, enlace y campo tiene nombre: su texto, su `label` o un `aria-label`.
 - [ ] Cada botón que solo lleva un icono tiene `aria-label`.
 - [ ] El nombre dice qué hace, no cómo es.
+- [ ] Ningún campo tiene la etiqueta vacía. Si no tiene que verse, lleva `hideLabel`.
+- [ ] En Storybook, el panel **Accessibility** no muestra fallos.
 - [ ] Al recorrerlo con un lector de pantalla, cada elemento dice su nombre. En el Mac, VoiceOver se enciende y se apaga con Cmd + F5.
+
+El panel **Accessibility** está abajo en cada historia de Storybook. Revisa la historia y muestra los fallos que encuentra, como un botón sin nombre o un texto con poco contraste. No lo ve todo:
+
+- Un campo con la etiqueta vacía y un `placeholder` le parece bien, porque toma el `placeholder` como nombre, aunque desaparece al escribir.
+- No sabe si el nombre dice qué hace: «X» le vale igual que «Cerrar».
+
+Por eso, además del panel, hay que repasar el checklist.
 
 ## 4. Lectura con lector de pantalla
 
