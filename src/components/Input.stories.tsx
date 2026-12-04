@@ -15,6 +15,7 @@ const meta = {
     label: 'Nombre',
     placeholder: 'Escribe tu nombre',
     size: 'md',
+    hideLabel: false,
     disabled: false,
   },
   argTypes: {
@@ -63,6 +64,18 @@ export const ConError: Story = {
 
 export const Desactivado: Story = {
   args: { defaultValue: 'No se puede cambiar', disabled: true },
+}
+
+// La etiqueta no se ve, pero el lector de pantalla dice «Mensaje para el
+// asistente» al llegar al campo. Es para cuando lo que rodea al campo ya dice
+// para qué es, como en un chat.
+export const EtiquetaOculta: Story = {
+  name: 'Etiqueta oculta',
+  args: {
+    label: 'Mensaje para el asistente',
+    hideLabel: true,
+    placeholder: 'Escribe cómo te sientes…',
+  },
 }
 
 export const Tamanos: Story = {
