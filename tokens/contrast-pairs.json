@@ -18,7 +18,7 @@
       ]
     },
     "strong": {
-      "$description": "Llevan encima texto e iconos inverted.",
+      "$description": "Llevan encima texto e iconos inverted, cada uno los de su rol.",
       "tokens": [
         "color.background.brand",
         "color.background.brand.hover",
@@ -47,11 +47,11 @@
       "checks": [{ "foreground": "color.text", "inverted": false, "on": "light" }]
     },
     {
-      "name": "Texto inverted sobre fondos fuertes",
-      "$description": "Todo color.text que termine en inverted, sobre todos los fondos fuertes.",
+      "name": "Texto inverted sobre fondos fuertes de su rol",
+      "$description": "Todo color.text que termine en inverted, sobre los fondos fuertes de su mismo rol: color.text.brand.inverted sobre color.background.brand y sus estados, color.text.neutral.inverted sobre color.background.neutral.inverted… Los fondos fuertes no son todos iguales: los de brand y warning son claros y llevan texto oscuro, y los demás son oscuros y llevan texto blanco. Por eso cada inverted se mide solo sobre los de su rol.",
       "kind": "text",
       "minContrast": 4.5,
-      "checks": [{ "foreground": "color.text", "inverted": true, "on": "strong" }]
+      "checks": [{ "foreground": "color.text", "inverted": true, "on": "strong", "sameRole": true }]
     },
     {
       "name": "Bordes sobre fondos claros",
@@ -62,12 +62,12 @@
     },
     {
       "name": "Iconos, como el texto",
-      "$description": "Todo color.icon que no sea inverted, sobre los fondos claros, y todo color.icon que termine en inverted, sobre los fuertes.",
+      "$description": "Todo color.icon que no sea inverted, sobre los fondos claros, y todo color.icon que termine en inverted, sobre los fondos fuertes de su mismo rol, como el texto.",
       "kind": "ui",
       "minContrast": 3,
       "checks": [
         { "foreground": "color.icon", "inverted": false, "on": "light" },
-        { "foreground": "color.icon", "inverted": true, "on": "strong" }
+        { "foreground": "color.icon", "inverted": true, "on": "strong", "sameRole": true }
       ]
     }
   ]

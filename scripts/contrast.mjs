@@ -6,12 +6,16 @@
 //
 // Las reglas van por grupos, no pareja a pareja. Cada regla dice qué colores
 // (por el principio de su nombre y por si terminan o no en «inverted») van
-// sobre qué grupo de fondos. El script forma todas las parejas, calcula su
-// contraste con la fórmula de WCAG 2.2 y apunta cuáles no llegan al mínimo.
+// sobre qué grupo de fondos. Con «sameRole», cada color va solo sobre los
+// fondos de su mismo rol: «color.text.brand.inverted» sobre
+// «color.background.brand» y sus estados. El script forma todas las parejas,
+// calcula su contraste con la fórmula de WCAG 2.2 y apunta cuáles no llegan al
+// mínimo.
 //
 // Antes de calcular, comprueba que las reglas están bien: que cada fondo
-// semántico está en un grupo (o exento), que ningún fondo está en dos grupos y
-// que cada nombre apunta a un token que existe. Si algo falla, se para y lo dice.
+// semántico está en un grupo (o exento), que ningún fondo está en dos grupos,
+// que cada nombre apunta a un token que existe y que, con «sameRole», ningún
+// color ni ningún fondo se queda sin pareja. Si algo falla, se para y lo dice.
 
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -43,6 +47,28 @@ const fallo = (mensaje) => {
 }
 
 const esDato = ([clave]) => !clave.startsWith('$')
+
+// El rol de un color es la parte del nombre que va detrás de su elemento:
+// «color.text.brand.inverted» y «color.background.brand.hover» son de «brand».
+const rolDe = (nombre) => nombre.split('.')[2]
+
+// Los colores de una comprobación: los que empiezan por su «foreground»,
+// terminan (o no) en «inverted» y no están exentos.
+function coloresDeDelante(comprobacion, colores, esExento) {
+  return [...colores.keys()].filter(
+    (nombre) =>
+      nombre.startsWith(`${comprobacion.foreground}.`) &&
+      nombre.endsWith('.inverted') === comprobacion.inverted &&
+      !esExento(nombre),
+  )
+}
+
+// Los fondos sobre los que se mide un color: todos los de su grupo o, con
+// «sameRole», solo los de su mismo rol.
+function fondosPara(color, comprobacion, grupos) {
+  const fondos = grupos.get(comprobacion.on).tokens
+  return comprobacion.sameRole ? fondos.filter((fondo) => rolDe(fondo) === rolDe(color)) : fondos
+}
 
 // ---------------------------------------------------------------------------
 // 1. Leer los colores semánticos
@@ -189,6 +215,26 @@ function leerReglas(reglas, colores) {
       if (typeof foreground !== 'string' || !hayColores) problemas.push(`${cual}: no hay ningún color que empiece por «${foreground}».`)
       if (typeof inverted !== 'boolean') problemas.push(`${cual}: «inverted» tiene que ser true o false.`)
       if (!grupos.has(on)) problemas.push(`${cual}: el grupo de fondos «${on}» no existe.`)
+      const { sameRole } = comprobacion
+      if (sameRole !== undefined && typeof sameRole !== 'boolean') problemas.push(`${cual}: «sameRole» tiene que ser true o false.`)
+      // Con «sameRole», cada color tiene que tener algún fondo de su rol en el
+      // grupo, y cada fondo, algún color de su rol. Si no, se quedaría sin medir.
+      if (sameRole === true && grupos.has(on) && hayColores) {
+        const delanteros = coloresDeDelante(comprobacion, colores, esExento)
+        const fondos = grupos.get(on).tokens
+        for (const color of delanteros) {
+          if (!fondos.some((fondo) => rolDe(fondo) === rolDe(color))) {
+            problemas.push(`${cual}: ${color} no tiene ningún fondo de su rol («${rolDe(color)}») en el grupo «${on}», así que no se mediría con nada.`)
+          }
+        }
+        for (const fondo of fondos) {
+          if (!delanteros.some((color) => rolDe(color) === rolDe(fondo))) {
+            problemas.push(
+              `${cual}: ${fondo} está en el grupo «${on}», pero no hay ningún ${foreground}${inverted ? ' inverted' : ''} de su rol («${rolDe(fondo)}») para medir encima.`,
+            )
+          }
+        }
+      }
     }
   })
 
@@ -204,15 +250,10 @@ function formarParejas({ grupos, esExento, reglas }, colores) {
     numero: i + 1,
     regla,
     bloques: regla.checks.map((comprobacion) => {
-      const delanteros = [...colores.keys()].filter(
-        (nombre) =>
-          nombre.startsWith(`${comprobacion.foreground}.`) &&
-          nombre.endsWith('.inverted') === comprobacion.inverted &&
-          !esExento(nombre),
-      )
+      const delanteros = coloresDeDelante(comprobacion, colores, esExento)
       const fondos = grupos.get(comprobacion.on).tokens
       const parejas = delanteros.flatMap((color) =>
-        fondos.map((fondo) => {
+        fondosPara(color, comprobacion, grupos).map((fondo) => {
           const valor = contraste(colores.get(color).valor, colores.get(fondo).valor)
           return { color, fondo, valor, cumple: valor >= regla.minContrast }
         }),
@@ -239,6 +280,7 @@ function queColores(comprobacion) {
 }
 
 const nombreDeGrupo = (clave) => `${NOMBRES_DE_GRUPO[clave] ?? 'Fondos'} (${codigo(clave)})`
+const deSuRol = (comprobacion) => (comprobacion.sameRole ? ', solo los de su mismo rol' : '')
 
 function informe(colores, lectura, resultado) {
   const todas = resultado.flatMap((r) => r.bloques.flatMap((b) => b.parejas.map((p) => ({ ...p, regla: r }))))
@@ -258,7 +300,7 @@ function informe(colores, lectura, resultado) {
     '',
     '### Reglas',
     '',
-    'Cada regla junta unos colores, por el principio de su nombre, con un grupo de fondos.',
+    `Cada regla junta unos colores, por el principio de su nombre, con un grupo de fondos. Con ${codigo('sameRole')}, cada color va solo sobre los fondos de su mismo rol. El rol es la parte del nombre que va detrás de ${codigo('text')}, ${codigo('icon')}, ${codigo('border')} o ${codigo('background')}: ${codigo('brand')} en ${codigo('color.text.brand.inverted')}.`,
     '',
     '| Regla | Colores | Sobre | Tipo | Mínimo | Parejas |',
     '| --- | --- | --- | --- | --- | ---: |',
@@ -266,7 +308,7 @@ function informe(colores, lectura, resultado) {
   for (const { numero, regla, bloques } of resultado) {
     for (const { comprobacion, parejas } of bloques) {
       lineas.push(
-        `| ${numero}. ${regla.name} | ${queColores(comprobacion)} | ${nombreDeGrupo(comprobacion.on)} | ${codigo(regla.kind)}: ${TIPOS[regla.kind]} | ${minimo(regla.minContrast)} | ${parejas.length} |`,
+        `| ${numero}. ${regla.name} | ${queColores(comprobacion)} | ${nombreDeGrupo(comprobacion.on)}${deSuRol(comprobacion)} | ${codigo(regla.kind)}: ${TIPOS[regla.kind]} | ${minimo(regla.minContrast)} | ${parejas.length} |`,
       )
     }
   }
@@ -308,9 +350,9 @@ function informe(colores, lectura, resultado) {
       lineas.push(
         '',
         // Si la regla tiene más de una parte, el título dice cuál es.
-        `### ${numero}. ${regla.name}${bloques.length > 1 ? `: ${comprobacion.inverted ? 'inverted' : 'normales'}, sobre ${(NOMBRES_DE_GRUPO[comprobacion.on] ?? comprobacion.on).toLowerCase()}` : ''}`,
+        `### ${numero}. ${regla.name}${bloques.length > 1 ? `: ${comprobacion.inverted ? 'inverted' : 'normales'}, sobre ${(NOMBRES_DE_GRUPO[comprobacion.on] ?? comprobacion.on).toLowerCase()}${comprobacion.sameRole ? ' de su rol' : ''}` : ''}`,
         '',
-        `${queColores(comprobacion)}, sobre los fondos del grupo ${codigo(comprobacion.on)}. Tipo ${codigo(regla.kind)}, mínimo ${minimo(regla.minContrast)}.`,
+        `${queColores(comprobacion)}, sobre los fondos del grupo ${codigo(comprobacion.on)}${deSuRol(comprobacion)}. Tipo ${codigo(regla.kind)}, mínimo ${minimo(regla.minContrast)}.${comprobacion.sameRole ? ' «—» es una pareja que no se mide, porque el fondo es de otro rol.' : ''}`,
         '',
         `| Color | ${fondos.map((f) => codigo(sinPrefijo(f))).join(' | ')} |`,
         `| --- | ${fondos.map(() => '---:').join(' | ')} |`,
@@ -318,6 +360,7 @@ function informe(colores, lectura, resultado) {
       for (const color of delanteros) {
         const celdas = fondos.map((fondo) => {
           const p = parejas.find((x) => x.color === color && x.fondo === fondo)
+          if (!p) return '—'
           return `${cifra(p.valor)} ${p.cumple ? '✅' : '❌'}`
         })
         lineas.push(`| ${codigo(color)} | ${celdas.join(' | ')} |`)
