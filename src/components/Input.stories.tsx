@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconPill, IconSearch } from '@tabler/icons-react'
+import { expect, userEvent } from 'storybook/test'
+import { recorrerConTab } from '../stories/teclado'
 import { Input } from './Input'
 
 // Iconos que se pueden elegir desde el panel de controles.
@@ -73,4 +75,40 @@ export const Tamanos: Story = {
     </div>
   ),
   args: { icon: IconSearch, placeholder: 'Buscar' },
+}
+
+// Teclado
+
+// Prueba de la regla 2 de docs/accesibilidad.md. El resultado se ve en la
+// pestaña Interactions. No sale en la página de documentación, porque allí
+// hay más historias y Tab pasaría también por ellas.
+export const Teclado: Story = {
+  tags: ['!autodocs'],
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <Input {...args} />
+      <Input {...args} label="Buscar" icon={IconSearch} placeholder="Medicamento, cita…" />
+      <Input
+        {...args}
+        label="Medicamento"
+        icon={IconPill}
+        defaultValue="Ibuprofeno 600"
+        error="Este medicamento ya está en tu lista."
+      />
+      <Input {...args} label="Desactivado" defaultValue="No se puede cambiar" disabled />
+    </div>
+  ),
+  play: async (contexto) => {
+    const { canvas, step } = contexto
+    const campo = (nombre: string) => canvas.getByRole<HTMLInputElement>('textbox', { name: nombre })
+
+    // El campo desactivado no está en la lista: Tab se lo salta.
+    await recorrerConTab(contexto, ['Nombre', 'Buscar', 'Medicamento'].map(campo))
+
+    await step('Se rellena con el teclado', async () => {
+      campo('Nombre').focus()
+      await userEvent.keyboard('Ana')
+      await expect(campo('Nombre')).toHaveValue('Ana')
+    })
+  },
 }

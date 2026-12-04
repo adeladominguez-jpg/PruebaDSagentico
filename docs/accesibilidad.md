@@ -68,7 +68,10 @@ Con el ratón funciona, pero Tab se lo salta, y Enter y Espacio no hacen nada. Q
 - [ ] Enter y Espacio hacen lo mismo que un clic.
 - [ ] Esc cierra lo que se abre encima, como un menú o una ventana.
 - [ ] Al llegar con el teclado, se ve el anillo doble: el de color por dentro y el blanco por fuera.
+- [ ] El anillo se ve entero desde el primer momento: no aparece poco a poco ni lo corta la caja que lo rodea.
 - [ ] Los dos anillos tienen al menos 9:1 entre ellos.
+
+Para comprobarlo, cada componente tiene en Storybook una historia **Teclado**. Recorre con Tab sus partes, en orden y luego al revés, y en cada una mira que el anillo doble se vea. El resultado sale abajo, en la pestaña **Interactions**: «PASS» si todo cumple y, si algo falla, el paso en rojo dice qué. Enter, Espacio y Esc se comprueban en la historia del componente que los usa.
 
 ## 3. Nombre accesible
 

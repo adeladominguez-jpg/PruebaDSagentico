@@ -9,6 +9,7 @@ import {
 import imagenRevision from '../stories/assets/revision-medica.svg'
 import { Badge } from './Badge'
 import { Button } from './Button'
+import { recorrerConTab } from '../stories/teclado'
 import { Card } from './Card'
 
 // Iconos que se pueden elegir desde el panel de controles.
@@ -144,5 +145,35 @@ export const SoloContenido: Story = {
         Tarjeta sin título: solo con el contenido que se pone dentro.
       </p>
     ),
+  },
+}
+
+// Teclado
+
+// Prueba de la regla 2 de docs/accesibilidad.md. Card no se puede pulsar:
+// Tab solo se para en los botones del pie. Con imagen, la tarjeta esconde lo
+// que se sale de ella, y la prueba comprueba que no corta el anillo de foco.
+// El resultado se ve en la pestaña Interactions. No sale en la página de
+// documentación, porque allí hay más historias y Tab pasaría también por ellas.
+export const Teclado: Story = {
+  tags: ['!autodocs'],
+  args: {
+    ...ConImagen.args,
+    variant: 'elevated',
+    footer: (
+      <>
+        <Button size="sm" icon={IconCalendarEvent}>
+          Pedir cita
+        </Button>
+        <Button size="sm" variant="ghost">
+          Ver más
+        </Button>
+      </>
+    ),
+  },
+  play: async (contexto) => {
+    const { canvas } = contexto
+    const boton = (nombre: string) => canvas.getByRole('button', { name: nombre })
+    await recorrerConTab(contexto, ['Pedir cita', 'Ver más'].map(boton))
   },
 }

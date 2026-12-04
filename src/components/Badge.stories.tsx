@@ -6,6 +6,7 @@ import {
   IconInfoCircle,
   IconX,
 } from '@tabler/icons-react'
+import { recorrerConTab } from '../stories/teclado'
 import { Badge } from './Badge'
 
 // Iconos que se pueden elegir desde el panel de controles.
@@ -105,4 +106,18 @@ export const Tamanos: Story = {
 export const ConIcono: Story = {
   name: 'Con icono',
   args: { variant: 'success', icon: IconCheck, children: 'Al día' },
+}
+
+// Teclado
+
+// Prueba de la regla 2 de docs/accesibilidad.md. Badge solo informa: no se
+// puede pulsar, así que Tab no se para en él. El resultado se ve en la pestaña
+// Interactions. No sale en la página de documentación, porque allí hay más
+// historias y Tab pasaría también por ellas.
+export const Teclado: Story = {
+  tags: ['!autodocs'],
+  render: TodasLasVariantes.render,
+  play: async (contexto) => {
+    await recorrerConTab(contexto, [])
+  },
 }
