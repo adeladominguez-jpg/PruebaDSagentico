@@ -76,9 +76,10 @@ export function Input({
     'text-input-font-size-value leading-input-line-height-value font-input-font-weight-value text-input-text-neutral',
     'placeholder:text-input-text-neutral-subtle',
     // Foco del teclado: anillo doble, como en Button. El de color (ring) va
-    // pegado al campo y el blanco (outline) justo por fuera.
+    // pegado al campo y el blanco (outline) justo por fuera. El blanco se pone
+    // siempre, para que salga blanco desde el primer momento (lo explica Button).
     'focus-visible:ring-input-border-width-focus focus-visible:ring-input-border-focus',
-    'focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset focus-visible:outline-input-border-focus-inverted',
+    'outline-input-border-focus-inverted focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset',
     'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
     error
       ? 'border-input-border-danger'

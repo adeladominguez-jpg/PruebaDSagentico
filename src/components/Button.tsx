@@ -78,8 +78,11 @@ export function Button({
     'group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button-radius font-button-font-weight whitespace-nowrap transition-colors',
     // Foco del teclado: anillo doble. El de color (ring) va pegado al botón y
     // el blanco (outline) justo por fuera, separado lo que mide el de color.
+    // El color blanco se pone siempre, no solo con el foco: así no entra en la
+    // transición de colores (transition-colors) y el anillo sale blanco desde
+    // el primer momento. Sin foco no se ve, porque no hay contorno.
     'focus-visible:ring-button-border-width-focus focus-visible:ring-button-border-focus',
-    'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset focus-visible:outline-button-border-focus-inverted',
+    'outline-button-border-focus-inverted focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset',
     'disabled:cursor-not-allowed disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
     variantClasses[variant],
     iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size],

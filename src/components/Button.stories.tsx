@@ -6,7 +6,8 @@ import {
   IconTrash,
   IconX,
 } from '@tabler/icons-react'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
+import { recorrerConTab } from '../stories/teclado'
 import { Button } from './Button'
 
 // Iconos que se pueden elegir desde el panel de controles.
@@ -115,4 +116,48 @@ export const AnchoCompleto: Story = {
       </div>
     ),
   ],
+}
+
+// Teclado
+
+// Prueba de la regla 2 de docs/accesibilidad.md. El resultado se ve en la
+// pestaña Interactions. No sale en la página de documentación, porque allí
+// hay más historias y Tab pasaría también por ellas.
+export const Teclado: Story = {
+  tags: ['!autodocs'],
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button {...args}>Guardar</Button>
+      <Button {...args} variant="secondary">
+        Cancelar
+      </Button>
+      <Button {...args} variant="ghost">
+        Ver más
+      </Button>
+      <Button {...args} variant="danger" icon={IconTrash}>
+        Borrar
+      </Button>
+      <Button {...args} icon={IconX} aria-label="Cerrar">
+        {undefined}
+      </Button>
+      <Button {...args} disabled>
+        Desactivado
+      </Button>
+    </div>
+  ),
+  play: async (contexto) => {
+    const { canvas, step, args } = contexto
+    const boton = (nombre: string) => canvas.getByRole('button', { name: nombre })
+
+    // El botón desactivado no está en la lista: Tab se lo salta.
+    await recorrerConTab(contexto, ['Guardar', 'Cancelar', 'Ver más', 'Borrar', 'Cerrar'].map(boton))
+
+    await step('Enter y Espacio pulsan el botón, como un clic', async () => {
+      boton('Guardar').focus()
+      await userEvent.keyboard('{Enter}')
+      await expect(args.onClick).toHaveBeenCalledTimes(1)
+      await userEvent.keyboard(' ')
+      await expect(args.onClick).toHaveBeenCalledTimes(2)
+    })
+  },
 }
