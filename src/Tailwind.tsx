@@ -550,7 +550,9 @@ function Tailwind() {
       >
         <div className="overflow-x-auto">
           <div className="min-w-[640px]">
-            <div className="flex items-end gap-3 pb-2">
+            {/* Fila con los números de los tonos. El lector de pantalla se la
+                salta: cada muestra ya dice su nombre completo, como red-50. */}
+            <div aria-hidden="true" className="flex items-end gap-3 pb-2">
               <div className="w-20 shrink-0" />
               <div className="grid flex-1 grid-cols-11 gap-1">
                 {shades.map((shade) => (
@@ -570,8 +572,13 @@ function Tailwind() {
                 </span>
                 <div className="grid flex-1 grid-cols-11 gap-1">
                   {color.swatches.map((swatch, index) => (
+                    // Cada muestra es una imagen del color: role="img" y su
+                    // nombre en aria-label, para quien no la ve. title es el
+                    // texto que sale al pasar el ratón.
                     <div
                       key={swatch}
+                      role="img"
+                      aria-label={`${color.name}-${shades[index]}`}
                       title={`${color.name}-${shades[index]}`}
                       className={`h-10 rounded-md border border-black/5 ${swatch}`}
                     />
