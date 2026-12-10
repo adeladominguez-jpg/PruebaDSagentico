@@ -1,0 +1,226 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Button",
+  "file": "src/components/Button.tsx",
+  "import": "import { Button } from '../components/Button'",
+  "purpose": "Botón que lanza una acción al pulsarlo, como guardar una cita o borrar un medicamento. Lleva texto, icono o los dos.",
+  "neverUseFor": [
+    "Ir a otra página o abrir una dirección: eso es un enlace, que todavía no tiene componente.",
+    "Decir el estado de algo sin que se pueda pulsar: usa Badge.",
+    "Hacer pulsable una tarjeta entera: pon el Button en el pie de la Card."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "Exclude<ReactNode, null | undefined | boolean>",
+      "default": null,
+      "required": false,
+      "description": "Texto del botón. Es también su nombre: di qué hace, como «Guardar cita». Si no lleva texto, icon y aria-label son obligatorios.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "default": "primary",
+      "required": false,
+      "description": "Estilo del botón: primary para la acción principal, secondary para las demás, ghost para las de menos peso y danger para las que borran o no tienen vuelta atrás.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: 32, 40 o 48 px de alto, como Input.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler Icons, como IconPlus. Obligatorio si el botón no lleva texto.",
+      "inherited": false
+    },
+    {
+      "name": "iconPosition",
+      "type": "'start' | 'end'",
+      "default": "start",
+      "required": false,
+      "description": "Lado del texto en el que va el icono: delante (start) o detrás (end).",
+      "inherited": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, ocupa todo el ancho disponible.",
+      "inherited": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre del botón cuando solo lleva icono: lo dice el lector de pantalla. Obligatorio sin texto; con texto no hace falta.",
+      "inherited": false
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsarlo, con el ratón, el dedo o las teclas Enter y Espacio.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, no se puede pulsar y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "button",
+      "required": false,
+      "description": "Qué hace dentro de un formulario. Por defecto es button y no lo envía, al revés que en HTML. Para enviarlo, pasa submit.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para colocarlo en la pantalla. Se añaden a las del botón.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, el fondo se oscurece: brand.hover en primary, danger.hover en danger y neutral.hover en secondary y ghost. No pasa si está desactivado."
+      },
+      {
+        "name": "pressed",
+        "description": "Mientras se pulsa, el fondo se oscurece un poco más: los tokens pressed de cada variante. No pasa si está desactivado."
+      },
+      {
+        "name": "focus",
+        "description": "Al llegar con el teclado, sale el anillo doble: el de color (border.focus) pegado al botón y el blanco (border.focus.inverted) por fuera."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo, texto e icono en gris, sin hover ni pressed, con el puntero de prohibido. No se puede pulsar y Tab se lo salta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "button",
+      "optional": false,
+      "description": "El botón, con su fondo, su borde (solo en secondary) y el anillo de foco."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "Icono delante o detrás del texto, según iconPosition, o solo si el botón no lleva texto. Oculto al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": true,
+      "description": "El texto del botón. No sale si el botón solo lleva icono."
+    }
+  ],
+  "tokens": [
+    "component.button.background.brand",
+    "component.button.background.brand.hover",
+    "component.button.background.brand.pressed",
+    "component.button.background.neutral",
+    "component.button.background.neutral.hover",
+    "component.button.background.neutral.pressed",
+    "component.button.background.neutral.disabled",
+    "component.button.background.danger",
+    "component.button.background.danger.hover",
+    "component.button.background.danger.pressed",
+    "component.button.text.brand",
+    "component.button.text.brand.inverted",
+    "component.button.text.neutral",
+    "component.button.text.neutral.disabled",
+    "component.button.text.danger.inverted",
+    "component.button.icon.brand",
+    "component.button.icon.brand.inverted",
+    "component.button.icon.neutral",
+    "component.button.icon.neutral.disabled",
+    "component.button.icon.danger.inverted",
+    "component.button.border.neutral.strong",
+    "component.button.border.focus",
+    "component.button.border.focus.inverted",
+    "component.button.font-size.sm",
+    "component.button.font-size.md",
+    "component.button.font-size.lg",
+    "component.button.line-height.sm",
+    "component.button.line-height.md",
+    "component.button.line-height.lg",
+    "component.button.font-weight",
+    "component.button.padding-x.sm",
+    "component.button.padding-x.md",
+    "component.button.padding-x.lg",
+    "component.button.gap.sm",
+    "component.button.gap.md",
+    "component.button.gap.lg",
+    "component.button.radius",
+    "component.button.border-width.default",
+    "component.button.border-width.focus",
+    "component.button.focus-offset"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      { "key": "Tab", "action": "Llega al botón. Si está desactivado, se lo salta." },
+      { "key": "Shift+Tab", "action": "Vuelve al elemento anterior." },
+      { "key": "Enter", "action": "Lo pulsa, como un clic." },
+      { "key": "Space", "action": "Lo pulsa, como un clic." }
+    ],
+    "notes": [
+      "Nombre: el texto o, si solo lleva icono, aria-label. TypeScript no deja escribir un Button sin uno de los dos.",
+      "El nombre dice qué hace, no cómo es: «Cerrar», no «X».",
+      "El icono está oculto al lector de pantalla (aria-hidden), porque el texto o el aria-label ya dicen lo mismo.",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 4,76:1 (danger, mínimo 4,5:1); los iconos y el borde, desde 3,89:1 (icono de ghost al pulsarlo, mínimo 3:1). Lo desactivado no necesita contraste.",
+      "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
+      "Storybook: la historia Teclado da PASS (Tab, Mayúsculas + Tab, Enter, Espacio, orden y anillo doble), y el panel Accessibility da 0 fallos en sus 11 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes, ancho y posición.",
+      "Ocupar todo el ancho con fullWidth.",
+      "Su texto, su icono y qué hace al pulsarlo."
+    ],
+    "mustEscalateToDS": [
+      "Una variante, un tamaño o una opción nuevos.",
+      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Un botón que sea un enlace o que muestre que está cargando."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "Principio 1 del ADR-001",
+      "description": "El tamaño del icono está escrito como número: 16, 18 y 20 px según el tamaño del botón.",
+      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
+    }
+  ]
+}
