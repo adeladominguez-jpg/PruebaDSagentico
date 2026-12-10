@@ -1,0 +1,199 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from '../components/Card'",
+  "purpose": "Bloque que agrupa la información de una sola cosa, como un medicamento o una cita: imagen, icono, título, descripción, contenido libre y acciones en el pie.",
+  "neverUseFor": [
+    "Hacer que toda la tarjeta se pulse: Card no es un botón ni un enlace. Pon las acciones como Button en el pie.",
+    "Avisos o errores de la pantalla: hace falta un componente de aviso, que todavía no existe.",
+    "Maquetar la pantalla o agrupar varias cosas distintas en una sola tarjeta."
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Título de la tarjeta. Sale como encabezado, del nivel que diga titleLevel.",
+      "inherited": false
+    },
+    {
+      "name": "titleLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "Nivel del título como encabezado (h2 a h6), según su lugar en la pantalla: 2 si va justo debajo del h1. No cambia cómo se ve.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto corto debajo del título.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler Icons junto al título, en un cuadrado de color de marca suave.",
+      "inherited": false
+    },
+    {
+      "name": "image",
+      "type": "{ src: string; alt: string }",
+      "default": null,
+      "required": false,
+      "description": "Imagen arriba, de borde a borde y apaisada (16:9). alt cuenta lo que enseña; vacío (\"\") solo si es decorativa.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del pie, separado por una línea; por ejemplo, botones.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'outlined' | 'elevated'",
+      "default": "outlined",
+      "required": false,
+      "description": "Estilo: outlined con borde, elevated con sombra.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido libre, entre la cabecera y el pie.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para colocarla en la pantalla. Se añaden a las de la tarjeta.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "La tarjeta, con su fondo, su radio y su borde o su sombra según variant. Con imagen, recorta lo que se sale por las esquinas."
+    },
+    {
+      "part": "image",
+      "element": "img",
+      "optional": true,
+      "description": "La imagen de arriba, en un hueco 16:9 que se reserva aunque tarde en cargar. Sale si hay image."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "El bloque con relleno que junta la cabecera, el contenido y el pie. No sale si la tarjeta solo tiene imagen."
+    },
+    {
+      "part": "icon",
+      "element": "span con svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "El icono junto al título, en su cuadrado de color. Oculto al lector de pantalla."
+    },
+    {
+      "part": "title",
+      "element": "h2 a h6 (h3 por defecto)",
+      "optional": true,
+      "description": "El título, como encabezado del nivel de titleLevel."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "El texto corto debajo del título, en gris."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido libre (children)."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "El pie, con una línea encima, para las acciones."
+    }
+  ],
+  "tokens": [
+    "component.card.background.neutral",
+    "component.card.background.neutral.subtle",
+    "component.card.background.brand.subtle",
+    "component.card.text.neutral",
+    "component.card.text.neutral.subtle",
+    "component.card.icon.brand",
+    "component.card.border.neutral",
+    "component.card.font-size.title",
+    "component.card.font-size.description",
+    "component.card.line-height.title",
+    "component.card.line-height.description",
+    "component.card.font-weight.title",
+    "component.card.font-weight.description",
+    "component.card.padding",
+    "component.card.gap",
+    "component.card.header-gap",
+    "component.card.text-gap",
+    "component.card.footer-gap",
+    "component.card.footer-padding-top",
+    "component.card.radius",
+    "component.card.icon-radius",
+    "component.card.border-width",
+    "component.card.shadow"
+  ],
+  "a11y": {
+    "role": "generic",
+    "keyboard": [],
+    "notes": [
+      "Card no se puede pulsar ni se maneja con el teclado: Tab solo se para en lo que lleva dentro, como los Button del pie, que tienen su propio anillo de foco. Con imagen, la tarjeta recorta lo que se sale, pero no corta ese anillo.",
+      "No le pongas onClick: se podría pulsar con el ratón, pero no con el teclado. Para una acción, pon un Button en el pie.",
+      "El título es un encabezado: elige titleLevel según su lugar en la pantalla, para no saltarse niveles (debajo del h1, usa 2).",
+      "La imagen lleva un alt que cuenta lo que enseña. Si solo adorna y el título ya lo dice, alt va vacío (\"\").",
+      "El icono está oculto al lector de pantalla (aria-hidden), porque acompaña al título.",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 7,55:1 (descripción, mínimo 4,5:1); el icono, 4,6:1 sobre su cuadrado (mínimo 3:1). La línea del borde y la del pie son decorativas y no necesitan contraste.",
+      "Storybook: la historia Teclado da PASS (Tab solo para en los botones del pie, en orden y con el anillo doble entero), y el panel Accessibility da 0 fallos en sus 10 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarla en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes, ancho y posición.",
+      "Lo que lleva dentro: su texto, su imagen, el contenido libre (children) y las acciones del pie (footer), hechos con componentes del design system."
+    ],
+    "mustEscalateToDS": [
+      "Una variante o una opción nuevas.",
+      "Cambiar sus colores, su radio, su sombra, su relleno o su tipografía.",
+      "Una tarjeta que se pueda pulsar entera."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "Principio 1 del ADR-001",
+      "description": "El tamaño del icono está escrito como número: 20 px.",
+      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
+    }
+  ]
+}

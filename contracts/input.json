@@ -1,0 +1,255 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Input",
+  "file": "src/components/Input.tsx",
+  "import": "import { Input } from '../components/Input'",
+  "purpose": "Campo de una línea para escribir un dato, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
+  "neverUseFor": [
+    "Textos largos de varias líneas, como las notas de una consulta: hace falta un área de texto, que todavía no tiene componente.",
+    "Elegir entre opciones cerradas: hace falta un selector, una casilla o un interruptor, que todavía no tienen componente.",
+    "Enseñar un dato que no se puede cambiar: escríbelo como texto, no como un Input desactivado."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Etiqueta: dice qué hay que escribir y es el nombre del campo para el lector de pantalla. Nunca va vacía.",
+      "inherited": false
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, la etiqueta no se ve, pero el lector la sigue diciendo. Solo cuando lo que rodea al campo ya dice para qué es, como en un chat.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda debajo del campo. Si hay error, se ve el error en su lugar.",
+      "inherited": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Mensaje de error. Si lo hay, el borde se pone rojo y el mensaje sale debajo, con un icono.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler Icons dentro del campo, a la izquierda, como IconSearch.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: 32, 40 o 48 px de alto, como Button.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para el bloque completo (etiqueta, campo y mensaje), para colocarlo en la pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del campo. Si no se pasa, se crea uno solo, que une la etiqueta y el mensaje con el campo.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "text",
+      "required": false,
+      "description": "Qué se escribe, como email o search. Cambia el teclado del móvil y lo que dice el lector de pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo dentro del campo vacío. Desaparece al escribir, así que no sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito, cuando la pantalla lo controla. Va con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito al empezar, cuando la pantalla no lo controla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia lo escrito.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, no se puede escribir y Tab se lo salta.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus",
+        "description": "Al llegar al campo, sale el anillo doble: el de color (border.focus) pegado al campo y el blanco (border.focus.inverted) por fuera. Con el ratón también sale, porque en un campo se va a escribir."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo y texto en gris, con el puntero de prohibido. No se puede escribir y Tab se lo salta."
+      },
+      {
+        "name": "error",
+        "prop": "error",
+        "description": "Borde rojo (border.danger) y, debajo, el mensaje de error en rojo con un icono, en lugar de la ayuda. El campo se anuncia como no válido."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "El bloque que junta la etiqueta, el campo y el mensaje, uno debajo de otro."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "La etiqueta, encima del campo y unida a él. Con hideLabel sigue ahí, pero no se ve."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "Icono dentro del campo, a la izquierda. Oculto al lector de pantalla y no se puede pulsar."
+    },
+    {
+      "part": "field",
+      "element": "input",
+      "optional": false,
+      "description": "El campo donde se escribe, con su borde y el anillo de foco."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "El texto de ayuda o, si hay error, el mensaje de error. Sale si hay hint o error, y el lector lo dice al llegar al campo."
+    },
+    {
+      "part": "error-icon",
+      "element": "svg (IconAlertCircle de Tabler Icons)",
+      "optional": true,
+      "description": "Icono delante del mensaje de error. Solo sale con error y está oculto al lector de pantalla."
+    }
+  ],
+  "tokens": [
+    "component.input.background.neutral",
+    "component.input.background.neutral.disabled",
+    "component.input.text.neutral",
+    "component.input.text.neutral.subtle",
+    "component.input.text.neutral.disabled",
+    "component.input.text.danger",
+    "component.input.icon.neutral.subtle",
+    "component.input.icon.danger",
+    "component.input.border.neutral.strong",
+    "component.input.border.focus",
+    "component.input.border.focus.inverted",
+    "component.input.border.danger",
+    "component.input.font-size.label",
+    "component.input.font-size.value",
+    "component.input.font-size.message",
+    "component.input.line-height.label",
+    "component.input.line-height.value",
+    "component.input.line-height.message",
+    "component.input.font-weight.label",
+    "component.input.font-weight.value",
+    "component.input.font-weight.message",
+    "component.input.padding-x.sm",
+    "component.input.padding-x.md",
+    "component.input.padding-x.lg",
+    "component.input.gap",
+    "component.input.message-gap",
+    "component.input.radius",
+    "component.input.border-width.default",
+    "component.input.border-width.focus",
+    "component.input.focus-offset"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      { "key": "Tab", "action": "Llega al campo. Si está desactivado, se lo salta." },
+      { "key": "Shift+Tab", "action": "Vuelve al elemento anterior." },
+      { "key": "Letras, números y signos", "action": "Escriben en el campo." }
+    ],
+    "notes": [
+      "Nombre: la etiqueta (label), que es obligatoria y nunca va vacía. Si no tiene que verse, usa hideLabel: el lector la sigue diciendo. El placeholder no sirve de nombre, porque desaparece al escribir.",
+      "El rol cambia con type: textbox con text o email, searchbox con search, spinbutton con number.",
+      "La ayuda o el error se leen al llegar al campo, porque el componente los une con aria-describedby. No pases tu propio aria-describedby: el componente lo cambia por el suyo.",
+      "Con error, el campo se anuncia como no válido (aria-invalid) y el mensaje dice qué falla. No basta con el borde rojo.",
+      "Los iconos, el del campo y el del error, están ocultos al lector de pantalla (aria-hidden).",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 6,42:1 (mensaje de error, mínimo 4,5:1), también el placeholder y la ayuda, con 7,55:1; los bordes y los iconos, desde 4,76:1 (borde y icono de error, mínimo 3:1). Lo desactivado no necesita contraste.",
+      "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
+      "Storybook: la historia Teclado da PASS (Tab, Mayúsculas + Tab, escribir, orden y anillo doble), y el panel Accessibility da 0 fallos en sus 8 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes, ancho y posición.",
+      "Su etiqueta, su ayuda, su mensaje de error, su icono y su type."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o una opción nuevos.",
+      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Un campo de varias líneas, un selector o un campo con botón dentro: son componentes nuevos."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "Principio 1 del ADR-001",
+      "description": "El tamaño de los iconos está escrito como número: 16, 18 y 20 px el del campo, según su tamaño, y 16 px el del error.",
+      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
+    }
+  ]
+}
