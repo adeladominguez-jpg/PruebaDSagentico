@@ -1,7 +1,7 @@
 import type { TablerIcon } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'error'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'> & {
@@ -16,12 +16,12 @@ type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'>
   /** Tamaño del botón. Por defecto, 'md'. */
   size?: ButtonSize
   /**
-   * Icono de Tabler Icons, por ejemplo IconPlus. Si el botón no lleva texto,
-   * es obligatorio, y también aria-label.
+   * Icono de Tabler Icons delante del texto, por ejemplo IconPlus. Si el
+   * botón no lleva texto, es obligatorio, y también aria-label.
    */
-  icon?: TablerIcon
-  /** Lado del texto en el que va el icono. Por defecto, 'start' (delante). */
-  iconPosition?: 'start' | 'end'
+  iconStart?: TablerIcon
+  /** Icono de Tabler Icons detrás del texto, por ejemplo IconArrowRight. */
+  iconEnd?: TablerIcon
   /** Si es true, el botón ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
@@ -30,24 +30,26 @@ type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'>
 // docs/accesibilidad.md). Hay dos formas de botón, y TypeScript no deja
 // escribir un botón sin nombre:
 // - con texto: el texto es su nombre;
-// - solo con icono: el nombre va en aria-label, que es obligatorio.
+// - solo con icono (iconStart): el nombre va en aria-label, que es obligatorio.
 type ButtonWithTextProps = ButtonBaseProps & {
   /**
    * Texto del botón. Es también su nombre: di qué hace, como «Guardar cita».
-   * Si no lleva texto, pon icon y aria-label.
+   * Si no lleva texto, pon iconStart y aria-label.
    */
   children: Exclude<ReactNode, null | undefined | boolean>
 }
 
 type ButtonIconOnlyProps = ButtonBaseProps & {
   children?: never
-  icon: TablerIcon
+  iconStart: TablerIcon
+  iconEnd?: never
   'aria-label': string
 }
 
 export type ButtonProps = ButtonWithTextProps | ButtonIconOnlyProps
 
-// Fondo, texto y borde de cada variante, con sus tokens de componente.
+// Fondo, texto y borde de cada variante, con sus tokens de componente. La
+// variante error usa los tokens del rol danger (docs/prop-map.md).
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed',
@@ -55,7 +57,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     'border-button-border-width-default border-button-border-neutral-strong bg-button-background-neutral text-button-text-neutral enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
   ghost:
     'text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
-  danger:
+  error:
     'bg-button-background-danger text-button-text-danger-inverted enabled:hover:bg-button-background-danger-hover enabled:active:bg-button-background-danger-pressed',
 }
 
@@ -65,7 +67,7 @@ const iconClasses: Record<ButtonVariant, string> = {
   primary: 'text-button-icon-brand-inverted',
   secondary: 'text-button-icon-neutral',
   ghost: 'text-button-icon-brand',
-  danger: 'text-button-icon-danger-inverted',
+  error: 'text-button-icon-danger-inverted',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -90,15 +92,16 @@ const iconSizes: Record<ButtonSize, number> = {
 export function Button({
   variant = 'primary',
   size = 'md',
-  icon: Icon,
-  iconPosition = 'start',
+  iconStart: IconStart,
+  iconEnd: IconEnd,
   fullWidth = false,
   type = 'button',
   className,
   children,
   ...props
 }: ButtonProps) {
-  const iconOnly = Icon !== undefined && (children === undefined || children === null)
+  const iconOnly =
+    IconStart !== undefined && IconEnd === undefined && (children === undefined || children === null)
 
   const classes = [
     'group inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button-radius font-button-font-weight whitespace-nowrap transition-colors',
@@ -118,19 +121,17 @@ export function Button({
     .filter(Boolean)
     .join(' ')
 
-  const icon = Icon && (
-    <Icon
-      size={iconSizes[size]}
-      aria-hidden="true"
-      className={`shrink-0 ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`}
-    />
-  )
+  const iconProps = {
+    size: iconSizes[size],
+    'aria-hidden': true,
+    className: `shrink-0 ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`,
+  }
 
   return (
     <button type={type} className={classes} {...props}>
-      {iconPosition === 'start' && icon}
+      {IconStart && <IconStart {...iconProps} />}
       {children}
-      {iconPosition === 'end' && icon}
+      {IconEnd && <IconEnd {...iconProps} />}
     </button>
   )
 }

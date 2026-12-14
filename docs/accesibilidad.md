@@ -90,7 +90,7 @@ El nombre dice qué hace, no cómo es: «Cerrar», no «X» ni «Botón gris».
 **✅ Así sí:**
 
 ```tsx
-<Button icon={IconX} aria-label="Cerrar" />
+<Button iconStart={IconX} aria-label="Cerrar" />
 ```
 
 Se ve una X, y el lector dice «Cerrar, botón».
@@ -98,7 +98,7 @@ Se ve una X, y el lector dice «Cerrar, botón».
 **❌ Así no:**
 
 ```tsx
-<Button icon={IconX} />
+<Button iconStart={IconX} />
 ```
 
 Se ve la misma X, pero el lector solo dice «botón». Por eso TypeScript no deja escribirlo: avisa de que falta el `aria-label`.

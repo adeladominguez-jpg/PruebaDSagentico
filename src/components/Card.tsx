@@ -1,7 +1,7 @@
 import type { TablerIcon } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
 
-type CardVariant = 'outlined' | 'elevated'
+type CardVariant = 'secondary' | 'elevated'
 type CardTitleLevel = 2 | 3 | 4 | 5 | 6
 
 type CardImage = {
@@ -31,16 +31,19 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   titleLevel?: CardTitleLevel
   /** Texto corto debajo del título. */
   description?: string
-  /** Icono de Tabler Icons junto al título. */
-  icon?: TablerIcon
+  /** Icono de Tabler Icons delante del título. */
+  iconStart?: TablerIcon
   /** Contenido de la parte de abajo, separado por una línea; por ejemplo, botones. */
   footer?: ReactNode
-  /** Estilo de la tarjeta. Por defecto, 'outlined'. */
+  /**
+   * Estilo de la tarjeta: secondary, con borde, o elevated, con sombra. Por
+   * defecto, 'secondary'.
+   */
   variant?: CardVariant
 }
 
 const variantClasses: Record<CardVariant, string> = {
-  outlined: 'border-card-border-width border-card-border-neutral',
+  secondary: 'border-card-border-width border-card-border-neutral',
   elevated: 'shadow-card-shadow',
 }
 
@@ -49,14 +52,14 @@ export function Card({
   title,
   titleLevel = 3,
   description,
-  icon: Icon,
+  iconStart: IconStart,
   footer,
-  variant = 'outlined',
+  variant = 'secondary',
   className,
   children,
   ...props
 }: CardProps) {
-  const hasHeader = Boolean(title || description || Icon)
+  const hasHeader = Boolean(title || description || IconStart)
   const hasChildren = children !== undefined && children !== null
   const hasContent = hasHeader || hasChildren || Boolean(footer)
   const Title = `h${titleLevel}` as const
@@ -87,9 +90,9 @@ export function Card({
         <div className="flex flex-col gap-card-gap p-card-padding">
           {hasHeader && (
             <div className="flex items-start gap-card-header-gap">
-              {Icon && (
+              {IconStart && (
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-card-icon-radius bg-card-background-brand-subtle text-card-icon-brand">
-                  <Icon size={20} aria-hidden="true" />
+                  <IconStart size={20} aria-hidden="true" />
                 </span>
               )}
               <div className="flex min-w-0 flex-col gap-card-text-gap">

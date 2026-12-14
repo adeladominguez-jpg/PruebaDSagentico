@@ -25,16 +25,16 @@ const meta = {
   tags: ['autodocs'],
   args: {
     children: 'Etiqueta',
-    variant: 'neutral',
+    variant: 'secondary',
     size: 'md',
   },
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['neutral', 'info', 'success', 'warning', 'danger'],
+      options: ['secondary', 'info', 'success', 'warning', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
-    icon: { control: 'select', options: Object.keys(icons), mapping: icons },
+    iconStart: { control: 'select', options: Object.keys(icons), mapping: icons },
   },
 } satisfies Meta<typeof Badge>
 
@@ -43,7 +43,7 @@ type Story = StoryObj<typeof meta>
 
 // Variantes
 
-export const Neutral: Story = {
+export const Secundaria: Story = {
   args: { children: 'Borrador' },
 }
 
@@ -60,15 +60,16 @@ export const Aviso: Story = {
   args: { variant: 'warning', children: 'Pendiente' },
 }
 
-export const Peligro: Story = {
-  args: { variant: 'danger', children: 'Caducado' },
+export const VarianteError: Story = {
+  name: 'Error',
+  args: { variant: 'error', children: 'Caducado' },
 }
 
 export const TodasLasVariantes: Story = {
   name: 'Todas las variantes',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} variant="neutral">
+    <div className="flex flex-wrap items-center gap-space-sm">
+      <Badge {...args} variant="secondary">
         Borrador
       </Badge>
       <Badge {...args} variant="info">
@@ -80,7 +81,7 @@ export const TodasLasVariantes: Story = {
       <Badge {...args} variant="warning">
         Pendiente
       </Badge>
-      <Badge {...args} variant="danger">
+      <Badge {...args} variant="error">
         Caducado
       </Badge>
     </div>
@@ -92,7 +93,7 @@ export const TodasLasVariantes: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-space-sm">
       <Badge {...args} size="sm">
         Pequeña
       </Badge>
@@ -105,7 +106,7 @@ export const Tamanos: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { variant: 'success', icon: IconCheck, children: 'Al día' },
+  args: { variant: 'success', iconStart: IconCheck, children: 'Al día' },
 }
 
 // Teclado

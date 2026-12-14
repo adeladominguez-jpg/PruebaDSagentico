@@ -147,7 +147,7 @@ export default function Asistente() {
         <Button
           variant="ghost"
           size="sm"
-          icon={IconPlus}
+          iconStart={IconPlus}
           onClick={startNewConversation}
           disabled={isEmpty}
         >
@@ -192,7 +192,7 @@ export default function Asistente() {
           />
           <Button
             type="submit"
-            icon={IconSend}
+            iconStart={IconSend}
             disabled={!draft.trim() || isReplying}
           >
             Enviar
@@ -212,7 +212,7 @@ function EmptyState({ onPick }: { onPick: (text: string) => void }) {
     <div className="flex min-h-full items-center justify-center">
       <Card
         className="w-full max-w-md"
-        icon={IconMessageChatbot}
+        iconStart={IconMessageChatbot}
         title="¿Cómo te sientes hoy?"
         description="Escríbeme lo que quieras o empieza con una de estas ideas."
       >

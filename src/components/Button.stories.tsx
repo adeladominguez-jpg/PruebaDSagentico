@@ -28,7 +28,6 @@ const meta = {
     children: 'Guardar',
     variant: 'primary',
     size: 'md',
-    iconPosition: 'start',
     fullWidth: false,
     disabled: false,
     onClick: fn(),
@@ -36,11 +35,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['primary', 'secondary', 'ghost', 'danger'],
+      options: ['primary', 'secondary', 'ghost', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    iconPosition: { control: 'inline-radio', options: ['start', 'end'] },
-    icon: { control: 'select', options: Object.keys(icons), mapping: icons },
+    iconStart: { control: 'select', options: Object.keys(icons), mapping: icons },
+    iconEnd: { control: 'select', options: Object.keys(icons), mapping: icons },
   },
 } satisfies Meta<typeof Button>
 
@@ -60,8 +59,9 @@ export const SoloTexto: Story = {
   args: { variant: 'ghost', children: 'Ver más' },
 }
 
-export const Peligro: Story = {
-  args: { variant: 'danger', children: 'Borrar', icon: IconTrash },
+export const VarianteError: Story = {
+  name: 'Error',
+  args: { variant: 'error', children: 'Borrar', iconStart: IconTrash },
 }
 
 // Tamaños
@@ -69,7 +69,7 @@ export const Peligro: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button {...args} size="sm">
         Pequeño
       </Button>
@@ -87,17 +87,17 @@ export const Tamanos: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { icon: IconPlus, children: 'Añadir' },
+  args: { iconStart: IconPlus, children: 'Añadir' },
 }
 
 export const IconoDetras: Story = {
   name: 'Icono detrás',
-  args: { icon: IconArrowRight, iconPosition: 'end', children: 'Siguiente' },
+  args: { iconEnd: IconArrowRight, children: 'Siguiente' },
 }
 
 export const SoloIcono: Story = {
   name: 'Solo icono',
-  args: { icon: IconX, children: undefined, 'aria-label': 'Cerrar' },
+  args: { iconStart: IconX, children: undefined, 'aria-label': 'Cerrar' },
 }
 
 // Estados
@@ -126,7 +126,7 @@ export const AnchoCompleto: Story = {
 export const Teclado: Story = {
   tags: ['!autodocs'],
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button {...args}>Guardar</Button>
       <Button {...args} variant="secondary">
         Cancelar
@@ -134,10 +134,10 @@ export const Teclado: Story = {
       <Button {...args} variant="ghost">
         Ver más
       </Button>
-      <Button {...args} variant="danger" icon={IconTrash}>
+      <Button {...args} variant="error" iconStart={IconTrash}>
         Borrar
       </Button>
-      <Button {...args} icon={IconX} aria-label="Cerrar">
+      <Button {...args} iconStart={IconX} iconEnd={undefined} aria-label="Cerrar">
         {undefined}
       </Button>
       <Button {...args} disabled>

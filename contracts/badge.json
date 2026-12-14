@@ -20,10 +20,10 @@
     },
     {
       "name": "variant",
-      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
-      "default": "neutral",
+      "type": "'secondary' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "secondary",
       "required": false,
-      "description": "Qué comunica: neutral, info (información), success (bien), warning (aviso) o danger (problema).",
+      "description": "Qué comunica: secondary (sin estado), info (información), success (bien), warning (aviso) o error (problema).",
       "inherited": false
     },
     {
@@ -35,7 +35,7 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
@@ -63,7 +63,7 @@
       "description": "La etiqueta, con el fondo y el texto del color de su variante."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "svg (icono de Tabler Icons)",
       "optional": true,
       "description": "Icono delante del texto. Oculto al lector de pantalla."
@@ -111,7 +111,7 @@
       "Badge solo informa: no se puede pulsar ni se maneja con el teclado, y Tab no se para en él. No le pongas onClick.",
       "Su texto es obligatorio: TypeScript no deja escribir un Badge sin texto, porque el icono está oculto al lector de pantalla (aria-hidden).",
       "El color y el icono no bastan: quien no distingue los colores o no ve el icono solo tiene el texto.",
-      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 5,86:1 (danger, mínimo 4,5:1); el icono, desde 4,36:1 (danger, mínimo 3:1).",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 5,86:1 (variante error, mínimo 4,5:1); el icono, desde 4,36:1 (variante error, mínimo 3:1).",
       "Storybook: la historia Teclado da PASS (Tab no se para), y el panel Accessibility da 0 fallos en sus 9 historias."
     ]
   },

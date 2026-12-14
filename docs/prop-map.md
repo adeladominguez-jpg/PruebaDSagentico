@@ -31,11 +31,11 @@ Qué nombre lleva cada prop y cada valor de `variant` en todos los componentes d
 | Correcto | Prohibido | Notas |
 | --- | --- | --- |
 | `primary` | `default`, `main`, `solid`, `filled`, `contained`, `brand` | La acción principal. Usa los tokens del rol `brand`: fondo `brand`, con `brand.hover` y `brand.pressed`, y texto e icono `brand.inverted`. |
-| `secondary` | `outline`, `outlined`, `bordered`, `neutral` | Las demás acciones. Usa los tokens del rol `neutral`: fondo `neutral`, con `neutral.hover` y `neutral.pressed`, borde `neutral.strong` y texto e icono `neutral`. `outlined` sale hoy en Card y `neutral` en Badge, con el mismo aspecto: fondo claro y tokens de `neutral`. |
+| `secondary` | `outline`, `outlined`, `bordered`, `neutral` | Las demás acciones. Usa los tokens del rol `neutral`: fondo `neutral`, con `neutral.hover` y `neutral.pressed`, borde `neutral.strong` y texto e icono `neutral`. Card y Badge la llamaban `outlined` y `neutral`: tienen el mismo aspecto, fondo claro y tokens de `neutral`. |
 | `ghost` | `text`, `link`, `tertiary`, `plain`, `subtle`, `transparent` | Acciones de menos peso, sin fondo ni borde. Usa el rol `brand` para el texto y el icono, y el rol `neutral` para el fondo, que solo sale al pasar el ratón (`neutral.hover`) y al pulsar (`neutral.pressed`). |
-| `error` | `danger`, `destructive`, `negative`, `critical` | Lo que borra, no tiene vuelta atrás o avisa de un problema. Usa los tokens del rol `danger`, porque `tokens/tokens.json` no tiene un rol `error`. `danger` sale hoy en Button y Badge. |
+| `error` | `danger`, `destructive`, `negative`, `critical` | Lo que borra, no tiene vuelta atrás o avisa de un problema. Usa los tokens del rol `danger`, porque `tokens/tokens.json` no tiene un rol `error`. Button y Badge la llamaban `danger`. |
 
-Badge (`info`, `success` y `warning`) y Card (`elevated`) usan hoy otros valores. No son sinónimos de ninguno de los cuatro, así que no tienen sitio en esta lista. El ADR-002 decide qué pasa con ellos.
+Badge (`info`, `success` y `warning`) y Card (`elevated`) usan además otros valores, que no son sinónimos de ninguno de los cuatro. El ADR-002 los conserva mientras se decide su nombre.
 
 ## 3. Excepciones
 

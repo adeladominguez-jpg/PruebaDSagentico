@@ -62,7 +62,7 @@ Los tokens de color usan esta fórmula:
 
   Si un rol no tiene variantes, es un token normal, sin `$root`, como `color.border.brand`.
 - **Las listas de valores son cerradas.** Para usar un valor nuevo (por ejemplo, otro `role`), antes se añade a la tabla de arriba.
-- **El rojo se llama `danger`,** como en los componentes, y no `error` (ADR-001, principio 5).
+- **El rojo se llama `danger`,** y no `error` (ADR-001, principio 5). Los componentes lo usan en su variante `error`, como dice `docs/prop-map.md`.
 
 Ejemplos:
 
@@ -102,8 +102,8 @@ Los tokens de componente viven en el grupo `component`, en el mismo orden que lo
   | Button | `primary` | `brand` (fondo de marca, texto `brand.inverted`) |
   | Button | `secondary` | `neutral` (fondo neutro, borde `neutral.strong`) |
   | Button | `ghost` | Sin fondo en reposo, texto e icono `brand`, y los fondos `neutral.hover` y `neutral.pressed` |
-  | Button | `danger` | `danger` |
-  | Badge | `neutral`, `info`, `success`, `warning` y `danger` | Su rol, con el fondo `subtle` |
+  | Button | `error` | `danger` |
+  | Badge | `secondary`, `info`, `success`, `warning` y `error` | Su rol, con el fondo `subtle`: `neutral` en `secondary` y `danger` en `error` |
 
 - **Las demás partes** se nombran `[componente].[propiedad]`, y si cambian con la talla o con la parte del componente, añaden la talla (`sm`, `md`, `lg`) o la parte (`label`, `value`, `message`, `title`, `description`) al final:
   - `component.button.padding-x.md` → `{semantic.space.lg}`

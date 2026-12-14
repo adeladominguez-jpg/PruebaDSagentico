@@ -15,15 +15,15 @@
       "type": "Exclude<ReactNode, null | undefined | boolean>",
       "default": null,
       "required": false,
-      "description": "Texto del botón. Es también su nombre: di qué hace, como «Guardar cita». Si no lleva texto, icon y aria-label son obligatorios.",
+      "description": "Texto del botón. Es también su nombre: di qué hace, como «Guardar cita». Si no lleva texto, iconStart y aria-label son obligatorios.",
       "inherited": false
     },
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "primary",
       "required": false,
-      "description": "Estilo del botón: primary para la acción principal, secondary para las demás, ghost para las de menos peso y danger para las que borran o no tienen vuelta atrás.",
+      "description": "Estilo del botón: primary para la acción principal, secondary para las demás, ghost para las de menos peso y error para las que borran o no tienen vuelta atrás.",
       "inherited": false
     },
     {
@@ -35,19 +35,19 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler Icons, como IconPlus. Obligatorio si el botón no lleva texto.",
+      "description": "Icono de Tabler Icons delante del texto, como IconPlus. Obligatorio si el botón no lleva texto.",
       "inherited": false
     },
     {
-      "name": "iconPosition",
-      "type": "'start' | 'end'",
-      "default": "start",
+      "name": "iconEnd",
+      "type": "TablerIcon",
+      "default": null,
       "required": false,
-      "description": "Lado del texto en el que va el icono: delante (start) o detrás (end).",
+      "description": "Icono de Tabler Icons detrás del texto, como IconArrowRight. Puede ir junto a iconStart, pero no en un botón sin texto.",
       "inherited": false
     },
     {
@@ -103,7 +103,7 @@
     "intrinsic": [
       {
         "name": "hover",
-        "description": "Con el ratón encima, el fondo se oscurece: brand.hover en primary, danger.hover en danger y neutral.hover en secondary y ghost. No pasa si está desactivado."
+        "description": "Con el ratón encima, el fondo se oscurece: brand.hover en primary, danger.hover en error y neutral.hover en secondary y ghost. No pasa si está desactivado."
       },
       {
         "name": "pressed",
@@ -130,16 +130,22 @@
       "description": "El botón, con su fondo, su borde (solo en secondary) y el anillo de foco."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "svg (icono de Tabler Icons)",
       "optional": true,
-      "description": "Icono delante o detrás del texto, según iconPosition, o solo si el botón no lleva texto. Oculto al lector de pantalla."
+      "description": "Icono delante del texto (iconStart), o solo, si el botón no lleva texto. Oculto al lector de pantalla."
     },
     {
       "part": "label",
       "element": "texto (children)",
       "optional": true,
       "description": "El texto del botón. No sale si el botón solo lleva icono."
+    },
+    {
+      "part": "icon-end",
+      "element": "svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "Icono detrás del texto (iconEnd). Oculto al lector de pantalla."
     }
   ],
   "tokens": [
@@ -195,8 +201,8 @@
     "notes": [
       "Nombre: el texto o, si solo lleva icono, aria-label. TypeScript no deja escribir un Button sin uno de los dos.",
       "El nombre dice qué hace, no cómo es: «Cerrar», no «X».",
-      "El icono está oculto al lector de pantalla (aria-hidden), porque el texto o el aria-label ya dicen lo mismo.",
-      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 4,76:1 (danger, mínimo 4,5:1); los iconos y el borde, desde 3,89:1 (icono de ghost al pulsarlo, mínimo 3:1). Lo desactivado no necesita contraste.",
+      "Los iconos están ocultos al lector de pantalla (aria-hidden), porque el texto o el aria-label ya dicen lo mismo.",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 4,76:1 (variante error, mínimo 4,5:1); los iconos y el borde, desde 3,89:1 (icono de ghost al pulsarlo, mínimo 3:1). Lo desactivado no necesita contraste.",
       "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
       "Storybook: la historia Teclado da PASS (Tab, Mayúsculas + Tab, Enter, Espacio, orden y anillo doble), y el panel Accessibility da 0 fallos en sus 11 historias."
     ]

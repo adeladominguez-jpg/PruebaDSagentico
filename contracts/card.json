@@ -35,11 +35,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler Icons junto al título, en un cuadrado de color de marca suave.",
+      "description": "Icono de Tabler Icons delante del título, en un cuadrado de color de marca suave.",
       "inherited": false
     },
     {
@@ -60,10 +60,10 @@
     },
     {
       "name": "variant",
-      "type": "'outlined' | 'elevated'",
-      "default": "outlined",
+      "type": "'secondary' | 'elevated'",
+      "default": "secondary",
       "required": false,
-      "description": "Estilo: outlined con borde, elevated con sombra.",
+      "description": "Estilo: secondary con borde, elevated con sombra.",
       "inherited": false
     },
     {
@@ -107,7 +107,7 @@
       "description": "El bloque con relleno que junta la cabecera, el contenido y el pie. No sale si la tarjeta solo tiene imagen."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "span con svg (icono de Tabler Icons)",
       "optional": true,
       "description": "El icono junto al título, en su cuadrado de color. Oculto al lector de pantalla."
