@@ -30,8 +30,11 @@ Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por arch
 
 - **Léelas antes de proponer cualquier cambio** que afecte al alcance o a los principios del design system.
 - **Nunca se contradicen sin escribir un ADR nuevo.** Si una tarea choca con un ADR, no la hagas por tu cuenta: avisa del choque y propón un ADR nuevo.
-- **Cada ADR nuevo se apunta en la lista de abajo en la misma PR** en la que se crea.
+- **Cada ADR nuevo se apunta en la tabla de abajo en la misma PR** en la que se crea.
 
 ADR del design system:
 
-- [ADR-001 · Alcance y principios](docs/adr/001-alcance.md): qué entra en el design system y sus cinco principios comprobables.
+| ADR | Qué decide | Estado |
+| --- | --- | --- |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en el design system y sus cinco principios comprobables. | Aceptado |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se nombran los props y las variantes según `docs/prop-map.md`, qué atributos de HTML no se renombran y quién decide un nombre nuevo. | Propuesto |
