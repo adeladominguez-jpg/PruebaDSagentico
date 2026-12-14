@@ -5,7 +5,7 @@
   "import": "import { Input } from '../components/Input'",
   "purpose": "Campo de una línea para escribir un dato, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
   "neverUseFor": [
-    "Textos largos de varias líneas, como las notas de una consulta: hace falta un área de texto, que todavía no tiene componente.",
+    "Textos largos de varias líneas, como las notas de una consulta: usa Textarea.",
     "Elegir entre opciones cerradas: hace falta un selector, una casilla o un interruptor, que todavía no tienen componente.",
     "Enseñar un dato que no se puede cambiar: escríbelo como texto, no como un Input desactivado."
   ],
@@ -254,7 +254,7 @@
     "mustEscalateToDS": [
       "Un tamaño o una opción nuevos.",
       "Cambiar sus colores, su radio, su tipografía, el tamaño de sus iconos o su anillo de foco.",
-      "Un campo de varias líneas, un selector o un campo con botón dentro: son componentes nuevos."
+      "Un selector o un campo con botón dentro: son componentes nuevos."
     ]
   }
 }

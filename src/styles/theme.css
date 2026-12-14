@@ -79,6 +79,9 @@
   --color-border-focus: var(--ds-semantic-color-border-focus);
   --color-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
 
+  /* Semánticos · Color de detrás de un diálogo */
+  --color-backdrop-neutral: var(--ds-semantic-color-backdrop-neutral);
+
   /* Semánticos · Estilos de texto */
   --font-family-display: var(--ds-semantic-typography-display-font-family);
   --text-display: var(--ds-semantic-typography-display-font-size);
@@ -307,6 +310,91 @@
   --radius-badge-radius: var(--ds-component-badge-radius);
   --spacing-badge-icon-size-sm: var(--ds-component-badge-icon-size-sm);
   --spacing-badge-icon-size-md: var(--ds-component-badge-icon-size-md);
+
+  /* Componentes · textarea */
+  --color-textarea-background-neutral: var(--ds-component-textarea-background-neutral);
+  --color-textarea-background-neutral-disabled: var(--ds-component-textarea-background-neutral-disabled);
+  --color-textarea-text-neutral: var(--ds-component-textarea-text-neutral);
+  --color-textarea-text-neutral-subtle: var(--ds-component-textarea-text-neutral-subtle);
+  --color-textarea-text-neutral-disabled: var(--ds-component-textarea-text-neutral-disabled);
+  --color-textarea-text-danger: var(--ds-component-textarea-text-danger);
+  --color-textarea-icon-danger: var(--ds-component-textarea-icon-danger);
+  --color-textarea-border-neutral-strong: var(--ds-component-textarea-border-neutral-strong);
+  --color-textarea-border-focus: var(--ds-component-textarea-border-focus);
+  --color-textarea-border-focus-inverted: var(--ds-component-textarea-border-focus-inverted);
+  --color-textarea-border-danger: var(--ds-component-textarea-border-danger);
+  --text-textarea-font-size-label: var(--ds-component-textarea-font-size-label);
+  --text-textarea-font-size-value: var(--ds-component-textarea-font-size-value);
+  --text-textarea-font-size-message: var(--ds-component-textarea-font-size-message);
+  --leading-textarea-line-height-label: var(--ds-component-textarea-line-height-label);
+  --leading-textarea-line-height-value: var(--ds-component-textarea-line-height-value);
+  --leading-textarea-line-height-message: var(--ds-component-textarea-line-height-message);
+  --font-weight-textarea-font-weight-label: var(--ds-component-textarea-font-weight-label);
+  --font-weight-textarea-font-weight-value: var(--ds-component-textarea-font-weight-value);
+  --font-weight-textarea-font-weight-message: var(--ds-component-textarea-font-weight-message);
+  --spacing-textarea-padding-x: var(--ds-component-textarea-padding-x);
+  --spacing-textarea-padding-y: var(--ds-component-textarea-padding-y);
+  --spacing-textarea-gap: var(--ds-component-textarea-gap);
+  --spacing-textarea-message-gap: var(--ds-component-textarea-message-gap);
+  --radius-textarea-radius: var(--ds-component-textarea-radius);
+  --border-width-textarea-border-width-default: var(--ds-component-textarea-border-width-default);
+  --outline-width-textarea-border-width-default: var(--ds-component-textarea-border-width-default);
+  --ring-width-textarea-border-width-default: var(--ds-component-textarea-border-width-default);
+  --border-width-textarea-border-width-focus: var(--ds-component-textarea-border-width-focus);
+  --outline-width-textarea-border-width-focus: var(--ds-component-textarea-border-width-focus);
+  --ring-width-textarea-border-width-focus: var(--ds-component-textarea-border-width-focus);
+  --outline-offset-textarea-focus-offset: var(--ds-component-textarea-focus-offset);
+  --spacing-textarea-icon-size: var(--ds-component-textarea-icon-size);
+
+  /* Componentes · dialog */
+  --color-dialog-background-neutral: var(--ds-component-dialog-background-neutral);
+  --color-dialog-backdrop-neutral: var(--ds-component-dialog-backdrop-neutral);
+  --color-dialog-text-neutral: var(--ds-component-dialog-text-neutral);
+  --color-dialog-text-neutral-subtle: var(--ds-component-dialog-text-neutral-subtle);
+  --text-dialog-font-size-title: var(--ds-component-dialog-font-size-title);
+  --text-dialog-font-size-description: var(--ds-component-dialog-font-size-description);
+  --leading-dialog-line-height-title: var(--ds-component-dialog-line-height-title);
+  --leading-dialog-line-height-description: var(--ds-component-dialog-line-height-description);
+  --font-weight-dialog-font-weight-title: var(--ds-component-dialog-font-weight-title);
+  --font-weight-dialog-font-weight-description: var(--ds-component-dialog-font-weight-description);
+  --spacing-dialog-padding: var(--ds-component-dialog-padding);
+  --spacing-dialog-gap: var(--ds-component-dialog-gap);
+  --spacing-dialog-header-gap: var(--ds-component-dialog-header-gap);
+  --spacing-dialog-text-gap: var(--ds-component-dialog-text-gap);
+  --spacing-dialog-footer-gap: var(--ds-component-dialog-footer-gap);
+  --radius-dialog-radius: var(--ds-component-dialog-radius);
+  --shadow-dialog-shadow: var(--ds-component-dialog-shadow);
+
+  /* Componentes · toast */
+  --color-toast-background-neutral: var(--ds-component-toast-background-neutral);
+  --color-toast-background-info-subtle: var(--ds-component-toast-background-info-subtle);
+  --color-toast-background-success-subtle: var(--ds-component-toast-background-success-subtle);
+  --color-toast-background-warning-subtle: var(--ds-component-toast-background-warning-subtle);
+  --color-toast-background-danger-subtle: var(--ds-component-toast-background-danger-subtle);
+  --color-toast-text-neutral: var(--ds-component-toast-text-neutral);
+  --color-toast-icon-neutral: var(--ds-component-toast-icon-neutral);
+  --color-toast-icon-info: var(--ds-component-toast-icon-info);
+  --color-toast-icon-success: var(--ds-component-toast-icon-success);
+  --color-toast-icon-warning: var(--ds-component-toast-icon-warning);
+  --color-toast-icon-danger: var(--ds-component-toast-icon-danger);
+  --color-toast-border-neutral: var(--ds-component-toast-border-neutral);
+  --color-toast-border-info: var(--ds-component-toast-border-info);
+  --color-toast-border-success: var(--ds-component-toast-border-success);
+  --color-toast-border-warning: var(--ds-component-toast-border-warning);
+  --color-toast-border-danger: var(--ds-component-toast-border-danger);
+  --text-toast-font-size: var(--ds-component-toast-font-size);
+  --leading-toast-line-height: var(--ds-component-toast-line-height);
+  --font-weight-toast-font-weight: var(--ds-component-toast-font-weight);
+  --spacing-toast-padding-x: var(--ds-component-toast-padding-x);
+  --spacing-toast-padding-y: var(--ds-component-toast-padding-y);
+  --spacing-toast-gap: var(--ds-component-toast-gap);
+  --spacing-toast-region-padding: var(--ds-component-toast-region-padding);
+  --radius-toast-radius: var(--ds-component-toast-radius);
+  --border-width-toast-border-width: var(--ds-component-toast-border-width);
+  --outline-width-toast-border-width: var(--ds-component-toast-border-width);
+  --ring-width-toast-border-width: var(--ds-component-toast-border-width);
+  --shadow-toast-shadow: var(--ds-component-toast-shadow);
+  --spacing-toast-icon-size: var(--ds-component-toast-icon-size);
 }
 
 /* La letra de toda la app: semantic.typography.body.font-family. */

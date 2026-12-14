@@ -1,0 +1,187 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from '../components/Toast'",
+  "purpose": "Aviso corto que sale abajo de la pantalla para contar qué ha pasado después de una acción, como «Cita guardada», sin interrumpir lo que se está haciendo.",
+  "neverUseFor": [
+    "El error de un campo de un formulario: va debajo del campo, con invalid y errorMessage de Input o Textarea.",
+    "Pedir una decisión o confirmar algo que no tiene vuelta atrás: usa Dialog.",
+    "Información que hay que tener a mano, como la próxima cita en la pantalla de inicio: va en la propia pantalla, por ejemplo en una Card."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si es true, el aviso se ve. Pon el Toast siempre en la pantalla y ábrelo con open: así el lector de pantalla lo dice al aparecer.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto del aviso, corto y que se entienda solo, como «Cita guardada». Es lo que dice el lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'secondary' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "secondary",
+      "required": false,
+      "description": "Qué comunica: secondary (sin estado), info (información), success (ha ido bien), warning (cuidado) o error (no ha salido bien).",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler Icons delante del texto, como IconCalendarCheck. info, success, warning y error ya llevan el suyo; con este prop se cambia.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa al pulsar Cerrar. Si se pasa, sale el botón Cerrar; si no, no hay botón. La pantalla tiene que poner open en false.",
+      "inherited": false
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "Sale el aviso, abajo y centrado, con su fondo, su borde y su sombra. El lector de pantalla lo dice."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div con role status o alert",
+      "optional": false,
+      "description": "La zona de avisos, abajo de la pantalla y de lado a lado. Está siempre, aunque el aviso esté cerrado, y no tapa los clics."
+    },
+    {
+      "part": "panel",
+      "element": "div",
+      "optional": true,
+      "description": "El aviso, con su fondo, su borde, su radio y su sombra. Solo sale con open. Mide como mucho 448 px de ancho."
+    },
+    {
+      "part": "icon-start",
+      "element": "svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "Icono delante del texto: el de la variante, o iconStart. secondary no lleva ninguno si no se pasa iconStart. Oculto al lector de pantalla."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": false,
+      "description": "El texto del aviso (children)."
+    },
+    {
+      "part": "close-button",
+      "element": "Button (ghost, sm, solo con IconX)",
+      "optional": true,
+      "description": "El botón Cerrar, a la derecha. Sale si se pasa onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.background.neutral",
+    "component.toast.background.info.subtle",
+    "component.toast.background.success.subtle",
+    "component.toast.background.warning.subtle",
+    "component.toast.background.danger.subtle",
+    "component.toast.text.neutral",
+    "component.toast.icon.neutral",
+    "component.toast.icon.info",
+    "component.toast.icon.success",
+    "component.toast.icon.warning",
+    "component.toast.icon.danger",
+    "component.toast.border.neutral",
+    "component.toast.border.info",
+    "component.toast.border.success",
+    "component.toast.border.warning",
+    "component.toast.border.danger",
+    "component.toast.font-size",
+    "component.toast.line-height",
+    "component.toast.font-weight",
+    "component.toast.padding-x",
+    "component.toast.padding-y",
+    "component.toast.gap",
+    "component.toast.region-padding",
+    "component.toast.radius",
+    "component.toast.border-width",
+    "component.toast.shadow",
+    "component.toast.icon-size"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      { "key": "Tab", "action": "Llega al botón Cerrar, si lo hay. El aviso no se lleva el foco al salir: la persona sigue donde estaba." },
+      { "key": "Enter o Space", "action": "En Cerrar, cierran el aviso." }
+    ],
+    "notes": [
+      "La zona de avisos está siempre en la pantalla, aunque el aviso esté cerrado, porque el lector de pantalla solo dice lo que aparece dentro de una zona que ya existía. Por eso el Toast se pone siempre y se abre con open: si se pone y se quita, puede que el lector no lo diga.",
+      "secondary, info y success usan role=\"status\": el lector lo dice cuando termina lo que estaba diciendo. warning y error usan role=\"alert\": lo dice en cuanto sale.",
+      "No se cierra solo, para dar tiempo a leerlo a quien lee despacio o usa un lector de pantalla (criterio 2.2.1 de WCAG 2.2). Lo cierra la persona con Cerrar o la pantalla con open.",
+      "Cada variante lleva un icono distinto, para que no se distingan solo por el color. El icono está oculto al lector de pantalla (aria-hidden), porque el texto ya cuenta lo mismo.",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 16,22:1 (sobre el fondo de error, mínimo 4,5:1); los iconos, desde 4,36:1 (error, mínimo 3:1), y el icono de Cerrar, desde 4,40:1. Los bordes acompañan a la sombra y no hacen falta para ver el aviso.",
+      "Storybook: la historia Teclado da PASS (Enter en «Guardar cita» abre el aviso y la zona lo dice, Tab llega a Cerrar con el anillo doble y Enter lo cierra), y el panel Accessibility da 0 fallos en sus 8 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su texto, su variante y su icono.",
+      "Cuándo se abre y cuándo se cierra."
+    ],
+    "mustEscalateToDS": [
+      "Que se cierre solo después de un tiempo, o varios avisos a la vez, uno encima de otro.",
+      "Un botón con una acción dentro, como «Deshacer».",
+      "Cambiar dónde sale, sus colores, su radio, su sombra, su relleno o su tipografía."
+    ]
+  },
+  "composedOf": ["Button"],
+  "guidelines": {
+    "do": [
+      "Pon el Toast siempre en la pantalla y ábrelo con open cuando pase algo.",
+      "Usa secondary para lo normal, success cuando importa que ha ido bien, warning para algo que hay que vigilar y error cuando algo no ha salido."
+    ],
+    "dont": [
+      "No lo uses para algo que la persona tiene que leer sí o sí: puede no verlo.",
+      "No pongas dos avisos a la vez."
+    ],
+    "combinations": [
+      {
+        "component": "Button",
+        "guidance": "El aviso cuenta qué ha pasado después de pulsar un Button, como «Guardar cita»."
+      },
+      {
+        "component": "Dialog",
+        "guidance": "Después de cerrar un Dialog con la acción hecha: «Cita borrada»."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "message",
+      "rules": [
+        "Una frase corta que se entienda sola.",
+        "Di qué ha pasado, no qué has pulsado.",
+        "En los errores, di qué hacer."
+      ],
+      "do": ["Cita guardada", "No se ha podido guardar la nota. Inténtalo de nuevo."],
+      "dont": ["¡Éxito!", "Error 500"]
+    }
+  ]
+}

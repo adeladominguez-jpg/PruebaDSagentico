@@ -142,16 +142,18 @@ function valorCss(valor, tipo, rutas, dondeEsta) {
 
 // Qué utilidades usa cada color, según el elemento que pinta. Los colores de
 // borde sirven también para los dos anillos del foco: ring- (el de dentro) y
-// outline- (el de fuera).
+// outline- (el de fuera). El de detrás de un diálogo (backdrop) es un fondo, y
+// se usa con backdrop:bg-.
 const UTILIDADES_COLOR = {
   background: ['bg'],
+  backdrop: ['bg'],
   text: ['text'],
   icon: ['text'],
   border: ['border', 'outline', 'ring'],
 }
 
 function utilidadesDeColor(elemento, token) {
-  return UTILIDADES_COLOR[elemento] ?? fallo(`No sé qué clase darle a ${token.nombre}: el color «${elemento}» no es fondo, texto, icono ni borde.`)
+  return UTILIDADES_COLOR[elemento] ?? fallo(`No sé qué clase darle a ${token.nombre}: el color «${elemento}» no es fondo, fondo de detrás, texto, icono ni borde.`)
 }
 
 // Devuelve { tema: [[variable, valor]], clases: [...], nota? }.
@@ -244,7 +246,7 @@ const MEDIDAS_COMPONENTE = [
   [(p) => p === 'padding-x', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`px-${c}`] })],
   [(p) => p === 'padding-y', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`py-${c}`] })],
   [(p) => p.endsWith('padding-top'), (c) => ({ tema: [[`--spacing-${c}`]], clases: [`pt-${c}`] })],
-  [(p) => p === 'padding', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`p-${c}`] })],
+  [(p) => p === 'padding' || p.endsWith('-padding'), (c) => ({ tema: [[`--spacing-${c}`]], clases: [`p-${c}`] })],
   [(p) => p === 'gap' || p.endsWith('-gap'), (c) => ({ tema: [[`--spacing-${c}`]], clases: [`gap-${c}`] })],
   [(p) => p === 'icon-size', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`size-${c}`] })],
 ]
@@ -346,6 +348,7 @@ const TITULOS_SEMANTICOS = {
   'color.text': 'Color de texto',
   'color.icon': 'Color de icono',
   'color.border': 'Color de borde',
+  'color.backdrop': 'Color de detrás de un diálogo',
   typography: 'Estilos de texto',
   space: 'Espaciado',
   radius: 'Radio',

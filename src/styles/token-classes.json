@@ -191,6 +191,9 @@
     "outline-border-focus-inverted",
     "ring-border-focus-inverted"
   ],
+  "semantic.color.backdrop.neutral": [
+    "bg-backdrop-neutral"
+  ],
   "semantic.typography.display.font-family": [
     "font-family-display"
   ],
@@ -775,5 +778,248 @@
   ],
   "component.badge.icon-size.md": [
     "size-badge-icon-size-md"
+  ],
+  "component.textarea.background.neutral": [
+    "bg-textarea-background-neutral"
+  ],
+  "component.textarea.background.neutral.disabled": [
+    "bg-textarea-background-neutral-disabled"
+  ],
+  "component.textarea.text.neutral": [
+    "text-textarea-text-neutral"
+  ],
+  "component.textarea.text.neutral.subtle": [
+    "text-textarea-text-neutral-subtle"
+  ],
+  "component.textarea.text.neutral.disabled": [
+    "text-textarea-text-neutral-disabled"
+  ],
+  "component.textarea.text.danger": [
+    "text-textarea-text-danger"
+  ],
+  "component.textarea.icon.danger": [
+    "text-textarea-icon-danger"
+  ],
+  "component.textarea.border.neutral.strong": [
+    "border-textarea-border-neutral-strong",
+    "outline-textarea-border-neutral-strong",
+    "ring-textarea-border-neutral-strong"
+  ],
+  "component.textarea.border.focus": [
+    "border-textarea-border-focus",
+    "outline-textarea-border-focus",
+    "ring-textarea-border-focus"
+  ],
+  "component.textarea.border.focus.inverted": [
+    "border-textarea-border-focus-inverted",
+    "outline-textarea-border-focus-inverted",
+    "ring-textarea-border-focus-inverted"
+  ],
+  "component.textarea.border.danger": [
+    "border-textarea-border-danger",
+    "outline-textarea-border-danger",
+    "ring-textarea-border-danger"
+  ],
+  "component.textarea.font-size.label": [
+    "text-textarea-font-size-label"
+  ],
+  "component.textarea.font-size.value": [
+    "text-textarea-font-size-value"
+  ],
+  "component.textarea.font-size.message": [
+    "text-textarea-font-size-message"
+  ],
+  "component.textarea.line-height.label": [
+    "leading-textarea-line-height-label"
+  ],
+  "component.textarea.line-height.value": [
+    "leading-textarea-line-height-value"
+  ],
+  "component.textarea.line-height.message": [
+    "leading-textarea-line-height-message"
+  ],
+  "component.textarea.font-weight.label": [
+    "font-textarea-font-weight-label"
+  ],
+  "component.textarea.font-weight.value": [
+    "font-textarea-font-weight-value"
+  ],
+  "component.textarea.font-weight.message": [
+    "font-textarea-font-weight-message"
+  ],
+  "component.textarea.padding-x": [
+    "px-textarea-padding-x"
+  ],
+  "component.textarea.padding-y": [
+    "py-textarea-padding-y"
+  ],
+  "component.textarea.gap": [
+    "gap-textarea-gap"
+  ],
+  "component.textarea.message-gap": [
+    "gap-textarea-message-gap"
+  ],
+  "component.textarea.radius": [
+    "rounded-textarea-radius"
+  ],
+  "component.textarea.border-width.default": [
+    "border-textarea-border-width-default",
+    "outline-textarea-border-width-default",
+    "ring-textarea-border-width-default"
+  ],
+  "component.textarea.border-width.focus": [
+    "border-textarea-border-width-focus",
+    "outline-textarea-border-width-focus",
+    "ring-textarea-border-width-focus"
+  ],
+  "component.textarea.focus-offset": [
+    "outline-offset-textarea-focus-offset"
+  ],
+  "component.textarea.icon-size": [
+    "size-textarea-icon-size"
+  ],
+  "component.dialog.background.neutral": [
+    "bg-dialog-background-neutral"
+  ],
+  "component.dialog.backdrop.neutral": [
+    "bg-dialog-backdrop-neutral"
+  ],
+  "component.dialog.text.neutral": [
+    "text-dialog-text-neutral"
+  ],
+  "component.dialog.text.neutral.subtle": [
+    "text-dialog-text-neutral-subtle"
+  ],
+  "component.dialog.font-size.title": [
+    "text-dialog-font-size-title"
+  ],
+  "component.dialog.font-size.description": [
+    "text-dialog-font-size-description"
+  ],
+  "component.dialog.line-height.title": [
+    "leading-dialog-line-height-title"
+  ],
+  "component.dialog.line-height.description": [
+    "leading-dialog-line-height-description"
+  ],
+  "component.dialog.font-weight.title": [
+    "font-dialog-font-weight-title"
+  ],
+  "component.dialog.font-weight.description": [
+    "font-dialog-font-weight-description"
+  ],
+  "component.dialog.padding": [
+    "p-dialog-padding"
+  ],
+  "component.dialog.gap": [
+    "gap-dialog-gap"
+  ],
+  "component.dialog.header-gap": [
+    "gap-dialog-header-gap"
+  ],
+  "component.dialog.text-gap": [
+    "gap-dialog-text-gap"
+  ],
+  "component.dialog.footer-gap": [
+    "gap-dialog-footer-gap"
+  ],
+  "component.dialog.radius": [
+    "rounded-dialog-radius"
+  ],
+  "component.dialog.shadow": [
+    "shadow-dialog-shadow"
+  ],
+  "component.toast.background.neutral": [
+    "bg-toast-background-neutral"
+  ],
+  "component.toast.background.info.subtle": [
+    "bg-toast-background-info-subtle"
+  ],
+  "component.toast.background.success.subtle": [
+    "bg-toast-background-success-subtle"
+  ],
+  "component.toast.background.warning.subtle": [
+    "bg-toast-background-warning-subtle"
+  ],
+  "component.toast.background.danger.subtle": [
+    "bg-toast-background-danger-subtle"
+  ],
+  "component.toast.text.neutral": [
+    "text-toast-text-neutral"
+  ],
+  "component.toast.icon.neutral": [
+    "text-toast-icon-neutral"
+  ],
+  "component.toast.icon.info": [
+    "text-toast-icon-info"
+  ],
+  "component.toast.icon.success": [
+    "text-toast-icon-success"
+  ],
+  "component.toast.icon.warning": [
+    "text-toast-icon-warning"
+  ],
+  "component.toast.icon.danger": [
+    "text-toast-icon-danger"
+  ],
+  "component.toast.border.neutral": [
+    "border-toast-border-neutral",
+    "outline-toast-border-neutral",
+    "ring-toast-border-neutral"
+  ],
+  "component.toast.border.info": [
+    "border-toast-border-info",
+    "outline-toast-border-info",
+    "ring-toast-border-info"
+  ],
+  "component.toast.border.success": [
+    "border-toast-border-success",
+    "outline-toast-border-success",
+    "ring-toast-border-success"
+  ],
+  "component.toast.border.warning": [
+    "border-toast-border-warning",
+    "outline-toast-border-warning",
+    "ring-toast-border-warning"
+  ],
+  "component.toast.border.danger": [
+    "border-toast-border-danger",
+    "outline-toast-border-danger",
+    "ring-toast-border-danger"
+  ],
+  "component.toast.font-size": [
+    "text-toast-font-size"
+  ],
+  "component.toast.line-height": [
+    "leading-toast-line-height"
+  ],
+  "component.toast.font-weight": [
+    "font-toast-font-weight"
+  ],
+  "component.toast.padding-x": [
+    "px-toast-padding-x"
+  ],
+  "component.toast.padding-y": [
+    "py-toast-padding-y"
+  ],
+  "component.toast.gap": [
+    "gap-toast-gap"
+  ],
+  "component.toast.region-padding": [
+    "p-toast-region-padding"
+  ],
+  "component.toast.radius": [
+    "rounded-toast-radius"
+  ],
+  "component.toast.border-width": [
+    "border-toast-border-width",
+    "outline-toast-border-width",
+    "ring-toast-border-width"
+  ],
+  "component.toast.shadow": [
+    "shadow-toast-shadow"
+  ],
+  "component.toast.icon-size": [
+    "size-toast-icon-size"
   ]
 }

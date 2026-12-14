@@ -327,6 +327,76 @@ export function ColoresBorde({ tokens, clases }: { tokens: Nodo; clases: Clases 
   )
 }
 
+// Colores de detrás: cada uno tapa una pantalla de ejemplo, con un panel claro
+// encima, como hace un diálogo. Son transparentes, así que no miden contraste.
+export function ColoresDetras({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
+  const fondos = color(tokens, 'background')
+  const textos = color(tokens, 'text')
+  const fondoClaro = resolver(tokens, porNombre(fondos, 'neutral').$value) as string
+  const fondoMarca = resolver(tokens, porNombre(fondos, 'brand').$value) as string
+  const texto = resolver(tokens, porNombre(textos, 'neutral').$value) as string
+  return (
+    <div style={estilos.rejilla}>
+      {tokensDe(color(tokens, 'backdrop')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        return (
+          <div key={nombre} style={estilos.tarjeta} title={token.$description}>
+            <div
+              style={{
+                position: 'relative',
+                background: fondoClaro,
+                color: texto,
+                padding: 16,
+                fontSize: 13,
+              }}
+            >
+              {/* Una pantalla de ejemplo: tres barras que hacen de contenido. */}
+              {['60%', '85%', '45%'].map((ancho, i) => (
+                <div
+                  key={ancho}
+                  style={{
+                    height: 10,
+                    width: ancho,
+                    marginTop: i === 0 ? 0 : 10,
+                    background: i === 0 ? fondoMarca : texto,
+                    borderRadius: 4,
+                  }}
+                />
+              ))}
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: valor,
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <div
+                  style={{
+                    background: fondoClaro,
+                    color: texto,
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                  }}
+                >
+                  Diálogo
+                </div>
+              </div>
+            </div>
+            <Ficha
+              nombre={`color.backdrop.${nombre}`}
+              alias={String(token.$value)}
+              valor={valor}
+              clases={clases}
+            />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 // Estilos de texto: una frase de ejemplo con cada uno.
 export function EstilosTexto({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
   const tipografia = hijo(semantic(tokens), 'typography')

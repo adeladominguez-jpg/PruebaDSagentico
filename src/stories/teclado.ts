@@ -65,7 +65,8 @@ export async function recorrerConTab({ canvasElement, step }: Contexto, paradas:
 
 // El nombre que diría un lector de pantalla, para los textos de la prueba.
 function nombreDe(elemento: HTMLElement) {
-  const etiqueta = elemento instanceof HTMLInputElement ? elemento.labels?.[0]?.textContent : null
+  const conEtiqueta = elemento instanceof HTMLInputElement || elemento instanceof HTMLTextAreaElement
+  const etiqueta = conEtiqueta ? elemento.labels?.[0]?.textContent : null
   return (elemento.getAttribute('aria-label') ?? etiqueta ?? elemento.textContent ?? '').trim()
 }
 
@@ -79,7 +80,12 @@ async function comprobarOrdenDeLectura(anterior: HTMLElement, siguiente: HTMLEle
   await expect(enOrden, `«${nombreDe(siguiente)}» no va después de «${nombreDe(anterior)}» al leer`).toBe(true)
 }
 
-async function comprobarAnillo(elemento: HTMLElement) {
+/**
+ * Comprueba que en una parte con el foco se ve el anillo doble, completo. La
+ * usa recorrerConTab en cada parada, y sirve sola cuando el recorrido con Tab
+ * no se puede hacer entero, como dentro de un diálogo.
+ */
+export async function comprobarAnillo(elemento: HTMLElement) {
   // La prueba mueve el foco con código, no con una tecla de verdad. Si antes se
   // ha hecho clic con el ratón en Storybook, el navegador no lo trataría como
   // foco de teclado y no pintaría el anillo. Con focusVisible se lo pedimos.

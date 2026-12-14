@@ -6,7 +6,7 @@
   "purpose": "Bloque que agrupa la información de una sola cosa, como un medicamento o una cita: imagen, icono, título, descripción, contenido libre y acciones en el pie.",
   "neverUseFor": [
     "Hacer que toda la tarjeta se pulse: Card no es un botón ni un enlace. Pon las acciones como Button en el pie.",
-    "Avisos o errores de la pantalla: hace falta un componente de aviso, que todavía no existe.",
+    "Avisos o errores de la pantalla: para un aviso que sale un momento, como «Cita guardada», usa Toast; un aviso fijo dentro de la pantalla todavía no tiene componente.",
     "Maquetar la pantalla o agrupar varias cosas distintas en una sola tarjeta."
   ],
   "props": [

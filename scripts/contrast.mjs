@@ -99,17 +99,18 @@ function resolver(tokens, valor, nombre, vistos = new Set()) {
   return resolver(tokens, destino.$value, nombre, vistos)
 }
 
-// Devuelve el color como «#rrggbb». Un color con transparencia no sirve: su
-// contraste depende de lo que tenga debajo.
+// Devuelve el color como «#rrggbb», o como «#rrggbbaa» si tiene transparencia.
+// Un color con transparencia no se puede medir, porque su contraste depende de
+// lo que tenga debajo: solo vale si está en «exempt» (lo comprueba leerReglas).
 function hexadecimal(valor, nombre) {
   const texto = String(valor).trim().toLowerCase()
   if (/^#[0-9a-f]{3}$/.test(texto)) return `#${[...texto.slice(1)].map((c) => c + c).join('')}`
   if (/^#[0-9a-f]{6}$/.test(texto)) return texto
-  if (/^#[0-9a-f]{8}$/.test(texto)) {
-    fallo(`${nombre} vale ${valor}, que tiene transparencia: su contraste depende de lo que tenga debajo.`)
-  }
+  if (/^#[0-9a-f]{8}$/.test(texto)) return texto
   return fallo(`${nombre} vale ${valor}, y solo sé calcular el contraste de colores en hexadecimal.`)
 }
+
+const tieneTransparencia = (valor) => valor.length === 9
 
 function coloresSemanticos(tokens) {
   const colores = new Map()
@@ -169,6 +170,15 @@ function leerReglas(reglas, colores) {
     if (!exento.tokens.length) problemas.push(`En «exempt», «${exento.texto}» no vale por ningún color semántico.`)
   }
   const esExento = (nombre) => exentos.some((exento) => exento.patron.test(nombre))
+
+  // Un color con transparencia no se puede medir: tiene que estar exento.
+  for (const [nombre, { valor }] of colores) {
+    if (tieneTransparencia(valor) && !esExento(nombre)) {
+      problemas.push(
+        `${nombre} vale ${valor}, que tiene transparencia: su contraste depende de lo que tenga debajo. Solo vale para algo que no lleva nada encima ni necesita contraste. Si es así, añádelo a «exempt» con el motivo.`,
+      )
+    }
+  }
 
   // Grupos de fondos.
   const grupos = new Map()

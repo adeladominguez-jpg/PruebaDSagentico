@@ -3,6 +3,7 @@ import tokens from '../../tokens/tokens.json'
 import clases from '../styles/token-classes.json'
 import {
   ColoresBorde,
+  ColoresDetras,
   ColoresFondo,
   ColoresTexto,
   Elevaciones,
@@ -47,6 +48,12 @@ Cada icono, sobre el fondo en el que se usa. El mínimo es 3:1.
 Cada borde, sobre el fondo principal. Los bordes que sirven para reconocer un control piden 3:1. `border.neutral` es decorativo y no lo necesita. `border.focus` y `border.focus.inverted` son los dos anillos del foco del teclado: el de color, pegado al elemento, y el blanco, por fuera. Se enseñan juntos, sobre el fondo claro y sobre el oscuro. Entre ellos tienen que tener al menos 9:1, para que el foco pase 3:1 sobre cualquier fondo.
 
 <ColoresBorde tokens={tokens} clases={clases} />
+
+## Color de detrás de un diálogo
+
+Tapa la pantalla cuando se abre un diálogo, para que se vea que lo de detrás no se puede usar mientras tanto. Es negro con transparencia, así que no lleva texto encima y no se mide su contraste: en `tokens/contrast-pairs.json` está en la lista de excepciones con su motivo.
+
+<ColoresDetras tokens={tokens} clases={clases} />
 
 ## Estilos de texto
 

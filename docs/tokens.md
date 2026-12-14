@@ -35,7 +35,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 **Ninguna clase se llama igual que una de Tailwind** y **las escalas de Tailwind no cambian**: `bg-blue-600`, `text-sm` o `p-4` siguen existiendo, con sus valores de siempre. `npm run tokens` lo comprueba cada vez y se para si algo choca.
 
-**Los primitivos** (139) no tienen clase: los componentes no los usan directamente. Tienen su variable CSS en `src/styles/tokens.css`, como `--ds-color-brand-400`.
+**Los primitivos** (140) no tienen clase: los componentes no los usan directamente. Tienen su variable CSS en `src/styles/tokens.css`, como `--ds-color-brand-400`.
 
 ## Qué genera `npm run tokens`
 
@@ -48,7 +48,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (109)
+## Semánticos (110)
 
 ### Color de fondo
 
@@ -127,6 +127,12 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.color.border.danger` | `border-border-danger` · `outline-border-danger` · `ring-border-danger` | `--ds-semantic-color-border-danger` |
 | `semantic.color.border.focus` | `border-border-focus` · `outline-border-focus` · `ring-border-focus` | `--ds-semantic-color-border-focus` |
 | `semantic.color.border.focus.inverted` | `border-border-focus-inverted` · `outline-border-focus-inverted` · `ring-border-focus-inverted` | `--ds-semantic-color-border-focus-inverted` |
+
+### Color de detrás de un diálogo
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `semantic.color.backdrop.neutral` | `bg-backdrop-neutral` | `--ds-semantic-color-backdrop-neutral` |
 
 ### Estilos de texto
 
@@ -209,7 +215,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.icon-size.lg` | `size-icon-size-lg` | `--ds-semantic-icon-size-lg` |
 | `semantic.icon-size.xl` | `size-icon-size-xl` | `--ds-semantic-icon-size-xl` |
 
-## Componentes (130)
+## Componentes (203)
 
 ### Button (43)
 
@@ -360,3 +366,91 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.badge.radius` | `rounded-badge-radius` | `--ds-component-badge-radius` |
 | `component.badge.icon-size.sm` | `size-badge-icon-size-sm` | `--ds-component-badge-icon-size-sm` |
 | `component.badge.icon-size.md` | `size-badge-icon-size-md` | `--ds-component-badge-icon-size-md` |
+
+### Textarea (29)
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `component.textarea.background.neutral` | `bg-textarea-background-neutral` | `--ds-component-textarea-background-neutral` |
+| `component.textarea.background.neutral.disabled` | `bg-textarea-background-neutral-disabled` | `--ds-component-textarea-background-neutral-disabled` |
+| `component.textarea.text.neutral` | `text-textarea-text-neutral` | `--ds-component-textarea-text-neutral` |
+| `component.textarea.text.neutral.subtle` | `text-textarea-text-neutral-subtle` | `--ds-component-textarea-text-neutral-subtle` |
+| `component.textarea.text.neutral.disabled` | `text-textarea-text-neutral-disabled` | `--ds-component-textarea-text-neutral-disabled` |
+| `component.textarea.text.danger` | `text-textarea-text-danger` | `--ds-component-textarea-text-danger` |
+| `component.textarea.icon.danger` | `text-textarea-icon-danger` | `--ds-component-textarea-icon-danger` |
+| `component.textarea.border.neutral.strong` | `border-textarea-border-neutral-strong` · `outline-textarea-border-neutral-strong` · `ring-textarea-border-neutral-strong` | `--ds-component-textarea-border-neutral-strong` |
+| `component.textarea.border.focus` | `border-textarea-border-focus` · `outline-textarea-border-focus` · `ring-textarea-border-focus` | `--ds-component-textarea-border-focus` |
+| `component.textarea.border.focus.inverted` | `border-textarea-border-focus-inverted` · `outline-textarea-border-focus-inverted` · `ring-textarea-border-focus-inverted` | `--ds-component-textarea-border-focus-inverted` |
+| `component.textarea.border.danger` | `border-textarea-border-danger` · `outline-textarea-border-danger` · `ring-textarea-border-danger` | `--ds-component-textarea-border-danger` |
+| `component.textarea.font-size.label` | `text-textarea-font-size-label` | `--ds-component-textarea-font-size-label` |
+| `component.textarea.font-size.value` | `text-textarea-font-size-value` | `--ds-component-textarea-font-size-value` |
+| `component.textarea.font-size.message` | `text-textarea-font-size-message` | `--ds-component-textarea-font-size-message` |
+| `component.textarea.line-height.label` | `leading-textarea-line-height-label` | `--ds-component-textarea-line-height-label` |
+| `component.textarea.line-height.value` | `leading-textarea-line-height-value` | `--ds-component-textarea-line-height-value` |
+| `component.textarea.line-height.message` | `leading-textarea-line-height-message` | `--ds-component-textarea-line-height-message` |
+| `component.textarea.font-weight.label` | `font-textarea-font-weight-label` | `--ds-component-textarea-font-weight-label` |
+| `component.textarea.font-weight.value` | `font-textarea-font-weight-value` | `--ds-component-textarea-font-weight-value` |
+| `component.textarea.font-weight.message` | `font-textarea-font-weight-message` | `--ds-component-textarea-font-weight-message` |
+| `component.textarea.padding-x` | `px-textarea-padding-x` | `--ds-component-textarea-padding-x` |
+| `component.textarea.padding-y` | `py-textarea-padding-y` | `--ds-component-textarea-padding-y` |
+| `component.textarea.gap` | `gap-textarea-gap` | `--ds-component-textarea-gap` |
+| `component.textarea.message-gap` | `gap-textarea-message-gap` | `--ds-component-textarea-message-gap` |
+| `component.textarea.radius` | `rounded-textarea-radius` | `--ds-component-textarea-radius` |
+| `component.textarea.border-width.default` | `border-textarea-border-width-default` · `outline-textarea-border-width-default` · `ring-textarea-border-width-default` | `--ds-component-textarea-border-width-default` |
+| `component.textarea.border-width.focus` | `border-textarea-border-width-focus` · `outline-textarea-border-width-focus` · `ring-textarea-border-width-focus` | `--ds-component-textarea-border-width-focus` |
+| `component.textarea.focus-offset` | `outline-offset-textarea-focus-offset` | `--ds-component-textarea-focus-offset` |
+| `component.textarea.icon-size` | `size-textarea-icon-size` | `--ds-component-textarea-icon-size` |
+
+### Dialog (17)
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `component.dialog.background.neutral` | `bg-dialog-background-neutral` | `--ds-component-dialog-background-neutral` |
+| `component.dialog.backdrop.neutral` | `bg-dialog-backdrop-neutral` | `--ds-component-dialog-backdrop-neutral` |
+| `component.dialog.text.neutral` | `text-dialog-text-neutral` | `--ds-component-dialog-text-neutral` |
+| `component.dialog.text.neutral.subtle` | `text-dialog-text-neutral-subtle` | `--ds-component-dialog-text-neutral-subtle` |
+| `component.dialog.font-size.title` | `text-dialog-font-size-title` | `--ds-component-dialog-font-size-title` |
+| `component.dialog.font-size.description` | `text-dialog-font-size-description` | `--ds-component-dialog-font-size-description` |
+| `component.dialog.line-height.title` | `leading-dialog-line-height-title` | `--ds-component-dialog-line-height-title` |
+| `component.dialog.line-height.description` | `leading-dialog-line-height-description` | `--ds-component-dialog-line-height-description` |
+| `component.dialog.font-weight.title` | `font-dialog-font-weight-title` | `--ds-component-dialog-font-weight-title` |
+| `component.dialog.font-weight.description` | `font-dialog-font-weight-description` | `--ds-component-dialog-font-weight-description` |
+| `component.dialog.padding` | `p-dialog-padding` | `--ds-component-dialog-padding` |
+| `component.dialog.gap` | `gap-dialog-gap` | `--ds-component-dialog-gap` |
+| `component.dialog.header-gap` | `gap-dialog-header-gap` | `--ds-component-dialog-header-gap` |
+| `component.dialog.text-gap` | `gap-dialog-text-gap` | `--ds-component-dialog-text-gap` |
+| `component.dialog.footer-gap` | `gap-dialog-footer-gap` | `--ds-component-dialog-footer-gap` |
+| `component.dialog.radius` | `rounded-dialog-radius` | `--ds-component-dialog-radius` |
+| `component.dialog.shadow` | `shadow-dialog-shadow` | `--ds-component-dialog-shadow` |
+
+### Toast (27)
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `component.toast.background.neutral` | `bg-toast-background-neutral` | `--ds-component-toast-background-neutral` |
+| `component.toast.background.info.subtle` | `bg-toast-background-info-subtle` | `--ds-component-toast-background-info-subtle` |
+| `component.toast.background.success.subtle` | `bg-toast-background-success-subtle` | `--ds-component-toast-background-success-subtle` |
+| `component.toast.background.warning.subtle` | `bg-toast-background-warning-subtle` | `--ds-component-toast-background-warning-subtle` |
+| `component.toast.background.danger.subtle` | `bg-toast-background-danger-subtle` | `--ds-component-toast-background-danger-subtle` |
+| `component.toast.text.neutral` | `text-toast-text-neutral` | `--ds-component-toast-text-neutral` |
+| `component.toast.icon.neutral` | `text-toast-icon-neutral` | `--ds-component-toast-icon-neutral` |
+| `component.toast.icon.info` | `text-toast-icon-info` | `--ds-component-toast-icon-info` |
+| `component.toast.icon.success` | `text-toast-icon-success` | `--ds-component-toast-icon-success` |
+| `component.toast.icon.warning` | `text-toast-icon-warning` | `--ds-component-toast-icon-warning` |
+| `component.toast.icon.danger` | `text-toast-icon-danger` | `--ds-component-toast-icon-danger` |
+| `component.toast.border.neutral` | `border-toast-border-neutral` · `outline-toast-border-neutral` · `ring-toast-border-neutral` | `--ds-component-toast-border-neutral` |
+| `component.toast.border.info` | `border-toast-border-info` · `outline-toast-border-info` · `ring-toast-border-info` | `--ds-component-toast-border-info` |
+| `component.toast.border.success` | `border-toast-border-success` · `outline-toast-border-success` · `ring-toast-border-success` | `--ds-component-toast-border-success` |
+| `component.toast.border.warning` | `border-toast-border-warning` · `outline-toast-border-warning` · `ring-toast-border-warning` | `--ds-component-toast-border-warning` |
+| `component.toast.border.danger` | `border-toast-border-danger` · `outline-toast-border-danger` · `ring-toast-border-danger` | `--ds-component-toast-border-danger` |
+| `component.toast.font-size` | `text-toast-font-size` | `--ds-component-toast-font-size` |
+| `component.toast.line-height` | `leading-toast-line-height` | `--ds-component-toast-line-height` |
+| `component.toast.font-weight` | `font-toast-font-weight` | `--ds-component-toast-font-weight` |
+| `component.toast.padding-x` | `px-toast-padding-x` | `--ds-component-toast-padding-x` |
+| `component.toast.padding-y` | `py-toast-padding-y` | `--ds-component-toast-padding-y` |
+| `component.toast.gap` | `gap-toast-gap` | `--ds-component-toast-gap` |
+| `component.toast.region-padding` | `p-toast-region-padding` | `--ds-component-toast-region-padding` |
+| `component.toast.radius` | `rounded-toast-radius` | `--ds-component-toast-radius` |
+| `component.toast.border-width` | `border-toast-border-width` · `outline-toast-border-width` · `ring-toast-border-width` | `--ds-component-toast-border-width` |
+| `component.toast.shadow` | `shadow-toast-shadow` | `--ds-component-toast-shadow` |
+| `component.toast.icon-size` | `size-toast-icon-size` | `--ds-component-toast-icon-size` |
