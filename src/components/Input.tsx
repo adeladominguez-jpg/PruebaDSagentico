@@ -3,7 +3,7 @@ import { useId, type ComponentProps } from 'react'
 
 type InputSize = 'sm' | 'md' | 'lg'
 
-export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
+type InputBaseProps = Omit<ComponentProps<'input'>, 'size'> & {
   /**
    * Etiqueta: dice qué hay que escribir. Es también el nombre del campo, el
    * que dice el lector de pantalla, así que nunca va vacía. Se ve encima del
@@ -19,17 +19,31 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   /** Texto de ayuda debajo del campo. */
   hint?: string
   /**
-   * Mensaje de error. Si lo hay, el campo se pone en rojo y el mensaje
-   * aparece debajo en lugar de la ayuda.
+   * Si es true, el dato escrito no vale: el borde se pone rojo, el lector de
+   * pantalla anuncia el campo como no válido y errorMessage sale debajo en
+   * lugar de la ayuda. Con invalid, errorMessage es obligatorio.
    */
-  error?: string
-  /** Icono de Tabler Icons dentro del campo, a la izquierda. */
-  icon?: TablerIcon
+  invalid?: boolean
+  /**
+   * Qué falla y cómo arreglarlo. Solo se pone con invalid, y entonces es
+   * obligatorio.
+   */
+  errorMessage?: string
+  /** Icono de Tabler Icons dentro del campo, delante del texto. */
+  iconStart?: TablerIcon
   /** Tamaño del campo. Por defecto, 'md'. */
   size?: InputSize
   /** Clases para el bloque completo (etiqueta, campo y mensaje). */
   className?: string
 }
+
+// Un campo con error dice siempre con texto qué falla, no solo con el borde
+// rojo. Hay dos formas de campo, y TypeScript no deja escribir invalid sin
+// errorMessage, ni errorMessage sin invalid.
+type InputValidProps = { invalid?: false; errorMessage?: never }
+type InputInvalidProps = { invalid: true; errorMessage: string }
+
+export type InputProps = InputBaseProps & (InputValidProps | InputInvalidProps)
 
 // Altura y relleno de la derecha de cada tamaño.
 const sizeClasses: Record<InputSize, string> = {
@@ -54,24 +68,26 @@ const paddingLeftWithIconClasses: Record<InputSize, string> = {
 }
 
 // El icono empieza donde empezaría el texto sin icono.
-const iconPositionClasses: Record<InputSize, string> = {
+const iconStartPlacementClasses: Record<InputSize, string> = {
   sm: 'left-input-padding-x-sm',
   md: 'left-input-padding-x-md',
   lg: 'left-input-padding-x-lg',
 }
 
-const iconSizes: Record<InputSize, number> = {
-  sm: 16,
-  md: 18,
-  lg: 20,
+// Tamaño del icono de cada talla: 16, 18 y 20 px.
+const iconSizeClasses: Record<InputSize, string> = {
+  sm: 'size-input-icon-size-sm',
+  md: 'size-input-icon-size-md',
+  lg: 'size-input-icon-size-lg',
 }
 
 export function Input({
   label,
   hideLabel = false,
   hint,
-  error,
-  icon: Icon,
+  invalid = false,
+  errorMessage,
+  iconStart: IconStart,
   size = 'md',
   id,
   className,
@@ -80,7 +96,7 @@ export function Input({
   const autoId = useId()
   const inputId = id ?? autoId
   const messageId = `${inputId}-mensaje`
-  const message = error ?? hint
+  const message = invalid ? errorMessage : hint
 
   const inputClasses = [
     'w-full rounded-input-radius border-input-border-width-default bg-input-background-neutral transition-colors',
@@ -92,11 +108,11 @@ export function Input({
     'focus-visible:ring-input-border-width-focus focus-visible:ring-input-border-focus',
     'outline-input-border-focus-inverted focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset',
     'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
-    error
+    invalid
       ? 'border-input-border-danger'
       : 'border-input-border-neutral-strong',
     sizeClasses[size],
-    Icon ? paddingLeftWithIconClasses[size] : paddingLeftClasses[size],
+    IconStart ? paddingLeftWithIconClasses[size] : paddingLeftClasses[size],
   ].join(' ')
 
   return (
@@ -114,17 +130,16 @@ export function Input({
         {label}
       </label>
       <div className="relative">
-        {Icon && (
-          <Icon
-            size={iconSizes[size]}
+        {IconStart && (
+          <IconStart
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral-subtle ${iconPositionClasses[size]}`}
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral-subtle ${iconSizeClasses[size]} ${iconStartPlacementClasses[size]}`}
           />
         )}
         <input
           {...props}
           id={inputId}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={inputClasses}
         />
@@ -134,16 +149,15 @@ export function Input({
           id={messageId}
           className={[
             'text-input-font-size-message leading-input-line-height-message font-input-font-weight-message',
-            error
+            invalid
               ? 'flex items-center gap-input-message-gap text-input-text-danger'
               : 'text-input-text-neutral-subtle',
           ].join(' ')}
         >
-          {error && (
+          {invalid && (
             <IconAlertCircle
-              size={16}
               aria-hidden="true"
-              className="shrink-0 text-input-icon-danger"
+              className="size-input-icon-size-message shrink-0 text-input-icon-danger"
             />
           )}
           {message}

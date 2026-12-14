@@ -1,7 +1,7 @@
 import type { TablerIcon } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
 
-type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+type BadgeVariant = 'secondary' | 'info' | 'success' | 'warning' | 'error'
 type BadgeSize = 'sm' | 'md'
 
 export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
@@ -11,7 +11,7 @@ export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
    * significa por sí solo: «Caducado», no solo «3».
    */
   children: Exclude<ReactNode, null | undefined | boolean>
-  /** Qué comunica la etiqueta. Por defecto, 'neutral'. */
+  /** Qué comunica la etiqueta. Por defecto, 'secondary'. */
   variant?: BadgeVariant
   /** Tamaño de la etiqueta. Por defecto, 'md'. */
   size?: BadgeSize
@@ -19,25 +19,27 @@ export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
    * Icono de Tabler Icons delante del texto. Es decorativo: el lector de
    * pantalla no lo dice, porque el texto ya lo cuenta.
    */
-  icon?: TablerIcon
+  iconStart?: TablerIcon
 }
 
-// Fondo y texto de cada variante, con sus tokens de componente.
+// Fondo y texto de cada variante, con sus tokens de componente. La variante
+// secondary usa los tokens del rol neutral, y error los del rol danger
+// (docs/prop-map.md).
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-badge-background-neutral-subtle text-badge-text-neutral-subtle',
+  secondary: 'bg-badge-background-neutral-subtle text-badge-text-neutral-subtle',
   info: 'bg-badge-background-info-subtle text-badge-text-info',
   success: 'bg-badge-background-success-subtle text-badge-text-success',
   warning: 'bg-badge-background-warning-subtle text-badge-text-warning',
-  danger: 'bg-badge-background-danger-subtle text-badge-text-danger',
+  error: 'bg-badge-background-danger-subtle text-badge-text-danger',
 }
 
 // Color del icono de cada variante.
 const iconClasses: Record<BadgeVariant, string> = {
-  neutral: 'text-badge-icon-neutral-subtle',
+  secondary: 'text-badge-icon-neutral-subtle',
   info: 'text-badge-icon-info',
   success: 'text-badge-icon-success',
   warning: 'text-badge-icon-warning',
-  danger: 'text-badge-icon-danger',
+  error: 'text-badge-icon-danger',
 }
 
 const sizeClasses: Record<BadgeSize, string> = {
@@ -45,15 +47,16 @@ const sizeClasses: Record<BadgeSize, string> = {
   md: 'gap-badge-gap-md px-badge-padding-x-md py-badge-padding-y-md text-badge-font-size-md leading-badge-line-height-md',
 }
 
-const iconSizes: Record<BadgeSize, number> = {
-  sm: 12,
-  md: 14,
+// Tamaño del icono de cada talla: 12 y 14 px.
+const iconSizeClasses: Record<BadgeSize, string> = {
+  sm: 'size-badge-icon-size-sm',
+  md: 'size-badge-icon-size-md',
 }
 
 export function Badge({
-  variant = 'neutral',
+  variant = 'secondary',
   size = 'md',
-  icon: Icon,
+  iconStart: IconStart,
   className,
   children,
   ...props
@@ -69,11 +72,10 @@ export function Badge({
 
   return (
     <span className={classes} {...props}>
-      {Icon && (
-        <Icon
-          size={iconSizes[size]}
+      {IconStart && (
+        <IconStart
           aria-hidden="true"
-          className={`shrink-0 ${iconClasses[variant]}`}
+          className={`shrink-0 ${iconSizeClasses[size]} ${iconClasses[variant]}`}
         />
       )}
       {children}

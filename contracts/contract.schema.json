@@ -226,7 +226,7 @@
           "description": "Nombre, igual que en el código.",
           "type": "string",
           "pattern": "^[a-z][A-Za-z0-9]*(-[a-z]+)*$",
-          "examples": ["variant", "iconPosition", "aria-label"]
+          "examples": ["variant", "iconStart", "aria-label"]
         },
         "type": {
           "description": "Tipo, como se escribe en TypeScript.",
@@ -309,7 +309,7 @@
         "part": {
           "description": "Nombre de la parte.",
           "$ref": "#/$defs/lowercaseName",
-          "examples": ["root", "icon", "label"]
+          "examples": ["root", "icon-start", "label"]
         },
         "element": {
           "description": "Etiqueta HTML o componente con que se pinta, como button, svg o h3.",

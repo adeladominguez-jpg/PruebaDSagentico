@@ -153,6 +153,13 @@
   --shadow-elevation-md: var(--ds-semantic-elevation-md);
   --shadow-elevation-lg: var(--ds-semantic-elevation-lg);
 
+  /* Semánticos · Tamaño de icono */
+  --spacing-icon-size-xs: var(--ds-semantic-icon-size-xs);
+  --spacing-icon-size-sm: var(--ds-semantic-icon-size-sm);
+  --spacing-icon-size-md: var(--ds-semantic-icon-size-md);
+  --spacing-icon-size-lg: var(--ds-semantic-icon-size-lg);
+  --spacing-icon-size-xl: var(--ds-semantic-icon-size-xl);
+
   /* Componentes · button */
   --color-button-background-brand: var(--ds-component-button-background-brand);
   --color-button-background-brand-hover: var(--ds-component-button-background-brand-hover);
@@ -198,6 +205,9 @@
   --outline-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
   --ring-width-button-border-width-focus: var(--ds-component-button-border-width-focus);
   --outline-offset-button-focus-offset: var(--ds-component-button-focus-offset);
+  --spacing-button-icon-size-sm: var(--ds-component-button-icon-size-sm);
+  --spacing-button-icon-size-md: var(--ds-component-button-icon-size-md);
+  --spacing-button-icon-size-lg: var(--ds-component-button-icon-size-lg);
 
   /* Componentes · input */
   --color-input-background-neutral: var(--ds-component-input-background-neutral);
@@ -234,6 +244,10 @@
   --outline-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
   --ring-width-input-border-width-focus: var(--ds-component-input-border-width-focus);
   --outline-offset-input-focus-offset: var(--ds-component-input-focus-offset);
+  --spacing-input-icon-size-sm: var(--ds-component-input-icon-size-sm);
+  --spacing-input-icon-size-md: var(--ds-component-input-icon-size-md);
+  --spacing-input-icon-size-lg: var(--ds-component-input-icon-size-lg);
+  --spacing-input-icon-size-message: var(--ds-component-input-icon-size-message);
 
   /* Componentes · card */
   --color-card-background-neutral: var(--ds-component-card-background-neutral);
@@ -261,6 +275,7 @@
   --outline-width-card-border-width: var(--ds-component-card-border-width);
   --ring-width-card-border-width: var(--ds-component-card-border-width);
   --shadow-card-shadow: var(--ds-component-card-shadow);
+  --spacing-card-icon-size: var(--ds-component-card-icon-size);
 
   /* Componentes · badge */
   --color-badge-background-neutral-subtle: var(--ds-component-badge-background-neutral-subtle);
@@ -290,6 +305,8 @@
   --spacing-badge-gap-sm: var(--ds-component-badge-gap-sm);
   --spacing-badge-gap-md: var(--ds-component-badge-gap-md);
   --radius-badge-radius: var(--ds-component-badge-radius);
+  --spacing-badge-icon-size-sm: var(--ds-component-badge-icon-size-sm);
+  --spacing-badge-icon-size-md: var(--ds-component-badge-icon-size-md);
 }
 
 /* La letra de toda la app: semantic.typography.body.font-family. */

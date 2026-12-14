@@ -345,6 +345,21 @@
   "semantic.elevation.lg": [
     "shadow-elevation-lg"
   ],
+  "semantic.icon-size.xs": [
+    "size-icon-size-xs"
+  ],
+  "semantic.icon-size.sm": [
+    "size-icon-size-sm"
+  ],
+  "semantic.icon-size.md": [
+    "size-icon-size-md"
+  ],
+  "semantic.icon-size.lg": [
+    "size-icon-size-lg"
+  ],
+  "semantic.icon-size.xl": [
+    "size-icon-size-xl"
+  ],
   "component.button.background.brand": [
     "bg-button-background-brand"
   ],
@@ -475,6 +490,15 @@
   "component.button.focus-offset": [
     "outline-offset-button-focus-offset"
   ],
+  "component.button.icon-size.sm": [
+    "size-button-icon-size-sm"
+  ],
+  "component.button.icon-size.md": [
+    "size-button-icon-size-md"
+  ],
+  "component.button.icon-size.lg": [
+    "size-button-icon-size-lg"
+  ],
   "component.input.background.neutral": [
     "bg-input-background-neutral"
   ],
@@ -577,6 +601,18 @@
   "component.input.focus-offset": [
     "outline-offset-input-focus-offset"
   ],
+  "component.input.icon-size.sm": [
+    "size-input-icon-size-sm"
+  ],
+  "component.input.icon-size.md": [
+    "size-input-icon-size-md"
+  ],
+  "component.input.icon-size.lg": [
+    "size-input-icon-size-lg"
+  ],
+  "component.input.icon-size.message": [
+    "size-input-icon-size-message"
+  ],
   "component.card.background.neutral": [
     "bg-card-background-neutral"
   ],
@@ -649,6 +685,9 @@
   ],
   "component.card.shadow": [
     "shadow-card-shadow"
+  ],
+  "component.card.icon-size": [
+    "size-card-icon-size"
   ],
   "component.badge.background.neutral.subtle": [
     "bg-badge-background-neutral-subtle"
@@ -730,5 +769,11 @@
   ],
   "component.badge.radius": [
     "rounded-badge-radius"
+  ],
+  "component.badge.icon-size.sm": [
+    "size-badge-icon-size-sm"
+  ],
+  "component.badge.icon-size.md": [
+    "size-badge-icon-size-md"
   ]
 }

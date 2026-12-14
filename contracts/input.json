@@ -31,23 +31,31 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Texto de ayuda debajo del campo. Si hay error, se ve el error en su lugar.",
+      "description": "Texto de ayuda debajo del campo. Si el campo es invalid, se ve errorMessage en su lugar.",
       "inherited": false
     },
     {
-      "name": "error",
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, el dato escrito no vale: el borde se pone rojo, el campo se anuncia como no válido y errorMessage sale debajo, con un icono, en lugar de la ayuda. Con invalid, errorMessage es obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Mensaje de error. Si lo hay, el borde se pone rojo y el mensaje sale debajo, con un icono.",
+      "description": "Qué falla y cómo arreglarlo. Solo se pone con invalid, y entonces es obligatorio: TypeScript no deja escribir uno sin el otro.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler Icons dentro del campo, a la izquierda, como IconSearch.",
+      "description": "Icono de Tabler Icons dentro del campo, delante del texto, como IconSearch.",
       "inherited": false
     },
     {
@@ -137,9 +145,9 @@
         "description": "Fondo y texto en gris, con el puntero de prohibido. No se puede escribir y Tab se lo salta."
       },
       {
-        "name": "error",
-        "prop": "error",
-        "description": "Borde rojo (border.danger) y, debajo, el mensaje de error en rojo con un icono, en lugar de la ayuda. El campo se anuncia como no válido."
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde rojo (border.danger) y, debajo, errorMessage en rojo con un icono, en lugar de la ayuda. El campo se anuncia como no válido."
       }
     ]
   },
@@ -157,10 +165,10 @@
       "description": "La etiqueta, encima del campo y unida a él. Con hideLabel sigue ahí, pero no se ve."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "svg (icono de Tabler Icons)",
       "optional": true,
-      "description": "Icono dentro del campo, a la izquierda. Oculto al lector de pantalla y no se puede pulsar."
+      "description": "Icono dentro del campo, delante del texto (iconStart). Oculto al lector de pantalla y no se puede pulsar."
     },
     {
       "part": "field",
@@ -172,13 +180,13 @@
       "part": "message",
       "element": "p",
       "optional": true,
-      "description": "El texto de ayuda o, si hay error, el mensaje de error. Sale si hay hint o error, y el lector lo dice al llegar al campo."
+      "description": "El texto de ayuda o, si el campo es invalid, errorMessage. Sale si hay alguno de los dos, y el lector lo dice al llegar al campo."
     },
     {
       "part": "error-icon",
       "element": "svg (IconAlertCircle de Tabler Icons)",
       "optional": true,
-      "description": "Icono delante del mensaje de error. Solo sale con error y está oculto al lector de pantalla."
+      "description": "Icono delante de errorMessage. Solo sale con invalid y está oculto al lector de pantalla."
     }
   ],
   "tokens": [
@@ -211,7 +219,11 @@
     "component.input.radius",
     "component.input.border-width.default",
     "component.input.border-width.focus",
-    "component.input.focus-offset"
+    "component.input.focus-offset",
+    "component.input.icon-size.sm",
+    "component.input.icon-size.md",
+    "component.input.icon-size.lg",
+    "component.input.icon-size.message"
   ],
   "a11y": {
     "role": "textbox",
@@ -223,8 +235,8 @@
     "notes": [
       "Nombre: la etiqueta (label), que es obligatoria y nunca va vacía. Si no tiene que verse, usa hideLabel: el lector la sigue diciendo. El placeholder no sirve de nombre, porque desaparece al escribir.",
       "El rol cambia con type: textbox con text o email, searchbox con search, spinbutton con number.",
-      "La ayuda o el error se leen al llegar al campo, porque el componente los une con aria-describedby. No pases tu propio aria-describedby: el componente lo cambia por el suyo.",
-      "Con error, el campo se anuncia como no válido (aria-invalid) y el mensaje dice qué falla. No basta con el borde rojo.",
+      "La ayuda o errorMessage se leen al llegar al campo, porque el componente los une con aria-describedby. No pases tu propio aria-describedby: el componente lo cambia por el suyo.",
+      "Con invalid, el campo se anuncia como no válido (aria-invalid) y errorMessage dice qué falla. No basta con el borde rojo: por eso TypeScript no deja poner invalid sin errorMessage.",
       "Los iconos, el del campo y el del error, están ocultos al lector de pantalla (aria-hidden).",
       "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 6,42:1 (mensaje de error, mínimo 4,5:1), también el placeholder y la ayuda, con 7,55:1; los bordes y los iconos, desde 4,76:1 (borde y icono de error, mínimo 3:1). Lo desactivado no necesita contraste.",
       "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
@@ -241,15 +253,8 @@
     ],
     "mustEscalateToDS": [
       "Un tamaño o una opción nuevos.",
-      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Cambiar sus colores, su radio, su tipografía, el tamaño de sus iconos o su anillo de foco.",
       "Un campo de varias líneas, un selector o un campo con botón dentro: son componentes nuevos."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "Principio 1 del ADR-001",
-      "description": "El tamaño de los iconos está escrito como número: 16, 18 y 20 px el del campo, según su tamaño, y 16 px el del error.",
-      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
-    }
-  ]
+  }
 }

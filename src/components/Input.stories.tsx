@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconPill, IconSearch } from '@tabler/icons-react'
 import { expect, userEvent } from 'storybook/test'
 import { recorrerConTab } from '../stories/teclado'
@@ -6,6 +6,14 @@ import { Input } from './Input'
 
 // Iconos que se pueden elegir desde el panel de controles.
 const icons = { Ninguno: undefined, IconSearch, IconMail, IconPill }
+
+// Limita el ancho del campo. Lleva su tipo (Decorator) para que TypeScript
+// entienda bien los props de Input, que tiene dos formas: con error y sin él.
+const conAnchoLimitado: Decorator = (Story) => (
+  <div className="max-w-sm">
+    <Story />
+  </div>
+)
 
 const meta = {
   title: 'Componentes/Input',
@@ -20,15 +28,9 @@ const meta = {
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    icon: { control: 'select', options: Object.keys(icons), mapping: icons },
+    iconStart: { control: 'select', options: Object.keys(icons), mapping: icons },
   },
-  decorators: [
-    (Story) => (
-      <div className="max-w-sm">
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [conAnchoLimitado],
 } satisfies Meta<typeof Input>
 
 export default meta
@@ -48,17 +50,18 @@ export const ConAyuda: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { label: 'Buscar', icon: IconSearch, placeholder: 'Medicamento, cita…' },
+  args: { label: 'Buscar', iconStart: IconSearch, placeholder: 'Medicamento, cita…' },
 }
 
 export const ConError: Story = {
   name: 'Con error',
   args: {
     label: 'Medicamento',
-    icon: IconPill,
+    iconStart: IconPill,
     defaultValue: 'Ibuprofeno 600',
     hint: 'Escribe el nombre y la dosis.',
-    error: 'Este medicamento ya está en tu lista.',
+    invalid: true,
+    errorMessage: 'Este medicamento ya está en tu lista.',
   },
 }
 
@@ -81,13 +84,13 @@ export const EtiquetaOculta: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-space-lg">
       <Input {...args} size="sm" label="Pequeño" />
       <Input {...args} size="md" label="Mediano" />
       <Input {...args} size="lg" label="Grande" />
     </div>
   ),
-  args: { icon: IconSearch, placeholder: 'Buscar' },
+  args: { iconStart: IconSearch, placeholder: 'Buscar' },
 }
 
 // Teclado
@@ -98,15 +101,16 @@ export const Tamanos: Story = {
 export const Teclado: Story = {
   tags: ['!autodocs'],
   render: (args) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-space-lg">
       <Input {...args} />
-      <Input {...args} label="Buscar" icon={IconSearch} placeholder="Medicamento, cita…" />
+      <Input {...args} label="Buscar" iconStart={IconSearch} placeholder="Medicamento, cita…" />
       <Input
         {...args}
         label="Medicamento"
-        icon={IconPill}
+        iconStart={IconPill}
         defaultValue="Ibuprofeno 600"
-        error="Este medicamento ya está en tu lista."
+        invalid
+        errorMessage="Este medicamento ya está en tu lista."
       />
       <Input {...args} label="Desactivado" defaultValue="No se puede cambiar" disabled />
     </div>

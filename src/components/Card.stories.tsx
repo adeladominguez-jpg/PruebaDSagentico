@@ -22,12 +22,12 @@ const meta = {
   args: {
     title: 'Ibuprofeno 600 mg',
     description: '1 comprimido cada 8 horas',
-    variant: 'outlined',
+    variant: 'secondary',
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['outlined', 'elevated'] },
+    variant: { control: 'inline-radio', options: ['secondary', 'elevated'] },
     titleLevel: { control: 'inline-radio', options: [2, 3, 4, 5, 6] },
-    icon: { control: 'select', options: Object.keys(icons), mapping: icons },
+    iconStart: { control: 'select', options: Object.keys(icons), mapping: icons },
     footer: { control: false },
     children: { control: false },
   },
@@ -58,16 +58,16 @@ export const ConSombra: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { icon: IconPill },
+  args: { iconStart: IconPill },
 }
 
 export const ConPie: Story = {
   name: 'Con pie',
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     footer: (
       <>
-        <Button size="sm" icon={IconCheck}>
+        <Button size="sm" iconStart={IconCheck}>
           Tomado
         </Button>
         <Button size="sm" variant="ghost">
@@ -80,15 +80,15 @@ export const ConPie: Story = {
 
 export const Completa: Story = {
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     children: (
-      <Badge variant="warning" size="sm" icon={IconAlertTriangle}>
+      <Badge variant="warning" size="sm" iconStart={IconAlertTriangle}>
         Quedan 3 comprimidos
       </Badge>
     ),
     footer: (
       <>
-        <Button size="sm" icon={IconCheck}>
+        <Button size="sm" iconStart={IconCheck}>
           Tomado
         </Button>
         <Button size="sm" variant="ghost">
@@ -123,7 +123,7 @@ export const ConImagen: Story = {
     title: 'Revisión de medicina general',
     description: 'Te toca una vez al año. La última fue en enero.',
     footer: (
-      <Button size="sm" icon={IconCalendarEvent}>
+      <Button size="sm" iconStart={IconCalendarEvent}>
         Pedir cita
       </Button>
     ),
@@ -165,7 +165,7 @@ export const Teclado: Story = {
     variant: 'elevated',
     footer: (
       <>
-        <Button size="sm" icon={IconCalendarEvent}>
+        <Button size="sm" iconStart={IconCalendarEvent}>
           Pedir cita
         </Button>
         <Button size="sm" variant="ghost">

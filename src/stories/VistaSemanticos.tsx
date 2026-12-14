@@ -503,6 +503,29 @@ export function Elevaciones({ tokens, clases }: { tokens: Nodo; clases: Clases }
   )
 }
 
+// Tamaño de icono: el mismo icono con cada talla.
+export function TamanosIcono({ tokens, clases }: { tokens: Nodo; clases: Clases }) {
+  return (
+    <div>
+      {tokensDe(hijo(semantic(tokens), 'icon-size')).map(({ nombre, token }) => {
+        const valor = resolver(tokens, token.$value) as string
+        return (
+          <div key={nombre} style={estilos.fila} title={token.$description}>
+            <span style={{ ...estilos.codigo, width: 260, flexShrink: 0 }}>
+              <strong>icon-size.{nombre}</strong> → {String(token.$value)}
+            </span>
+            <span style={{ ...estilos.codigo, width: 230, flexShrink: 0 }}>
+              <ListaClases clases={clases} token={`semantic.icon-size.${nombre}`} />
+            </span>
+            <span style={{ width: 60, flexShrink: 0, fontSize: 12 }}>{enPx(valor)}px</span>
+            <IconHeartbeat aria-hidden="true" style={{ width: valor, height: valor, flexShrink: 0 }} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Tokens de componente: cada uno con el semántico al que apunta.
 
