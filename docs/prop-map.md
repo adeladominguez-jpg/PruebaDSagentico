@@ -2,7 +2,7 @@
 
 Qué nombre lleva cada prop y cada valor de `variant` en todos los componentes de `src/components/` y en sus contratos de `contracts/`. Cada idea tiene un solo nombre: el que un agente escribiría sin mirar la documentación.
 
-> **Estado: propuesta.** Este mapa cambia el principio 5 del ADR-001. Ese principio pide `danger` en lugar de `error` y tiene su propia lista cerrada de valores de `variant`. Hasta que se acepte el ADR-002, manda el ADR-001.
+> **Es la regla del [ADR-002](adr/002-api.md),** que está aceptado. Ese ADR dice cómo se elige un nombre nuevo y quién lo decide.
 
 - **Correcto:** el nombre que se usa.
 - **Prohibido:** nombres que no se usan para esa idea, aunque sean habituales en otras librerías.

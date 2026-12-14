@@ -11,6 +11,14 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 Es la primera decisión del design system. Las siguientes la tendrán como punto de partida.
 
+**Cambiado en parte por el [ADR-002](002-api.md)** el 14 de diciembre de 2026. Ese ADR cambia el principio 5:
+
+- su ejemplo, «`danger` en todos», pasa a ser `error` en todos;
+- la lista cerrada de valores de `variant` y `size` pasa a ser la de `docs/prop-map.md`;
+- la lista de grupos de tokens semánticos suma `icon-size`.
+
+El texto de abajo se deja como se aceptó. Para el principio 5, manda el ADR-002.
+
 ## Contexto
 
 PruebaDSagentico es el design system de **Faro**, una app de salud. En Faro, cada persona consulta su medicación, sus análisis y sus citas, habla con un asistente de IA sobre cómo se siente y sigue sus objetivos en un **panel de datos y métricas**. Faro tiene **una marca** y es una app **web hecha con React**. Sus componentes son **propios, hechos desde cero**; los estilos se ponen con **Tailwind** y los iconos son de **Tabler Icons**.
@@ -103,6 +111,9 @@ Cada token de color con significado (fondo, texto, borde…) tiene un valor para
   - se cumple el contraste del principio 3.
 
 **5. Un nombre por idea, en inglés.**
+
+> **Cambiado por el [ADR-002](002-api.md).** Los nombres de props y los valores de `variant` siguen `docs/prop-map.md` (`error`, no `danger`), y los grupos semánticos suman `icon-size`. Lo de abajo es el texto original.
+
 Los nombres propios del design system (tokens, componentes, opciones y valores de variante) van en inglés, como en las clases. Una misma idea se llama igual en todos los componentes: por ejemplo, `danger` en todos, y no `danger` en uno y `error` en otro.
 *Cómo se comprueba, revisando el código:*
 - los grupos de `tokens/tokens.json` son solo estos:

@@ -37,4 +37,4 @@ ADR del design system:
 | ADR | Qué decide | Estado |
 | --- | --- | --- |
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en el design system y sus cinco principios comprobables. | Aceptado |
-| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se nombran los props y las variantes según `docs/prop-map.md`, qué atributos de HTML no se renombran y quién decide un nombre nuevo. Además, suma el grupo de tokens `icon-size`, para que el tamaño de los iconos salga de un token. | Propuesto |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se nombran los props y las variantes según `docs/prop-map.md`, qué atributos de HTML no se renombran y quién decide un nombre nuevo. Además, suma el grupo de tokens `icon-size`, para que el tamaño de los iconos salga de un token. | Aceptado |
