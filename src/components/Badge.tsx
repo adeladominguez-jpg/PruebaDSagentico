@@ -47,9 +47,10 @@ const sizeClasses: Record<BadgeSize, string> = {
   md: 'gap-badge-gap-md px-badge-padding-x-md py-badge-padding-y-md text-badge-font-size-md leading-badge-line-height-md',
 }
 
-const iconSizes: Record<BadgeSize, number> = {
-  sm: 12,
-  md: 14,
+// Tamaño del icono de cada talla: 12 y 14 px.
+const iconSizeClasses: Record<BadgeSize, string> = {
+  sm: 'size-badge-icon-size-sm',
+  md: 'size-badge-icon-size-md',
 }
 
 export function Badge({
@@ -73,9 +74,8 @@ export function Badge({
     <span className={classes} {...props}>
       {IconStart && (
         <IconStart
-          size={iconSizes[size]}
           aria-hidden="true"
-          className={`shrink-0 ${iconClasses[variant]}`}
+          className={`shrink-0 ${iconSizeClasses[size]} ${iconClasses[variant]}`}
         />
       )}
       {children}

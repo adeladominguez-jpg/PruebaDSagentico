@@ -219,7 +219,11 @@
     "component.input.radius",
     "component.input.border-width.default",
     "component.input.border-width.focus",
-    "component.input.focus-offset"
+    "component.input.focus-offset",
+    "component.input.icon-size.sm",
+    "component.input.icon-size.md",
+    "component.input.icon-size.lg",
+    "component.input.icon-size.message"
   ],
   "a11y": {
     "role": "textbox",
@@ -249,15 +253,8 @@
     ],
     "mustEscalateToDS": [
       "Un tamaño o una opción nuevos.",
-      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Cambiar sus colores, su radio, su tipografía, el tamaño de sus iconos o su anillo de foco.",
       "Un campo de varias líneas, un selector o un campo con botón dentro: son componentes nuevos."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "Principio 1 del ADR-001",
-      "description": "El tamaño de los iconos está escrito como número: 16, 18 y 20 px el del campo, según su tamaño, y 16 px el del error.",
-      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
-    }
-  ]
+  }
 }

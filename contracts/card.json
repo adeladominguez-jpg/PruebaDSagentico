@@ -160,7 +160,8 @@
     "component.card.radius",
     "component.card.icon-radius",
     "component.card.border-width",
-    "component.card.shadow"
+    "component.card.shadow",
+    "component.card.icon-size"
   ],
   "a11y": {
     "role": "generic",
@@ -185,15 +186,8 @@
     ],
     "mustEscalateToDS": [
       "Una variante o una opción nuevas.",
-      "Cambiar sus colores, su radio, su sombra, su relleno o su tipografía.",
+      "Cambiar sus colores, su radio, su sombra, su relleno, su tipografía o el tamaño de su icono.",
       "Una tarjeta que se pueda pulsar entera."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "Principio 1 del ADR-001",
-      "description": "El tamaño del icono está escrito como número: 20 px.",
-      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
-    }
-  ]
+  }
 }

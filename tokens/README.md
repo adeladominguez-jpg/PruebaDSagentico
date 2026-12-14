@@ -75,7 +75,7 @@ Ejemplos:
 | `semantic.color.border.focus.$root` | Anillo de color del foco del teclado, pegado al elemento |
 | `semantic.color.border.focus.inverted` | Anillo blanco del foco del teclado, por fuera del de color |
 
-### Tipografía, espaciado, radios, grosores y sombras
+### Tipografía, espaciado, radios, grosores, sombras y tamaños de icono
 
 | Grupo | Cómo se nombra | Ejemplo |
 | --- | --- | --- |
@@ -84,6 +84,7 @@ Ejemplos:
 | `radius` | En tallas: `none`, `sm`, `md`, `lg`, `xl` y `full` | `semantic.radius.md` → `{radius.200}` |
 | `border-width` | `default`, `strong` y `focus` | `semantic.border-width.focus` → `{border-width.2}` |
 | `elevation` | `sm`, `md` y `lg`. Cada sombra se monta con piezas de `shadow`. | `semantic.elevation.md` |
+| `icon-size` | En tallas: `xs` (12 px), `sm` (14 px), `md` (16 px), `lg` (18 px) y `xl` (20 px). Apuntan a la escala `spacing` y se usan con `size-`, que pone el ancho y el alto a la vez. Lo añade el ADR-002. | `semantic.icon-size.md` → `{spacing.400}` |
 
 No hay tokens de layout.
 
@@ -110,8 +111,9 @@ Los tokens de componente viven en el grupo `component`, en el mismo orden que lo
   - `component.button.radius` → `{semantic.radius.md}`
   - `component.input.font-size.label` → `{semantic.typography.label.font-size}`
   - `component.card.shadow` → `{semantic.elevation.sm}`
-- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `footer-padding-top`, `gap`, `header-gap`, `text-gap`, `footer-gap`, `message-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight` y `shadow`.
-- **Un token por cada parte que tiene color, espaciado, borde, radio, tipografía o sombra,** y por cada variante, talla o estado que cambia algo.
+  - `component.badge.icon-size.sm` → `{semantic.icon-size.xs}`
+- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `footer-padding-top`, `gap`, `header-gap`, `text-gap`, `footer-gap`, `message-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight`, `shadow` e `icon-size`.
+- **Un token por cada parte que tiene color, espaciado, borde, radio, tipografía, sombra o tamaño de icono,** y por cada variante, talla o estado que cambia algo.
 
 Como en todo el design system, los nombres van en inglés (ADR-001, principio 5), en minúsculas y con guiones entre palabras (`border-width`).
 

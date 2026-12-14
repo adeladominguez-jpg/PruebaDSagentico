@@ -74,10 +74,11 @@ const iconStartPlacementClasses: Record<InputSize, string> = {
   lg: 'left-input-padding-x-lg',
 }
 
-const iconSizes: Record<InputSize, number> = {
-  sm: 16,
-  md: 18,
-  lg: 20,
+// Tamaño del icono de cada talla: 16, 18 y 20 px.
+const iconSizeClasses: Record<InputSize, string> = {
+  sm: 'size-input-icon-size-sm',
+  md: 'size-input-icon-size-md',
+  lg: 'size-input-icon-size-lg',
 }
 
 export function Input({
@@ -131,9 +132,8 @@ export function Input({
       <div className="relative">
         {IconStart && (
           <IconStart
-            size={iconSizes[size]}
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral-subtle ${iconStartPlacementClasses[size]}`}
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral-subtle ${iconSizeClasses[size]} ${iconStartPlacementClasses[size]}`}
           />
         )}
         <input
@@ -156,9 +156,8 @@ export function Input({
         >
           {invalid && (
             <IconAlertCircle
-              size={16}
               aria-hidden="true"
-              className="shrink-0 text-input-icon-danger"
+              className="size-input-icon-size-message shrink-0 text-input-icon-danger"
             />
           )}
           {message}

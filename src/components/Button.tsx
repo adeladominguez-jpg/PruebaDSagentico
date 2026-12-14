@@ -83,10 +83,11 @@ const iconOnlySizeClasses: Record<ButtonSize, string> = {
   lg: 'size-12',
 }
 
-const iconSizes: Record<ButtonSize, number> = {
-  sm: 16,
-  md: 18,
-  lg: 20,
+// Tamaño del icono de cada talla: 16, 18 y 20 px.
+const iconSizeClasses: Record<ButtonSize, string> = {
+  sm: 'size-button-icon-size-sm',
+  md: 'size-button-icon-size-md',
+  lg: 'size-button-icon-size-lg',
 }
 
 export function Button({
@@ -122,9 +123,8 @@ export function Button({
     .join(' ')
 
   const iconProps = {
-    size: iconSizes[size],
     'aria-hidden': true,
-    className: `shrink-0 ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`,
+    className: `shrink-0 ${iconSizeClasses[size]} ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`,
   }
 
   return (

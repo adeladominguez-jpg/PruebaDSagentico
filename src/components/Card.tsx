@@ -92,7 +92,7 @@ export function Card({
             <div className="flex items-start gap-card-header-gap">
               {IconStart && (
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-card-icon-radius bg-card-background-brand-subtle text-card-icon-brand">
-                  <IconStart size={20} aria-hidden="true" />
+                  <IconStart aria-hidden="true" className="size-card-icon-size" />
                 </span>
               )}
               <div className="flex min-w-0 flex-col gap-card-text-gap">

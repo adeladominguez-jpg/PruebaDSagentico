@@ -219,6 +219,12 @@ function clasesSemanticas(token, valor) {
     const clave = `elevation-${resto.join('-')}`
     return { tema: [[`--shadow-${clave}`, valor]], clases: [`shadow-${clave}`] }
   }
+  // El tamaño de icono va en la escala de espaciado de Tailwind, que es la que
+  // usa size- (ancho y alto a la vez).
+  if (grupo === 'icon-size') {
+    const clave = `icon-size-${resto.join('-')}`
+    return { tema: [[`--spacing-${clave}`, valor]], clases: [`size-${clave}`] }
+  }
   return fallo(`No sé qué clase darle a ${token.nombre}: añade una regla para el grupo «${grupo}» en scripts/build-tokens.mjs.`)
 }
 
@@ -240,6 +246,7 @@ const MEDIDAS_COMPONENTE = [
   [(p) => p.endsWith('padding-top'), (c) => ({ tema: [[`--spacing-${c}`]], clases: [`pt-${c}`] })],
   [(p) => p === 'padding', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`p-${c}`] })],
   [(p) => p === 'gap' || p.endsWith('-gap'), (c) => ({ tema: [[`--spacing-${c}`]], clases: [`gap-${c}`] })],
+  [(p) => p === 'icon-size', (c) => ({ tema: [[`--spacing-${c}`]], clases: [`size-${c}`] })],
 ]
 
 function clasesDeComponente(token, valor) {
@@ -344,6 +351,7 @@ const TITULOS_SEMANTICOS = {
   radius: 'Radio',
   'border-width': 'Grosor de borde',
   elevation: 'Elevación',
+  'icon-size': 'Tamaño de icono',
 }
 
 const NOMBRE_NIVEL = { primitive: 'Primitivos', semantic: 'Semánticos', component: 'Componentes' }
@@ -487,6 +495,7 @@ function escribirTabla(filas, tokens) {
     '| `semantic.space.md` | `p-` (relleno), `gap-` (separación)… | `p-space-md` |',
     '| `semantic.radius.md` | `rounded-` (redondeo) | `rounded-radius-md` |',
     '| `semantic.elevation.md` | `shadow-` (sombra) | `shadow-elevation-md` |',
+    '| `semantic.icon-size.md` | `size-` (ancho y alto del icono) | `size-icon-size-md` |',
     '| `component.button.background.brand` | `bg-` | `bg-button-background-brand` |',
     '| `component.button.padding-x.md` | `px-` (relleno a los lados) | `px-button-padding-x-md` |',
     '',

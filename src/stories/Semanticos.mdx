@@ -10,6 +10,7 @@ import {
   EstilosTexto,
   GrosoresSemanticos,
   RadiosSemanticos,
+  TamanosIcono,
   TokensComponente,
 } from './VistaSemanticos'
 
@@ -68,6 +69,12 @@ Cada estilo junta una letra, un tamaño, un interlineado y un peso. Toda la app 
 ## Elevación
 
 <Elevaciones tokens={tokens} clases={clases} />
+
+## Tamaño de icono
+
+Ancho y alto de los iconos, con la clase `size-`. Los componentes no escriben el tamaño de sus iconos como número: usan su token `icon-size`, que apunta a una de estas tallas.
+
+<TamanosIcono tokens={tokens} clases={clases} />
 
 ## Tokens de componente
 

@@ -102,7 +102,9 @@
     "component.badge.padding-y.md",
     "component.badge.gap.sm",
     "component.badge.gap.md",
-    "component.badge.radius"
+    "component.badge.radius",
+    "component.badge.icon-size.sm",
+    "component.badge.icon-size.md"
   ],
   "a11y": {
     "role": "generic",
@@ -125,15 +127,8 @@
     ],
     "mustEscalateToDS": [
       "Una variante, un tamaño o una opción nuevos.",
-      "Cambiar sus colores, su radio o su tipografía.",
+      "Cambiar sus colores, su radio, su tipografía o el tamaño de su icono.",
       "Una etiqueta que se pueda pulsar o quitar."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "Principio 1 del ADR-001",
-      "description": "El tamaño del icono está escrito como número: 12 y 14 px según el tamaño de la etiqueta.",
-      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
-    }
-  ]
+  }
 }

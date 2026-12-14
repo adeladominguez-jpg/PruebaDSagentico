@@ -17,6 +17,7 @@ Es la utilidad de Tailwind más el nombre del token, sin `semantic.` ni `compone
 | `semantic.space.md` | `p-` (relleno), `gap-` (separación)… | `p-space-md` |
 | `semantic.radius.md` | `rounded-` (redondeo) | `rounded-radius-md` |
 | `semantic.elevation.md` | `shadow-` (sombra) | `shadow-elevation-md` |
+| `semantic.icon-size.md` | `size-` (ancho y alto del icono) | `size-icon-size-md` |
 | `component.button.background.brand` | `bg-` | `bg-button-background-brand` |
 | `component.button.padding-x.md` | `px-` (relleno a los lados) | `px-button-padding-x-md` |
 
@@ -34,7 +35,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 **Ninguna clase se llama igual que una de Tailwind** y **las escalas de Tailwind no cambian**: `bg-blue-600`, `text-sm` o `p-4` siguen existiendo, con sus valores de siempre. `npm run tokens` lo comprueba cada vez y se para si algo choca.
 
-**Los primitivos** (137) no tienen clase: los componentes no los usan directamente. Tienen su variable CSS en `src/styles/tokens.css`, como `--ds-color-brand-400`.
+**Los primitivos** (139) no tienen clase: los componentes no los usan directamente. Tienen su variable CSS en `src/styles/tokens.css`, como `--ds-color-brand-400`.
 
 ## Qué genera `npm run tokens`
 
@@ -47,7 +48,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (104)
+## Semánticos (109)
 
 ### Color de fondo
 
@@ -198,9 +199,19 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.elevation.md` | `shadow-elevation-md` | `--ds-semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--ds-semantic-elevation-lg` |
 
-## Componentes (120)
+### Tamaño de icono
 
-### Button (40)
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `semantic.icon-size.xs` | `size-icon-size-xs` | `--ds-semantic-icon-size-xs` |
+| `semantic.icon-size.sm` | `size-icon-size-sm` | `--ds-semantic-icon-size-sm` |
+| `semantic.icon-size.md` | `size-icon-size-md` | `--ds-semantic-icon-size-md` |
+| `semantic.icon-size.lg` | `size-icon-size-lg` | `--ds-semantic-icon-size-lg` |
+| `semantic.icon-size.xl` | `size-icon-size-xl` | `--ds-semantic-icon-size-xl` |
+
+## Componentes (130)
+
+### Button (43)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -244,8 +255,11 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.button.border-width.default` | `border-button-border-width-default` · `outline-button-border-width-default` · `ring-button-border-width-default` | `--ds-component-button-border-width-default` |
 | `component.button.border-width.focus` | `border-button-border-width-focus` · `outline-button-border-width-focus` · `ring-button-border-width-focus` | `--ds-component-button-border-width-focus` |
 | `component.button.focus-offset` | `outline-offset-button-focus-offset` | `--ds-component-button-focus-offset` |
+| `component.button.icon-size.sm` | `size-button-icon-size-sm` | `--ds-component-button-icon-size-sm` |
+| `component.button.icon-size.md` | `size-button-icon-size-md` | `--ds-component-button-icon-size-md` |
+| `component.button.icon-size.lg` | `size-button-icon-size-lg` | `--ds-component-button-icon-size-lg` |
 
-### Input (30)
+### Input (34)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -279,8 +293,12 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.input.border-width.default` | `border-input-border-width-default` · `outline-input-border-width-default` · `ring-input-border-width-default` | `--ds-component-input-border-width-default` |
 | `component.input.border-width.focus` | `border-input-border-width-focus` · `outline-input-border-width-focus` · `ring-input-border-width-focus` | `--ds-component-input-border-width-focus` |
 | `component.input.focus-offset` | `outline-offset-input-focus-offset` | `--ds-component-input-focus-offset` |
+| `component.input.icon-size.sm` | `size-input-icon-size-sm` | `--ds-component-input-icon-size-sm` |
+| `component.input.icon-size.md` | `size-input-icon-size-md` | `--ds-component-input-icon-size-md` |
+| `component.input.icon-size.lg` | `size-input-icon-size-lg` | `--ds-component-input-icon-size-lg` |
+| `component.input.icon-size.message` | `size-input-icon-size-message` | `--ds-component-input-icon-size-message` |
 
-### Card (23)
+### Card (24)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -307,8 +325,9 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.card.icon-radius` | `rounded-card-icon-radius` | `--ds-component-card-icon-radius` |
 | `component.card.border-width` | `border-card-border-width` · `outline-card-border-width` · `ring-card-border-width` | `--ds-component-card-border-width` |
 | `component.card.shadow` | `shadow-card-shadow` | `--ds-component-card-shadow` |
+| `component.card.icon-size` | `size-card-icon-size` | `--ds-component-card-icon-size` |
 
-### Badge (27)
+### Badge (29)
 
 | Token | Clase de Tailwind | Variable CSS |
 | --- | --- | --- |
@@ -339,3 +358,5 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.badge.gap.sm` | `gap-badge-gap-sm` | `--ds-component-badge-gap-sm` |
 | `component.badge.gap.md` | `gap-badge-gap-md` | `--ds-component-badge-gap-md` |
 | `component.badge.radius` | `rounded-badge-radius` | `--ds-component-badge-radius` |
+| `component.badge.icon-size.sm` | `size-badge-icon-size-sm` | `--ds-component-badge-icon-size-sm` |
+| `component.badge.icon-size.md` | `size-badge-icon-size-md` | `--ds-component-badge-icon-size-md` |

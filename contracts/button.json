@@ -188,7 +188,10 @@
     "component.button.radius",
     "component.button.border-width.default",
     "component.button.border-width.focus",
-    "component.button.focus-offset"
+    "component.button.focus-offset",
+    "component.button.icon-size.sm",
+    "component.button.icon-size.md",
+    "component.button.icon-size.lg"
   ],
   "a11y": {
     "role": "button",
@@ -218,15 +221,8 @@
     ],
     "mustEscalateToDS": [
       "Una variante, un tamaño o una opción nuevos.",
-      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Cambiar sus colores, su radio, su tipografía, el tamaño de su icono o su anillo de foco.",
       "Un botón que sea un enlace o que muestre que está cargando."
     ]
-  },
-  "exceptions": [
-    {
-      "rule": "Principio 1 del ADR-001",
-      "description": "El tamaño del icono está escrito como número: 16, 18 y 20 px según el tamaño del botón.",
-      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
-    }
-  ]
+  }
 }
