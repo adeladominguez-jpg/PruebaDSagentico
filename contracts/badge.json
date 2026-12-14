@@ -1,0 +1,139 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from '../components/Badge'",
+  "purpose": "Etiqueta corta, de una o dos palabras, que dice el estado o el tipo de algo, como «Al día» o «Caducado».",
+  "neverUseFor": [
+    "Algo que se pulsa: usa Button.",
+    "Frases o textos largos: escríbelos como texto normal.",
+    "Contar algo solo con el color o el icono: el texto tiene que decirlo por sí solo."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "Exclude<ReactNode, null | undefined | boolean>",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta. Es lo único que oye el lector de pantalla, así que dice lo que significa por sí solo: «Caducado», no solo «3».",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "neutral",
+      "required": false,
+      "description": "Qué comunica: neutral, info (información), success (bien), warning (aviso) o danger (problema).",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño. Solo tiene dos, sin lg.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler Icons delante del texto. Es decorativo: el lector de pantalla no lo dice.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para colocarla en la pantalla. Se añaden a las de la etiqueta.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "span",
+      "optional": false,
+      "description": "La etiqueta, con el fondo y el texto del color de su variante."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler Icons)",
+      "optional": true,
+      "description": "Icono delante del texto. Oculto al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "El texto de la etiqueta."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.neutral.subtle",
+    "component.badge.background.info.subtle",
+    "component.badge.background.success.subtle",
+    "component.badge.background.warning.subtle",
+    "component.badge.background.danger.subtle",
+    "component.badge.text.neutral.subtle",
+    "component.badge.text.info",
+    "component.badge.text.success",
+    "component.badge.text.warning",
+    "component.badge.text.danger",
+    "component.badge.icon.neutral.subtle",
+    "component.badge.icon.info",
+    "component.badge.icon.success",
+    "component.badge.icon.warning",
+    "component.badge.icon.danger",
+    "component.badge.font-size.sm",
+    "component.badge.font-size.md",
+    "component.badge.line-height.sm",
+    "component.badge.line-height.md",
+    "component.badge.font-weight",
+    "component.badge.padding-x.sm",
+    "component.badge.padding-x.md",
+    "component.badge.padding-y.sm",
+    "component.badge.padding-y.md",
+    "component.badge.gap.sm",
+    "component.badge.gap.md",
+    "component.badge.radius"
+  ],
+  "a11y": {
+    "role": "generic",
+    "keyboard": [],
+    "notes": [
+      "Badge solo informa: no se puede pulsar ni se maneja con el teclado, y Tab no se para en él. No le pongas onClick.",
+      "Su texto es obligatorio: TypeScript no deja escribir un Badge sin texto, porque el icono está oculto al lector de pantalla (aria-hidden).",
+      "El color y el icono no bastan: quien no distingue los colores o no ve el icono solo tiene el texto.",
+      "Contraste: sus colores pasan en docs/contraste.md. El texto, desde 5,86:1 (danger, mínimo 4,5:1); el icono, desde 4,36:1 (danger, mínimo 3:1).",
+      "Storybook: la historia Teclado da PASS (Tab no se para), y el panel Accessibility da 0 fallos en sus 9 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarla en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes y posición.",
+      "Su texto y su icono."
+    ],
+    "mustEscalateToDS": [
+      "Una variante, un tamaño o una opción nuevos.",
+      "Cambiar sus colores, su radio o su tipografía.",
+      "Una etiqueta que se pueda pulsar o quitar."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "Principio 1 del ADR-001",
+      "description": "El tamaño del icono está escrito como número: 12 y 14 px según el tamaño de la etiqueta.",
+      "reason": "Todavía no hay tokens de tamaño de icono. Hace falta decidir su grupo y añadirlo a la lista del principio 5."
+    }
+  ]
+}

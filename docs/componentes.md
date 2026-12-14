@@ -2,12 +2,12 @@
 
 Una fila por componente de `src/components/`.
 
-| Componente | Storybook | Solo tokens | Accesibilidad |
-| --- | :---: | :---: | :---: |
-| Badge | ✅ | ❌ | ✅ |
-| Button | ✅ | ❌ | ✅ |
-| Card | ✅ | ❌ | ✅ |
-| Input | ✅ | ❌ | ✅ |
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
+| --- | :---: | :---: | :---: | :---: |
+| Badge | ✅ | ❌ | ✅ | ✅ |
+| Button | ✅ | ❌ | ✅ | ✅ |
+| Card | ✅ | ❌ | ✅ | ✅ |
+| Input | ✅ | ❌ | ✅ | ✅ |
 
 - **Storybook:** ✅ si el componente tiene historia en Storybook.
 - **Solo tokens:** ✅ si todos sus colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token, como pide el principio 1 del ADR-001 (`docs/adr/001-alcance.md`). Lo comprueba una búsqueda en el código.
@@ -18,6 +18,7 @@ Una fila por componente de `src/components/`.
   - **Lectura con lector de pantalla:** sus encabezados van en orden, sus iconos están ocultos junto a un texto que dice lo mismo, y sus imágenes de adorno llevan `alt=""`.
 
   Además, el panel **Accessibility** de Storybook da 0 fallos en todas sus historias. Hoy se comprueba solo en modo claro, porque el modo oscuro todavía no existe. Cuando exista, hay que volver a comprobar las cuatro reglas en oscuro.
+- **Contrato:** ✅ si el componente tiene su contrato en `contracts/` (por ejemplo, `contracts/button.json`), cumple el esquema `contracts/contract.schema.json` y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente, sus props, estados, partes, tokens y accesibilidad, y qué se puede cambiar en una pantalla.
 
 ## Qué falta para el ✅ en «Solo tokens»
 
