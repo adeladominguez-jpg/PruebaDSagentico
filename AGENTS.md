@@ -12,8 +12,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`tokens/README.md`](tokens/README.md): cómo se construye y cómo se usa un token.
 - [`src/components/`](src/components/): los componentes, con sus historias de Storybook y sus tests.
 - [`docs/componentes.md`](docs/componentes.md): qué componentes hay, su estado y cómo se importan.
-- [`contracts/`](contracts/): el contrato de cada componente, que dice cómo se usa.
-- [`contracts/contract.schema.json`](contracts/contract.schema.json): qué lleva un contrato.
+- [`contracts/`](contracts/): el contrato de cada componente, que dice cómo se usa. Qué lleva un contrato, en [`contract.schema.json`](contracts/contract.schema.json).
 - [`docs/prop-map.md`](docs/prop-map.md): los nombres de props y variantes.
 - [`docs/accesibilidad.md`](docs/accesibilidad.md): las reglas de accesibilidad y su checklist.
 - [`docs/contraste.md`](docs/contraste.md): el contraste de cada pareja de colores. Lo escribe `npm run contrast`.
@@ -24,6 +23,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`docs/audit.md`](docs/audit.md): la auditoría del design system antes de tener reglas.
 - [`docs/adr/`](docs/adr/): las decisiones, una por archivo.
 - [`.claude/skills/`](.claude/skills/): las skills, que explican paso a paso una tarea, como pasar los tokens a Figma.
+- [`figma/variables.json`](figma/variables.json): lo que hay en Figma después de pasar los tokens, con la fecha y los id de cada variable y estilo. Lo escribe la skill `tokens-to-figma`.
 
 ## Tecnología
 
