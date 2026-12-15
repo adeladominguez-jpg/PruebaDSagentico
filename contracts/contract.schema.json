@@ -16,7 +16,9 @@
     "tokens",
     "a11y",
     "usage",
-    "governance"
+    "governance",
+    "guidelines",
+    "content"
   ],
   "properties": {
     "$schema": {
@@ -166,7 +168,7 @@
       "items": { "$ref": "#/$defs/exception" }
     },
     "guidelines": {
-      "description": "Opcional. Cómo se usa bien y cómo se combina con otros componentes.",
+      "description": "Cómo se usa bien y cómo se combina con otros componentes: las reglas de uso que un script no puede comprobar del todo.",
       "type": "object",
       "additionalProperties": false,
       "minProperties": 1,
@@ -188,7 +190,7 @@
       }
     },
     "content": {
-      "description": "Opcional. Cómo se escribe el texto de cada parte que lo lleva.",
+      "description": "Cómo se escribe el texto de cada parte que lo lleva.",
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/contentRule" }

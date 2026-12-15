@@ -130,5 +130,44 @@
       "Cambiar sus colores, su radio, su tipografía o el tamaño de su icono.",
       "Una etiqueta que se pueda pulsar o quitar."
     ]
-  }
+  },
+  "guidelines": {
+    "do": [
+      "Elige variant por lo que significa, no por su color: success si está bien, warning si hay que vigilarlo, error si hay un problema, info para un dato útil y secondary si no tiene estado.",
+      "Ponla junto a lo que describe, como el título de una Card."
+    ],
+    "dont": [
+      "No uses error ni warning para que algo destaque si no es un problema.",
+      "No pongas dos etiquetas que dicen lo mismo sobre la misma cosa."
+    ],
+    "combinations": [
+      {
+        "component": "Card",
+        "guidance": "Dentro de la tarjeta, para decir el estado de lo que describe: «Al día» o «Caducado»."
+      },
+      {
+        "component": "Button",
+        "guidance": "Si el estado se puede cambiar, Badge lo dice y un Button al lado lo cambia: Badge nunca se pulsa."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "Una o dos palabras, sin punto final.",
+        "Dice el estado por sí sola, sin el color ni el icono."
+      ],
+      "do": [
+        "Al día",
+        "Caducado",
+        "Pendiente"
+      ],
+      "dont": [
+        "3",
+        "Atención",
+        "Este medicamento ha caducado"
+      ]
+    }
+  ]
 }

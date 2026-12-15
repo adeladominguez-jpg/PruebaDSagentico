@@ -214,6 +214,20 @@ El navegador no lee `tokens.json`. El comando `npm run tokens` (el script `scrip
 
 Los componentes usan esas clases y nunca un valor de la paleta o de las escalas de Tailwind: `bg-button-background-brand`, y no `bg-teal-700`. Antes de escribir, el script comprueba que ninguna clase nueva se llama igual que una de Tailwind y que no cambia ninguna de sus escalas. Si algo choca, se para y no escribe nada.
 
+## 6. Reglas de uso
+
+Que cada token se use para lo que dice su nombre es algo que un script no puede comprobar del todo. Por eso estas reglas se repasan a mano. Varias salen de la auditoría ([`docs/audit.md`](../docs/audit.md)). Los nombres van sin `semantic.color.` delante.
+
+- **El texto secundario nunca es el texto principal.** `text.neutral.subtle` es para ayudas, descripciones y fechas; lo que se lee primero usa `text.neutral`.
+- **Cada token pinta lo que dice su `element`:** los de `text`, texto; los de `background`, fondos; los de `icon`, iconos; y los de `border`, bordes. La auditoría encontró un color de fondo usado como texto (`text-teal-100`).
+- **Sobre un fondo intenso, el texto y el icono `inverted` de su rol:** sobre `background.brand`, `text.brand.inverted`; sobre `background.neutral.inverted`, `text.neutral.inverted`. Sobre los fondos claros y los `subtle`, el texto normal de su rol. Son las parejas que mide `npm run contrast`.
+- **Cada rol, para lo que comunica, no por su color.** `danger` es para errores y para acciones que borran o no tienen vuelta atrás; `warning`, para lo que hay que vigilar; `success`, para lo que ha ido bien; `info`, para un dato útil; y `brand`, para la acción principal y lo que es de la marca. Nunca `danger` para que algo destaque.
+- **Una idea, un token.** Todo lo que dice «error» usa el rol `danger`, y todo texto secundario, `text.neutral.subtle`. La auditoría encontró tres rojos para «error» y tres grises para el texto secundario.
+- **El borde de un control es `border.neutral.strong`.** `border.neutral` es decorativo, para separar zonas, y no llega a 3:1.
+- **El foco lleva siempre sus dos anillos juntos:** `border.focus` por dentro y `border.focus.inverted` por fuera. Nunca uno solo ni otro color.
+- **Los tokens de un componente solo los usa ese componente.** Otra pieza que quiere el mismo color no toma `button.background.brand`: tiene sus propios tokens, que apuntan al mismo semántico. La auditoría encontró la burbuja del chat con los colores de Button `primary`.
+- **Lo `disabled` es solo para lo desactivado.** `text.neutral.disabled` no llega al contraste mínimo, así que nunca sirve para un texto que hay que leer.
+
 ## Cómo se comprueba
 
 Revisando `tokens.json`:

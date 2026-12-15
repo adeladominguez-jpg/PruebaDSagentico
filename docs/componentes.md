@@ -30,7 +30,7 @@ import { Button, Card, type ButtonProps } from '@/components'
   - **Lectura con lector de pantalla:** sus encabezados van en orden, sus iconos están ocultos junto a un texto que dice lo mismo, y sus imágenes de adorno llevan `alt=""`.
 
   Además, el panel **Accessibility** de Storybook da 0 fallos en todas sus historias. Hoy se comprueba solo en modo claro, porque el modo oscuro todavía no existe. Cuando exista, hay que volver a comprobar las cuatro reglas en oscuro.
-- **Contrato:** ✅ si el componente tiene su contrato en `contracts/` (por ejemplo, `contracts/button.json`), cumple el esquema `contracts/contract.schema.json` y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente, sus props, estados, partes, tokens y accesibilidad, y qué se puede cambiar en una pantalla.
+- **Contrato:** ✅ si el componente tiene su contrato en `contracts/` (por ejemplo, `contracts/button.json`), cumple el esquema `contracts/contract.schema.json` y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente, sus props, estados, partes, tokens y accesibilidad, qué se puede cambiar en una pantalla y sus reglas de uso: cómo se usa bien (`guidelines`) y cómo se escriben sus textos (`content`).
 
 ## Lo que usa la escala de Tailwind
 

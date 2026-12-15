@@ -256,5 +256,57 @@
       "Cambiar sus colores, su radio, su tipografía, el tamaño de sus iconos o su anillo de foco.",
       "Un selector o un campo con botón dentro: son componentes nuevos."
     ]
-  }
+  },
+  "guidelines": {
+    "do": [
+      "Pon hint solo si ayuda a escribir bien el dato, como el formato de una fecha.",
+      "Elige el type del dato (email, tel, number o search): el móvil abre el teclado que le toca."
+    ],
+    "dont": [
+      "No uses el placeholder en lugar de la etiqueta ni para dar instrucciones: desaparece al escribir. Las instrucciones van en hint.",
+      "No hagas a mano un texto de ayuda o de error debajo del campo: usa hint o errorMessage.",
+      "No quites la etiqueta porque estorba, como en un chat: usa hideLabel."
+    ],
+    "combinations": [
+      {
+        "component": "Textarea",
+        "guidance": "En un mismo formulario, Input para los datos cortos y Textarea para los largos."
+      },
+      {
+        "component": "Button",
+        "guidance": "El Button que envía el formulario va debajo de los campos, con type=\"submit\"."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "Di qué dato se escribe, con un nombre y no con una orden.",
+        "Corto, sin dos puntos al final."
+      ],
+      "do": [
+        "Correo electrónico",
+        "Dosis"
+      ],
+      "dont": [
+        "Introduce aquí tu correo electrónico:",
+        "Campo 1"
+      ]
+    },
+    {
+      "part": "message",
+      "rules": [
+        "La ayuda (hint) dice cómo escribir el dato.",
+        "El error (errorMessage) dice qué falla y cómo arreglarlo."
+      ],
+      "do": [
+        "Escribe la fecha como 12/03/2027"
+      ],
+      "dont": [
+        "Fecha no válida",
+        "Error"
+      ]
+    }
+  ]
 }

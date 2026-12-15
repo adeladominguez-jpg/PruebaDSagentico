@@ -238,6 +238,14 @@
     ]
   },
   "guidelines": {
+    "do": [
+      "Pon en hint lo que ayuda a escribir, como qué contar o cuánto puede ocupar.",
+      "Ajusta rows a lo que se espera: más líneas para una nota larga."
+    ],
+    "dont": [
+      "No uses el placeholder para dar instrucciones: desaparece al escribir. Van en hint.",
+      "No hagas a mano un texto de ayuda o de error debajo: usa hint o errorMessage."
+    ],
     "combinations": [
       {
         "component": "Input",
@@ -248,5 +256,37 @@
         "guidance": "Dentro de un Dialog, para escribir una nota sin salir de la pantalla."
       }
     ]
-  }
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "Di qué se escribe, con un nombre o con la pregunta que se responde.",
+        "Corto, sin dos puntos al final."
+      ],
+      "do": [
+        "Notas de la consulta",
+        "¿Cómo te sientes hoy?"
+      ],
+      "dont": [
+        "Escribe aquí:",
+        "Texto"
+      ]
+    },
+    {
+      "part": "message",
+      "rules": [
+        "La ayuda (hint) dice qué contar o cuánto puede ocupar.",
+        "El error (errorMessage) dice qué falla y cómo arreglarlo."
+      ],
+      "do": [
+        "Cuenta qué síntomas tienes y desde cuándo.",
+        "Escribe como mucho 500 letras."
+      ],
+      "dont": [
+        "Texto no válido",
+        "Error"
+      ]
+    }
+  ]
 }
