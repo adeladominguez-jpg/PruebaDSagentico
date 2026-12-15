@@ -58,6 +58,7 @@ Estos tokens no entran en ninguna regla, porque no necesitan contraste.
 | --- | --- |
 | `*.disabled`: `color.background.neutral.disabled`, `color.text.neutral.disabled`, `color.icon.neutral.disabled` | Lo desactivado no necesita contraste (criterios 1.4.3 y 1.4.11 de WCAG 2.2). Vale para el texto, los iconos y el fondo desactivados. |
 | `color.border.neutral` | Borde decorativo: separa zonas, como la línea del pie de una tarjeta, y no sirve para reconocer un control (criterio 1.4.11). |
+| `color.backdrop.neutral` | Oscurece la página detrás de un diálogo abierto. No lleva nada encima (el diálogo tiene su propio fondo) ni sirve para reconocer un control. Además, tiene transparencia, así que su contraste depende de lo que haya debajo. |
 
 ## Parejas que no cumplen (0)
 

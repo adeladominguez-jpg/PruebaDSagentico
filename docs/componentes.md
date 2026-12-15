@@ -7,7 +7,10 @@ Una fila por componente de `src/components/`.
 | Badge | ✅ | ✅ | ✅ | ✅ |
 | Button | ✅ | ✅ | ✅ | ✅ |
 | Card | ✅ | ✅ | ✅ | ✅ |
+| Dialog | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ |
+| Textarea | ✅ | ✅ | ✅ | ✅ |
+| Toast | ✅ | ✅ | ✅ | ✅ |
 
 - **Storybook:** ✅ si el componente tiene historia en Storybook.
 - **Solo tokens:** ✅ si todos sus colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token, como pide el principio 1 del ADR-001 (`docs/adr/001-alcance.md`). Lo comprueba una búsqueda en el código.
@@ -22,10 +25,11 @@ Una fila por componente de `src/components/`.
 
 ## Lo que usa la escala de Tailwind
 
-Los cuatro usan solo clases de sus tokens de componente para los colores, los radios, las sombras, los tamaños de texto, los rellenos, las separaciones y los tamaños de icono. Los tamaños de icono salen del grupo `icon-size`, que añade el ADR-002.
+Todos usan solo clases de sus tokens de componente para los colores, los radios, las sombras, los tamaños de texto, los rellenos, las separaciones y los tamaños de icono. Los tamaños de icono salen del grupo `icon-size`, que añade el ADR-002.
 
 Lo que usa la escala de Tailwind porque no tiene token está permitido, porque no es un color, un radio, una sombra, un tamaño de texto ni un tamaño de icono:
 
 - la altura de Button e Input (`h-8`, `h-10`, `h-12`) y la del Button que solo lleva icono (`size-8`, `size-10`, `size-12`);
 - el cuadrado del icono de Card (`size-10`);
-- el hueco que deja Input a la izquierda cuando lleva icono (`pl-8`, `pl-10`, `pl-11`).
+- el hueco que deja Input a la izquierda cuando lleva icono (`pl-8`, `pl-10`, `pl-11`);
+- el ancho de Dialog (`w-lg`, 512 px) y el ancho máximo de Toast (`max-w-md`, 448 px).

@@ -1,0 +1,252 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from '../components/Textarea'",
+  "purpose": "Área de varias líneas para escribir un texto largo, como las notas de una consulta o cómo te sientes, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
+  "neverUseFor": [
+    "Un dato corto de una línea, como un nombre, un correo o una dosis: usa Input.",
+    "Elegir entre opciones cerradas: hace falta un selector, una casilla o un interruptor, que todavía no tienen componente.",
+    "Enseñar un texto que no se puede cambiar: escríbelo como texto, no como un Textarea desactivado."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Etiqueta: dice qué hay que escribir y es el nombre del área de texto para el lector de pantalla. Nunca va vacía.",
+      "inherited": false
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, la etiqueta no se ve, pero el lector la sigue diciendo. Solo cuando lo que rodea al área de texto ya dice para qué es.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda debajo del área de texto. Si es invalid, se ve errorMessage en su lugar.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, lo escrito no vale: el borde se pone rojo, el área de texto se anuncia como no válida y errorMessage sale debajo, con un icono, en lugar de la ayuda. Con invalid, errorMessage es obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Qué falla y cómo arreglarlo. Solo se pone con invalid, y entonces es obligatorio: TypeScript no deja escribir uno sin el otro.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Líneas que se ven sin desplazarse. La persona puede hacerla más alta arrastrando la esquina.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para el bloque completo (etiqueta, área de texto y mensaje), para colocarlo en la pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del área de texto. Si no se pasa, se crea uno solo, que une la etiqueta y el mensaje con ella.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo dentro del área de texto vacía. Desaparece al escribir, así que no sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito, cuando la pantalla lo controla. Va con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Lo que hay escrito al empezar, cuando la pantalla no lo controla.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLTextAreaElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia lo escrito.",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "Máximo de letras que se pueden escribir. Si hay un máximo, dilo también en hint, porque no se ve.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, no se puede escribir ni cambiar su altura, y Tab se la salta.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus",
+        "description": "Al llegar al área de texto, sale el anillo doble: el de color (border.focus) pegado a ella y el blanco (border.focus.inverted) por fuera. Con el ratón también sale, porque en ella se va a escribir."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo y texto en gris, con el puntero de prohibido. No se puede escribir ni cambiar su altura, y Tab se la salta."
+      },
+      {
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde rojo (border.danger) y, debajo, errorMessage en rojo con un icono, en lugar de la ayuda. El área de texto se anuncia como no válida."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "El bloque que junta la etiqueta, el área de texto y el mensaje, uno debajo de otro."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "La etiqueta, encima del área de texto y unida a ella. Con hideLabel sigue ahí, pero no se ve."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "El área donde se escribe, con su borde y el anillo de foco. Se puede hacer más alta arrastrando la esquina de abajo."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "El texto de ayuda o, si es invalid, errorMessage. Sale si hay alguno de los dos, y el lector lo dice al llegar al área de texto."
+    },
+    {
+      "part": "error-icon",
+      "element": "svg (IconAlertCircle de Tabler Icons)",
+      "optional": true,
+      "description": "Icono delante de errorMessage. Solo sale con invalid y está oculto al lector de pantalla."
+    }
+  ],
+  "tokens": [
+    "component.textarea.background.neutral",
+    "component.textarea.background.neutral.disabled",
+    "component.textarea.text.neutral",
+    "component.textarea.text.neutral.subtle",
+    "component.textarea.text.neutral.disabled",
+    "component.textarea.text.danger",
+    "component.textarea.icon.danger",
+    "component.textarea.border.neutral.strong",
+    "component.textarea.border.focus",
+    "component.textarea.border.focus.inverted",
+    "component.textarea.border.danger",
+    "component.textarea.font-size.label",
+    "component.textarea.font-size.value",
+    "component.textarea.font-size.message",
+    "component.textarea.line-height.label",
+    "component.textarea.line-height.value",
+    "component.textarea.line-height.message",
+    "component.textarea.font-weight.label",
+    "component.textarea.font-weight.value",
+    "component.textarea.font-weight.message",
+    "component.textarea.padding-x",
+    "component.textarea.padding-y",
+    "component.textarea.gap",
+    "component.textarea.message-gap",
+    "component.textarea.radius",
+    "component.textarea.border-width.default",
+    "component.textarea.border-width.focus",
+    "component.textarea.focus-offset",
+    "component.textarea.icon-size"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      { "key": "Tab", "action": "Llega al área de texto. Si está desactivada, se la salta." },
+      { "key": "Shift+Tab", "action": "Vuelve al elemento anterior." },
+      { "key": "Letras, números y signos", "action": "Escriben en el área de texto." },
+      { "key": "Enter", "action": "Salta de línea. No envía el formulario." }
+    ],
+    "notes": [
+      "Nombre: la etiqueta (label), que es obligatoria y nunca va vacía. Si no tiene que verse, usa hideLabel: el lector la sigue diciendo. El placeholder no sirve de nombre, porque desaparece al escribir.",
+      "La ayuda o errorMessage se leen al llegar al área de texto, porque el componente los une con aria-describedby. No pases tu propio aria-describedby: el componente lo cambia por el suyo.",
+      "Con invalid, el área de texto se anuncia como no válida (aria-invalid) y errorMessage dice qué falla. No basta con el borde rojo: por eso TypeScript no deja poner invalid sin errorMessage.",
+      "El icono del error está oculto al lector de pantalla (aria-hidden).",
+      "Contraste: usa los mismos colores que Input, y pasan en docs/contraste.md. El texto, desde 6,42:1 (mensaje de error, mínimo 4,5:1), también el placeholder y la ayuda, con 7,55:1; los bordes y el icono, desde 4,76:1 (borde y icono de error, mínimo 3:1). Lo desactivado no necesita contraste.",
+      "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
+      "Storybook: la historia Teclado da PASS (Tab, Mayúsculas + Tab, escribir con saltos de línea, orden y anillo doble), y el panel Accessibility da 0 fallos en sus 6 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes, ancho y posición.",
+      "Su etiqueta, su ayuda, su mensaje de error, sus líneas (rows) y su máximo de letras (maxLength)."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o una opción nuevos, como un contador de letras o un área que crece sola al escribir.",
+      "Cambiar sus colores, su radio, su tipografía, el tamaño de su icono o su anillo de foco."
+    ]
+  },
+  "guidelines": {
+    "combinations": [
+      {
+        "component": "Input",
+        "guidance": "En un mismo formulario, Input para los datos cortos y Textarea para los largos. Las dos tienen la misma etiqueta, ayuda y mensaje de error, y usan la letra y el relleno de Input md."
+      },
+      {
+        "component": "Dialog",
+        "guidance": "Dentro de un Dialog, para escribir una nota sin salir de la pantalla."
+      }
+    ]
+  }
+}

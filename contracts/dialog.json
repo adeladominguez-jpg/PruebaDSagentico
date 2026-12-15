@@ -1,0 +1,218 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from '../components/Dialog'",
+  "purpose": "Ventana que se abre encima de la pantalla para confirmar algo importante o hacer una tarea corta sin salir de donde se está, como borrar una cita o añadir una nota. Mientras está abierta, la pantalla de detrás se oscurece y no se puede usar.",
+  "neverUseFor": [
+    "Contar que algo ha ido bien o mal sin pedir nada, como «Cita guardada»: usa Toast.",
+    "Contenido largo o tareas de varios pasos, como pedir una cita entera: hace falta una pantalla propia.",
+    "Información que hay que ver mientras se usa la pantalla, como una ayuda: va en la propia pantalla, porque el diálogo la tapa."
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si es true, el diálogo está abierto. Lo controla la pantalla: lo pone en true para abrirlo y en false, dentro de onClose, para cerrarlo.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": true,
+      "description": "Qué pasa cuando la persona cierra el diálogo, con Esc o con el botón Cerrar. La pantalla tiene que poner open en false.",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Título visible del diálogo. Es también su nombre, el que dice el lector de pantalla al abrirlo. No es el title de HTML: el componente lo quita (ADR-002).",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto corto debajo del título. El lector de pantalla lo dice al abrir el diálogo, después del título.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del diálogo, debajo del título: un formulario, una lista…",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Botones de abajo, a la derecha, como Cancelar y Borrar cita. La acción principal va la última.",
+      "inherited": false
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "El diálogo sale encima de todo, centrado, y la pantalla de detrás se oscurece (backdrop.neutral) y no se puede usar. El foco entra en el diálogo."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "dialog",
+      "optional": false,
+      "description": "La ventana, con su fondo, su radio, su sombra y su relleno. Mide 512 px de ancho, y en el móvil deja un margen a cada lado."
+    },
+    {
+      "part": "backdrop",
+      "element": "::backdrop del dialog",
+      "optional": false,
+      "description": "Lo que oscurece la pantalla de detrás mientras el diálogo está abierto."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": false,
+      "description": "La cabecera: el título y la descripción a la izquierda, y el botón Cerrar a la derecha."
+    },
+    {
+      "part": "title",
+      "element": "h2",
+      "optional": false,
+      "description": "El título. Es el nombre del diálogo para el lector de pantalla."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "La descripción, debajo del título. Sale si se pasa description."
+    },
+    {
+      "part": "close-button",
+      "element": "Button (ghost, sm, solo con IconX)",
+      "optional": false,
+      "description": "El botón Cerrar, arriba a la derecha. Sale siempre, para que se pueda cerrar sin teclado."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido (children), debajo de la cabecera."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Los botones del pie (footer), a la derecha. Si no caben, bajan a otra línea."
+    }
+  ],
+  "tokens": [
+    "component.dialog.background.neutral",
+    "component.dialog.backdrop.neutral",
+    "component.dialog.text.neutral",
+    "component.dialog.text.neutral.subtle",
+    "component.dialog.font-size.title",
+    "component.dialog.font-size.description",
+    "component.dialog.line-height.title",
+    "component.dialog.line-height.description",
+    "component.dialog.font-weight.title",
+    "component.dialog.font-weight.description",
+    "component.dialog.padding",
+    "component.dialog.gap",
+    "component.dialog.header-gap",
+    "component.dialog.text-gap",
+    "component.dialog.footer-gap",
+    "component.dialog.radius",
+    "component.dialog.shadow"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      { "key": "Tab", "action": "Pasa por lo que se puede usar dentro del diálogo, empezando por Cerrar. No sale a la pantalla de detrás." },
+      { "key": "Shift+Tab", "action": "Vuelve al elemento anterior, dentro del diálogo." },
+      { "key": "Enter o Space", "action": "Pulsan el botón que tiene el foco." },
+      { "key": "Escape", "action": "Cierra el diálogo, como el botón Cerrar, y llama a onClose." }
+    ],
+    "notes": [
+      "Usa el elemento <dialog> del navegador, abierto con showModal(). Así el navegador lleva el foco dentro, no deja usar lo de detrás (ni con Tab ni con el lector de pantalla), lo cierra con Esc y, al cerrar, devuelve el foco al botón que lo abrió.",
+      "Nombre: el título (title), unido con aria-labelledby. La descripción se lee después, unida con aria-describedby.",
+      "Al abrir, el foco va a Cerrar, el primer botón. Es seguro: no hace nada que no se pueda deshacer.",
+      "El título es un h2: el diálogo está encima de la pantalla, fuera de su orden de encabezados.",
+      "Pulsar fuera del diálogo no lo cierra: solo Esc y Cerrar, para que un clic sin querer no borre lo escrito.",
+      "Contraste: sus colores pasan en docs/contraste.md. El título y el contenido, 17,74:1, y la descripción, 7,55:1 (mínimo 4,5:1). Lo que oscurece la pantalla de detrás no necesita contraste.",
+      "Storybook: la historia Teclado da PASS (Enter abre el diálogo, el foco entra en Cerrar, Tab y Mayúsculas + Tab recorren los botones con el anillo doble, y al cerrar el foco vuelve al botón que lo abrió). Esc no se puede pulsar desde la prueba, porque el navegador solo hace caso a una pulsación de verdad: se ha comprobado aparte. El panel Accessibility da 0 fallos en sus 4 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su título, su descripción, su contenido (children) y los botones del pie (footer), hechos con componentes del design system.",
+      "Cuándo se abre y qué pasa al cerrarlo."
+    ],
+    "mustEscalateToDS": [
+      "Otro ancho, o un diálogo que ocupe toda la pantalla en el móvil.",
+      "Cambiar sus colores, su radio, su sombra, su relleno, su tipografía o lo que oscurece la pantalla de detrás.",
+      "Que se cierre al pulsar fuera, o un diálogo sin botón Cerrar."
+    ]
+  },
+  "composedOf": ["Button"],
+  "guidelines": {
+    "do": [
+      "Ábrelo solo cuando la persona lo pide, con un botón.",
+      "En el pie, la acción principal va la última, a la derecha, y Cancelar antes."
+    ],
+    "dont": [
+      "No abras un diálogo encima de otro.",
+      "No pongas «Sí» y «No» en los botones: di qué hace cada uno."
+    ],
+    "combinations": [
+      {
+        "component": "Button",
+        "guidance": "En el pie: Cancelar en secondary y la acción en primary, o en error si borra algo o no tiene vuelta atrás."
+      },
+      {
+        "component": "Textarea",
+        "guidance": "Dentro, para escribir una nota sin salir de la pantalla."
+      },
+      {
+        "component": "Toast",
+        "guidance": "Después de cerrar el diálogo, para contar que se ha hecho: «Cita borrada»."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "title",
+      "rules": [
+        "Di qué se va a hacer. Si hay que confirmar, como una pregunta.",
+        "Corto: una línea."
+      ],
+      "do": ["¿Borrar la cita?", "Añadir una nota"],
+      "dont": ["Atención", "¿Estás seguro?"]
+    },
+    {
+      "part": "description",
+      "rules": [
+        "Cuenta qué pasará, en una o dos frases.",
+        "Si no tiene vuelta atrás, dilo."
+      ],
+      "do": ["La cita con la doctora Ruiz del 12 de enero desaparecerá de tu calendario."],
+      "dont": ["Esta acción es irreversible."]
+    }
+  ]
+}

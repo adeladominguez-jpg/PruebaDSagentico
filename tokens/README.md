@@ -18,9 +18,9 @@ component.button.background.brand
 
 | Nivel | Dónde vive en `tokens.json` | Qué es | Su valor |
 | --- | --- | --- | --- |
-| **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind (las escalas de `gray`, `blue`, `red`, `orange` y `green`, y `white`), más la escala de la marca, `brand`. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
+| **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind (las escalas de `gray`, `blue`, `red`, `orange` y `green`, `white`, y el negro con transparencia, `black-alpha`), más la escala de la marca, `brand`. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
 | **semantic** | Dentro del grupo `semantic` | Para qué sirve el valor: el fondo de marca, el texto de peligro, el espacio medio… Es lo que cambiará entre el modo claro y el oscuro. | **Siempre** un alias a un primitivo. |
-| **component** | Dentro del grupo `component`, con un grupo por componente: `button`, `input`, `card` y `badge` | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
+| **component** | Dentro del grupo `component`, con un grupo por componente: `button`, `input`, `textarea`, `card`, `badge`, `dialog` y `toast` | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
 
 Reglas:
 
@@ -44,7 +44,7 @@ Los tokens de color usan esta fórmula:
 | Parte | Qué dice | Valores |
 | --- | --- | --- |
 | `category` | Qué tipo de token es | `color` |
-| `element` | Qué pinta | `background` (fondo), `text` (texto), `icon` (icono) y `border` (borde) |
+| `element` | Qué pinta | `background` (fondo), `text` (texto), `icon` (icono), `border` (borde) y `backdrop` (lo que oscurece la página detrás de un diálogo) |
 | `role` | Qué comunica | `neutral`, `brand`, `info`, `success`, `warning` y `danger`. Además, solo en `border`, `focus`: los dos anillos que marcan el elemento activo con el teclado. El de color va en `$root` y el blanco de fuera, en `inverted`. |
 | `modifier` | Cuánta fuerza tiene | `subtle` (más suave), `strong` (más intenso) e `inverted` (para usar encima del fondo intenso de su rol, o de un fondo oscuro) |
 | `state` | En qué momento se usa | `hover` (con el ratón encima), `pressed` (al pulsar) y `disabled` (desactivado) |
@@ -105,6 +105,7 @@ Los tokens de componente viven en el grupo `component`, en el mismo orden que lo
   | Button | `ghost` | Sin fondo en reposo, texto e icono `brand`, y los fondos `neutral.hover` y `neutral.pressed` |
   | Button | `error` | `danger` |
   | Badge | `secondary`, `info`, `success`, `warning` y `error` | Su rol, con el fondo `subtle`: `neutral` en `secondary` y `danger` en `error` |
+  | Toast | `secondary`, `info`, `success`, `warning` y `error` | `secondary`, el fondo `neutral` con el borde `neutral`; las demás, el fondo `subtle` y el borde de su rol (`danger` en `error`). El texto es `neutral` en todas. |
 
 - **Las demás partes** se nombran `[componente].[propiedad]`, y si cambian con la talla o con la parte del componente, añaden la talla (`sm`, `md`, `lg`) o la parte (`label`, `value`, `message`, `title`, `description`) al final:
   - `component.button.padding-x.md` → `{semantic.space.lg}`
@@ -112,7 +113,7 @@ Los tokens de componente viven en el grupo `component`, en el mismo orden que lo
   - `component.input.font-size.label` → `{semantic.typography.label.font-size}`
   - `component.card.shadow` → `{semantic.elevation.sm}`
   - `component.badge.icon-size.sm` → `{semantic.icon-size.xs}`
-- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `footer-padding-top`, `gap`, `header-gap`, `text-gap`, `footer-gap`, `message-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight`, `shadow` e `icon-size`.
+- **Propiedades que usamos:** `padding`, `padding-x`, `padding-y`, `footer-padding-top`, `region-padding` (la separación entre un aviso y los bordes de la pantalla), `gap`, `header-gap`, `text-gap`, `footer-gap`, `message-gap`, `radius`, `icon-radius`, `border-width`, `focus-offset`, `font-size`, `line-height`, `font-weight`, `shadow` e `icon-size`.
 - **Un token por cada parte que tiene color, espaciado, borde, radio, tipografía, sombra o tamaño de icono,** y por cada variante, talla o estado que cambia algo.
 
 Como en todo el design system, los nombres van en inglés (ADR-001, principio 5), en minúsculas y con guiones entre palabras (`border-width`).
@@ -197,6 +198,7 @@ DTCG es el formato estándar para guardar tokens en un archivo JSON que entiende
 6. **Comprueba que tiene `$type`,** en su grupo o, si el grupo mezcla tipos, en el propio token.
 7. **Si es un color semántico,** comprueba su contraste: AA de WCAG 2.2, como dice el principio 3 del ADR-001. El texto pide 4,5:1; los iconos y los bordes que informan, 3:1.
    - **Si es un fondo,** añádelo a su grupo en [`contrast-pairs.json`](contrast-pairs.json): `light` si lleva texto normal y `strong` si lleva texto `inverted`. Un texto, un icono o un borde nuevo no hace falta añadirlo: entra solo en su regla por su nombre.
+   - **Si tiene transparencia,** como `color.backdrop.neutral`, su contraste no se puede medir, porque depende de lo que tenga debajo. Solo vale para algo que no lleva nada encima ni sirve para reconocer un control, y va en `exempt`, con el motivo.
    - **Ejecuta `npm run contrast`.** Calcula el contraste de todas las parejas y lo escribe en [`docs/contraste.md`](../docs/contraste.md). Si un fondo no está en ningún grupo, se para y lo dice.
    - La página **Fundamentos/Semánticos** de Storybook enseña cada color con su fondo.
 8. **Ejecuta `npm run tokens`** y sube los archivos que cambien en la misma PR que `tokens.json`. Si el token es de un componente y su propiedad es nueva (por ejemplo, `icon-size`), el script avisa de que no sabe qué clase darle: hay que añadir la regla en `scripts/build-tokens.mjs`.
@@ -226,4 +228,4 @@ Revisando `tokens.json`:
 
 - **Las descripciones de los primitivos.** Hoy la descripción está en cada grupo y no en cada token. Se completará cuando se toquen los primitivos.
 - **El modo oscuro.** Los colores semánticos solo tienen el valor del modo claro. El principio 4 del ADR-001 pide uno para cada modo, y antes de añadirlo hay que decidir cómo se escriben los dos en `tokens.json`.
-- **La altura de los componentes y el tamaño de los iconos.** No hay semánticos para ellos, así que los componentes todavía no tienen tokens de altura ni de tamaño de icono.
+- **La altura y el ancho de los componentes.** No hay semánticos para ellos, así que los componentes todavía no tienen tokens de altura ni de ancho: usan la escala de Tailwind, como permite el principio 1 del ADR-001.

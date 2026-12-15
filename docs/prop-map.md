@@ -22,7 +22,14 @@ Qué nombre lleva cada prop y cada valor de `variant` en todos los componentes d
 | `onSubmit` | `onSend`, `handleSubmit`, `onFormSubmit`, `submitHandler` | Qué pasa al enviar un formulario. Va en el formulario, no en el botón: el botón que envía lleva `type="submit"`. Un componente que envía algo, como la caja del chat, también usa `onSubmit`, no `onSend`. Ningún componente lo tiene todavía. |
 | `onChange` | `onValueChange`, `onChangeText`, `handleChange`, `onUpdate`, `onInputChange` | Qué pasa cada vez que cambia el valor. Es el evento de HTML: recibe lo mismo que en HTML, y lo escrito está en `event.target.value`. |
 | `label` | `name`, `title`, `text`, `caption`, `fieldLabel`, o un `placeholder` en su lugar | Etiqueta visible de un campo, que también es su nombre para el lector de pantalla. No se llama `name` ni `title` porque son atributos de HTML con otro sentido. En Button y Badge el texto va en `children`, no en `label`. |
-| `children` | `text`, `content`, `body`, `value`, `label` (en Button y Badge) | Lo que va dentro del componente, entre sus etiquetas: el texto de Button y Badge, o el contenido libre de Card. |
+| `hideLabel` | `labelHidden`, `isLabelHidden`, `srOnlyLabel`, `visuallyHiddenLabel`, `showLabel` (al revés) | Sí o no: la etiqueta de un campo no se ve, pero el lector de pantalla la sigue diciendo. En Input y Textarea. |
+| `hint` | `helperText`, `helpText`, `description`, `caption`, `note`, `message` | Texto de ayuda debajo de un campo, como en Input y Textarea. Si el campo es `invalid`, se ve `errorMessage` en su lugar. No se llama `description` porque ese es el texto de debajo de un título. |
+| `title` | `heading`, `header`, `headline`, `caption`, `label` | Título visible de un componente, como Card y Dialog. Es un atributo de HTML con otro sentido (el texto que sale al dejar el ratón encima), y el componente lo quita: ver la sección 3. |
+| `description` | `subtitle`, `subheading`, `body`, `text`, `caption`, `hint` | Texto corto debajo del `title`, en Card y Dialog. En Dialog, el lector de pantalla lo dice al abrirlo. |
+| `footer` | `actions`, `buttons`, `bottom`, `footerContent` | Lo que va abajo del componente, casi siempre botones, en Card y Dialog. |
+| `open` | `isOpen`, `opened`, `visible`, `isVisible`, `show` | Sí o no: el componente se ve, como Dialog y Toast. Es el atributo de HTML de `<dialog>`, por eso no lleva `is`. Lo controla la pantalla y va con `onClose`. |
+| `onClose` | `onDismiss`, `onOpenChange`, `onHide`, `onRequestClose`, `handleClose` | Qué pasa cuando la persona cierra el componente, con Esc o con el botón Cerrar. Es el evento `close` de `<dialog>`. La pantalla pone `open` en `false`. |
+| `children` | `text`, `content`, `body`, `value`, `message`, `label` (en Button y Badge) | Lo que va dentro del componente, entre sus etiquetas: el texto de Button, Badge y Toast, o el contenido libre de Card y Dialog. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `prefixIcon`, `iconBefore`, `icon` | Icono delante del texto. Se pasa el icono de Tabler sin `< />`: `iconStart={IconPlus}`. Se dice *start* y no *left* porque, en los idiomas que se leen de derecha a izquierda, el inicio está a la derecha. Aunque el componente solo tenga un icono, se llama `iconStart` y no `icon`, para que el nombre sea el mismo en todos. Un botón con solo icono también usa `iconStart`, con su `aria-label`. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight`, `suffixIcon`, `iconAfter`, `trailingIcon` | Icono detrás del texto, como la flecha de «Siguiente». Sigue las mismas reglas que `iconStart`, y un componente puede tener los dos a la vez. |
 
@@ -34,8 +41,11 @@ Qué nombre lleva cada prop y cada valor de `variant` en todos los componentes d
 | `secondary` | `outline`, `outlined`, `bordered`, `neutral` | Las demás acciones. Usa los tokens del rol `neutral`: fondo `neutral`, con `neutral.hover` y `neutral.pressed`, borde `neutral.strong` y texto e icono `neutral`. Card y Badge la llamaban `outlined` y `neutral`: tienen el mismo aspecto, fondo claro y tokens de `neutral`. |
 | `ghost` | `text`, `link`, `tertiary`, `plain`, `subtle`, `transparent` | Acciones de menos peso, sin fondo ni borde. Usa el rol `brand` para el texto y el icono, y el rol `neutral` para el fondo, que solo sale al pasar el ratón (`neutral.hover`) y al pulsar (`neutral.pressed`). |
 | `error` | `danger`, `destructive`, `negative`, `critical` | Lo que borra, no tiene vuelta atrás o avisa de un problema. Usa los tokens del rol `danger`, porque `tokens/tokens.json` no tiene un rol `error`. Button y Badge la llamaban `danger`. |
+| `info` | `information`, `informative`, `notice`, `note`, `help` | Información útil que no pide hacer nada. Usa los tokens del rol `info`. En Badge y Toast. |
+| `success` | `positive`, `ok`, `done`, `valid`, `complete`, `confirmation` | Algo ha ido bien. Usa los tokens del rol `success`. En Badge y Toast. |
+| `warning` | `warn`, `caution`, `attention`, `alert`, `pending` | Algo pide atención antes de que sea un problema. Usa los tokens del rol `warning`. En Badge y Toast. No se llama `alert` porque ese es el rol de ARIA que hace que el lector de pantalla lo diga en cuanto sale. |
 
-Badge (`info`, `success` y `warning`) y Card (`elevated`) usan además otros valores, que no son sinónimos de ninguno de los cuatro. El ADR-002 los conserva mientras se decide su nombre.
+Card usa además `elevated`, que no es sinónimo de ninguno de estos valores. El ADR-002 lo conserva mientras se decide su nombre.
 
 ## 3. Excepciones
 
@@ -47,12 +57,12 @@ Si un componente pasa un atributo de HTML a su elemento, lo deja con el nombre q
 | --- | --- |
 | `type` | En Button, si envía un formulario (`button`, `submit` o `reset`); en Input, qué se escribe (`text`, `email`, `search`…). Por eso el estilo se llama `variant`. |
 | `name` | Nombre del dato al enviar un formulario. Por eso la etiqueta se llama `label`. |
-| `title` | Texto que sale al dejar el ratón encima. En Card es otra cosa (ver más abajo). |
+| `title` | Texto que sale al dejar el ratón encima. En Card y Dialog es otra cosa (ver más abajo). |
 | `id` | Identificador único del elemento. |
 | `className` | Clases para colocar el componente, solo las de colocación del principio 2 del ADR-001. Se escribe como en React, no `class`. |
 | `disabled` | No se puede usar. También está en el Vocabulario. |
 | `value`, `defaultValue`, `placeholder` | Lo escrito, lo escrito al empezar y el ejemplo que se ve con el campo vacío. |
-| `required`, `readOnly`, `autoComplete`, `inputMode`, `min`, `max`, `step`, `maxLength`, `pattern` | Reglas de un campo y el teclado que abre el móvil. |
+| `required`, `readOnly`, `autoComplete`, `inputMode`, `min`, `max`, `step`, `maxLength`, `pattern`, `rows` | Reglas de un campo, el teclado que abre el móvil y las líneas que se ven de un Textarea. |
 | `href`, `target`, `rel` | Adónde lleva un enlace y cómo se abre. |
 | `src`, `alt` | Una imagen y su texto alternativo. Card los usa dentro de su prop `image`. |
 | `htmlFor`, `tabIndex`, `autoFocus`, `form` | Unir una etiqueta con su campo, cambiar el orden del foco, poner el foco al abrir y unir un campo con su formulario. |
@@ -61,12 +71,12 @@ Si un componente pasa un atributo de HTML a su elemento, lo deja con el nombre q
 
 ### Props propios con nombre de HTML
 
-Hoy hay dos casos en los que un prop del design system usa el nombre de un atributo de HTML con otro sentido, porque es el nombre que un agente usaría. En los dos, el componente quita el atributo de HTML para que no choquen.
+Hay dos casos en los que un prop del design system usa el nombre de un atributo de HTML con otro sentido, porque es el nombre que un agente usaría. En los dos, el componente quita el atributo de HTML para que no choquen.
 
 | Prop | En HTML | En el componente |
 | --- | --- | --- |
 | `size` en Input | Ancho del campo en letras, como `size={20}`. | Tamaño del design system: `sm`, `md` o `lg`, como en los demás componentes. |
-| `title` en Card | Texto que sale al dejar el ratón encima. | Título visible de la tarjeta. |
+| `title`, en todos los componentes con título visible, como Card y Dialog | Texto que sale al dejar el ratón encima. | Título visible del componente. |
 
 ### Iconos que se pueden quitar, en Figma
 
