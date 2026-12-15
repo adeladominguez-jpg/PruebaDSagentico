@@ -7,7 +7,7 @@ Un ADR («registro de decisión de arquitectura») apunta una decisión importan
 
 ## Estado
 
-**Propuesto** el 15 de diciembre de 2026.
+**Aceptado** el 15 de diciembre de 2026, el mismo día en que se propuso. Lo aceptó Adela.
 
 No cambia el ADR-001 ni el ADR-002: dice qué sitio manda cuando dos sitios no dicen lo mismo.
 
