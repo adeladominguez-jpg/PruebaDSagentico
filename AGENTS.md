@@ -23,12 +23,12 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`src/stories/`](src/stories/): las páginas de fundamentos y de estado de Storybook.
 - [`docs/audit.md`](docs/audit.md): la auditoría del design system antes de tener reglas.
 - [`docs/adr/`](docs/adr/): las decisiones, una por archivo.
+- [`.claude/skills/`](.claude/skills/): las skills, que explican paso a paso una tarea, como pasar los tokens a Figma.
 
 ## Tecnología
 
 - **React con TypeScript**, sobre **Vite**.
-- **Tailwind** para los estilos.
-- **Tabler Icons** para los iconos.
+- **Tailwind** para los estilos y **Tabler Icons** para los iconos.
 - **Storybook** para ver cada componente y probar su teclado y su accesibilidad.
 - **Vitest** con Testing Library para los tests de lógica de cada componente.
 - **Ninguna librería de componentes.** Los componentes los creamos desde cero. No instales librerías como MUI, Chakra, shadcn/ui, Radix o similares.
