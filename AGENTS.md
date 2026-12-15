@@ -6,13 +6,23 @@ Lee este manual antes de empezar cualquier tarea en este repositorio.
 
 PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamentos y los componentes con los que se construyen todas las pantallas de Faro. Qué es Faro y para quién es, en el [README](README.md).
 
-Dónde está cada cosa:
+## Dónde está cada cosa
 
-- **Tokens:** en [`tokens/tokens.json`](tokens/tokens.json). Cómo se construyen y cómo se usan, en [`tokens/README.md`](tokens/README.md).
-- **Componentes:** en [`src/components/`](src/components/). Cuáles hay, su estado y cómo se importan, en [`docs/componentes.md`](docs/componentes.md).
-- **Contratos:** uno por componente, en [`contracts/`](contracts/). Dicen cómo se usa cada componente y se leen antes de usarlo o cambiarlo. Qué lleva un contrato, en [`contracts/contract.schema.json`](contracts/contract.schema.json).
-- **Nombres de props y variantes:** en [`docs/prop-map.md`](docs/prop-map.md).
-- **Reglas de accesibilidad:** en [`docs/accesibilidad.md`](docs/accesibilidad.md).
+- [`tokens/tokens.json`](tokens/tokens.json): los tokens.
+- [`tokens/README.md`](tokens/README.md): cómo se construye y cómo se usa un token.
+- [`src/components/`](src/components/): los componentes, con sus historias de Storybook y sus tests.
+- [`docs/componentes.md`](docs/componentes.md): qué componentes hay, su estado y cómo se importan.
+- [`contracts/`](contracts/): el contrato de cada componente, que dice cómo se usa.
+- [`contracts/contract.schema.json`](contracts/contract.schema.json): qué lleva un contrato.
+- [`docs/prop-map.md`](docs/prop-map.md): los nombres de props y variantes.
+- [`docs/accesibilidad.md`](docs/accesibilidad.md): las reglas de accesibilidad y su checklist.
+- [`docs/contraste.md`](docs/contraste.md): el contraste de cada pareja de colores. Lo escribe `npm run contrast`.
+- [`docs/tokens.md`](docs/tokens.md): cada token con su clase. Lo escribe `npm run tokens`.
+- [`src/styles/`](src/styles/): los archivos que salen de los tokens. No se editan a mano.
+- [`src/screens/`](src/screens/): las pantallas.
+- [`src/stories/`](src/stories/): las páginas de fundamentos y de estado de Storybook.
+- [`docs/audit.md`](docs/audit.md): la auditoría del design system antes de tener reglas.
+- [`docs/adr/`](docs/adr/): las decisiones, una por archivo.
 
 ## Tecnología
 
@@ -22,7 +32,19 @@ Dónde está cada cosa:
 - **Storybook** para ver cada componente y probar su teclado y su accesibilidad.
 - **Vitest** con Testing Library para los tests de lógica de cada componente.
 - **Ninguna librería de componentes.** Los componentes los creamos desde cero. No instales librerías como MUI, Chakra, shadcn/ui, Radix o similares.
-- **Comandos:** en los `scripts` de [`package.json`](package.json), como `npm test` para los tests o `npm run tokens` para generar los archivos que salen de los tokens.
+
+## Comandos
+
+- `npm run dev`: abre la app para probarla en el navegador.
+- `npm run storybook`: abre Storybook.
+- `npm run abrir-storybook`: cambia a `main`, trae lo último y abre Storybook.
+- `npm run tokens`: genera los archivos que salen de los tokens.
+- `npm run tokens -- --check`: comprueba, sin escribir nada, que esos archivos están al día.
+- `npm run contrast`: mide el contraste de los colores.
+- `npm test`: pasa los tests de lógica.
+- `npm run lint`: busca errores en el código.
+- `npm run build`: revisa los tipos y construye la app.
+- `npm run build-storybook`: construye Storybook para publicarlo.
 
 ## Cómo trabajamos
 
@@ -31,6 +53,58 @@ Dónde está cada cosa:
 - **Sin jerga:** explica los cambios de forma que los entienda alguien que no programa. Cuenta qué has cambiado, por qué y cómo comprobarlo.
 - **`package.json` y `package-lock.json` van juntos:** si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
 
+## Permisos
+
+- **Claude decide, y lo hace solo:** crear la rama y abrir la PR; escribir código, tests, historias y documentación con los tokens, componentes y nombres que ya existen; y ejecutar los comandos.
+- **Una persona decide; Claude lo propone y espera a que se apruebe:** un token nuevo, un cambio de contrato (también uno nuevo), un nombre nuevo en `docs/prop-map.md` (lo pide el ADR-002), un ADR nuevo y fusionar a `main`.
+
+## Antes de escribir código
+
+1. **Lee el contrato** de cada componente que vas a usar o cambiar.
+2. **Usa los nombres de `docs/prop-map.md`.** Si falta uno, no lo inventes: propónlo.
+3. **Pasa el checklist de `docs/accesibilidad.md`** con lo que vas a hacer.
+4. **Antes de crear un componente nuevo, busca uno parecido:**
+   - si hace la misma función, se añade una variante o un prop al que existe;
+   - si hace otra función, aunque se parezca, se crea uno nuevo: un acordeón no es un desplegable.
+
+## Reglas críticas
+
+1. **Sin valores escritos a mano.** Colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token (ADR-001, principio 1). *Se comprueba* buscando en `src/components/` y `src/screens/`: ni hexadecimales, ni valores entre corchetes, ni colores de la paleta de Tailwind, ni iconos con `size={número}`.
+2. **Solo nombres del prop map** (ADR-002). *Se comprueba* buscando en `src/` y `contracts/` los nombres de su columna Prohibido: no sale ninguno.
+3. **Cada componente, con su contrato.** *Se comprueba* con `contracts/contract.schema.json`: el contrato lo cumple y sus tokens existen en `tokens/tokens.json`.
+4. **Accesibilidad según `docs/accesibilidad.md`.** *Se comprueba* con `npm run contrast` (0 parejas que fallan) y, en Storybook, con la historia **Teclado** (PASS) y el panel **Accessibility** (0 fallos).
+
+## Reglas de uso
+
+Las que un script no puede comprobar del todo están en `guidelines` y `content` de cada contrato, y en [Reglas de uso de `tokens/README.md`](tokens/README.md#6-reglas-de-uso).
+
+## Antes de terminar
+
+Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes de darlo por terminado:
+
+- [ ] Usa solo componentes del design system: nada copiado ni hecho a mano.
+- [ ] Usa solo tokens y nombres de `docs/prop-map.md`.
+- [ ] Cumple las cuatro reglas de `docs/accesibilidad.md`.
+- [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+
+## Errores típicos
+
+Salen de la auditoría ([`docs/audit.md`](docs/audit.md)). Casi todos siguen a la vista en `src/screens/antes.tsx`, la pantalla hecha sin reglas.
+
+1. **Copiar un componente en vez de usarlo,** como la cabecera de la pantalla, que copia la de Card. Si no encaja, propón una variante o un prop.
+2. **Copiar los colores de otro componente,** como la burbuja del chat con los de Button `primary`: si cambian, la copia no se entera.
+3. **Escribir valores a mano,** como `bg-teal-700`, `max-w-[85%]` o un icono con `size={22}`. Usa la clase de su token.
+4. **Usar un color para otra cosa,** como un fondo para un texto (`text-teal-100`). Cada token pinta lo que dice su nombre.
+5. **Varios tonos para una idea,** como tres rojos para «error». Una idea, un token.
+6. **Marcar el foco a tu manera.** Hay un solo foco: el anillo doble de los tokens `border.focus`.
+7. **Hacer a mano el texto de ayuda o de error de un campo,** como el aviso del 112. Usa `hint` o `errorMessage`.
+8. **Nombrar un componente en español o distinto de su archivo,** como `Asistente`. Va en inglés y como su archivo: `Button` en `Button.tsx`.
+
+## Mantenimiento
+
+- **Cuando crees o cambies algo, actualiza en la misma PR su propio archivo:** el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- **En AGENTS.md solo se añade** una línea en Dónde está cada cosa si hay un archivo nuevo, y una fila en Decisiones si hay un ADR nuevo. **Nunca se copia aquí lo que ya está en otro archivo.**
+
 ## Decisiones
 
 Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por archivo. Cada una se escribe como un ADR («registro de decisión de arquitectura»).
@@ -38,8 +112,6 @@ Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por arch
 - **Léelas antes de proponer cualquier cambio** que afecte al alcance o a los principios del design system.
 - **Nunca se contradicen sin escribir un ADR nuevo.** Si una tarea choca con un ADR, no la hagas por tu cuenta: avisa del choque y propón un ADR nuevo.
 - **Cada ADR nuevo se apunta en la tabla de abajo en la misma PR** en la que se crea.
-
-ADR del design system:
 
 | ADR | Qué decide | Estado |
 | --- | --- | --- |

@@ -224,5 +224,55 @@
       "Cambiar sus colores, su radio, su tipografía, el tamaño de su icono o su anillo de foco.",
       "Un botón que sea un enlace o que muestre que está cargando."
     ]
-  }
+  },
+  "guidelines": {
+    "do": [
+      "Un solo primary por grupo de acciones: es la acción principal. Las demás van en secondary o, si pesan menos, en ghost.",
+      "error solo para las acciones que borran algo o no tienen vuelta atrás, como «Borrar cita».",
+      "Dentro de un formulario, el botón que lo envía lleva type=\"submit\": por defecto es type=\"button\" y no lo envía."
+    ],
+    "dont": [
+      "No uses error para que un botón destaque ni para acciones que se pueden deshacer, como Cancelar o Cerrar.",
+      "No copies sus colores en otra pieza, como una burbuja de chat: si cambia el color de la marca, la copia no se entera.",
+      "No uses un botón con solo icono si el icono no se entiende sin texto."
+    ],
+    "combinations": [
+      {
+        "component": "Card",
+        "guidance": "En el pie (footer), las acciones de esa tarjeta: una primary como mucho y las demás secondary o ghost."
+      },
+      {
+        "component": "Dialog",
+        "guidance": "En el pie: Cancelar en secondary y la acción en primary, o en error si borra algo o no tiene vuelta atrás."
+      },
+      {
+        "component": "Input",
+        "guidance": "Debajo de los campos de un formulario, el que lo envía, en primary y con type=\"submit\"."
+      },
+      {
+        "component": "Toast",
+        "guidance": "Después de pulsarlo, un Toast cuenta qué ha pasado: «Cita guardada»."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "Di qué hace, con un verbo y, si hace falta, sobre qué: «Guardar cita».",
+        "Corto: de una a tres palabras, sin punto final.",
+        "Si solo lleva icono, su aria-label sigue las mismas reglas: «Cerrar», no «X»."
+      ],
+      "do": [
+        "Guardar cita",
+        "Borrar medicamento",
+        "Añadir nota"
+      ],
+      "dont": [
+        "Aceptar",
+        "Sí",
+        "Haz clic aquí"
+      ]
+    }
+  ]
 }

@@ -189,5 +189,56 @@
       "Cambiar sus colores, su radio, su sombra, su relleno, su tipografía o el tamaño de su icono.",
       "Una tarjeta que se pueda pulsar entera."
     ]
-  }
+  },
+  "guidelines": {
+    "do": [
+      "Una tarjeta por cada cosa: un medicamento, una cita o un análisis.",
+      "En una misma lista, todas las tarjetas con la misma variant."
+    ],
+    "dont": [
+      "No copies su cabecera (icono, título y descripción) en una pantalla: usa la Card y, si no encaja, pide una variante o un prop.",
+      "No pongas una tarjeta dentro de otra."
+    ],
+    "combinations": [
+      {
+        "component": "Button",
+        "guidance": "En el pie (footer), las acciones de la tarjeta: una primary como mucho y las demás secondary o ghost."
+      },
+      {
+        "component": "Badge",
+        "guidance": "Dentro, para decir el estado de lo que describe, como «Caducado»."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "title",
+      "rules": [
+        "Nombra la cosa de la que trata: el medicamento, la cita o el análisis.",
+        "Corto: una línea, sin punto final."
+      ],
+      "do": [
+        "Análisis de sangre",
+        "Ibuprofeno 600 mg"
+      ],
+      "dont": [
+        "Información",
+        "Tarjeta 1"
+      ]
+    },
+    {
+      "part": "description",
+      "rules": [
+        "El dato que más importa, en una frase corta.",
+        "No repite el título."
+      ],
+      "do": [
+        "Cada 8 horas, con comida",
+        "12 de enero a las 10:30, con la doctora Ruiz"
+      ],
+      "dont": [
+        "Aquí puedes ver la información de tu medicamento."
+      ]
+    }
+  ]
 }
