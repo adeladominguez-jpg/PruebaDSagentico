@@ -7,8 +7,8 @@ import {
   IconX,
 } from '@tabler/icons-react'
 import { expect, fn, userEvent } from 'storybook/test'
+import { Button } from '@/components'
 import { recorrerConTab } from '../stories/teclado'
-import { Button } from './Button'
 
 // Iconos que se pueden elegir desde el panel de controles.
 const icons = {

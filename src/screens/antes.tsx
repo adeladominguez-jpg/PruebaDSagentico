@@ -5,10 +5,7 @@ import {
   IconSend,
 } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
-import { Badge } from '../components/Badge'
-import { Button } from '../components/Button'
-import { Card } from '../components/Card'
-import { Input } from '../components/Input'
+import { Badge, Button, Card, Input } from '@/components'
 
 // Pantalla del asistente de Faro: la persona cuenta cómo se siente y el
 // asistente le responde. Las respuestas son de ejemplo: todavía no hay un

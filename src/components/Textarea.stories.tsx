@@ -1,7 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
+import { Textarea } from '@/components'
 import { recorrerConTab } from '../stories/teclado'
-import { Textarea } from './Textarea'
 
 // Limita el ancho del área de texto. Lleva su tipo (Decorator) para que
 // TypeScript entienda bien los props de Textarea, que tiene dos formas: con

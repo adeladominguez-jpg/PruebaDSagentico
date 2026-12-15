@@ -1,6 +1,6 @@
 import { IconX } from '@tabler/icons-react'
 import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 export type DialogProps = Omit<ComponentProps<'dialog'>, 'open' | 'onClose' | 'title' | 'children'> & {
   /**

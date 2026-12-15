@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from '../components/Dialog'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana que se abre encima de la pantalla para confirmar algo importante o hacer una tarea corta sin salir de donde se está, como borrar una cita o añadir una nota. Mientras está abierta, la pantalla de detrás se oscurece y no se puede usar.",
   "neverUseFor": [
     "Contar que algo ha ido bien o mal sin pedir nada, como «Cita guardada»: usa Toast.",

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card } from '../components/Card'",
+  "import": "import { Card } from '@/components'",
   "purpose": "Bloque que agrupa la información de una sola cosa, como un medicamento o una cita: imagen, icono, título, descripción, contenido libre y acciones en el pie.",
   "neverUseFor": [
     "Hacer que toda la tarjeta se pulse: Card no es un botón ni un enlace. Pon las acciones como Button en el pie.",

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Input",
   "file": "src/components/Input.tsx",
-  "import": "import { Input } from '../components/Input'",
+  "import": "import { Input } from '@/components'",
   "purpose": "Campo de una línea para escribir un dato, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
   "neverUseFor": [
     "Textos largos de varias líneas, como las notas de una consulta: usa Textarea.",

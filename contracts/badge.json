@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Badge",
   "file": "src/components/Badge.tsx",
-  "import": "import { Badge } from '../components/Badge'",
+  "import": "import { Badge } from '@/components'",
   "purpose": "Etiqueta corta, de una o dos palabras, que dice el estado o el tipo de algo, como «Al día» o «Caducado».",
   "neverUseFor": [
     "Algo que se pulsa: usa Button.",

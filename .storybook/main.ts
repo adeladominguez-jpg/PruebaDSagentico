@@ -1,4 +1,6 @@
 import type { StorybookConfig } from '@storybook/react-vite'
+import { mergeConfig } from 'vite'
+import { alias } from '../vite.config.ts'
 
 const config: StorybookConfig = {
   // Storybook busca historias en todos los archivos .stories.tsx y .mdx de src/.
@@ -10,6 +12,10 @@ const config: StorybookConfig = {
     '@storybook/addon-a11y',
   ],
   framework: '@storybook/react-vite',
+  // Alias «@/components», el mismo de la app. Storybook ya lee vite.config.ts,
+  // pero así queda escrito también aquí y sigue funcionando aunque deje de
+  // leerlo. El valor sale de vite.config.ts, para que esté en un solo sitio.
+  viteFinal: (configuracion) => mergeConfig(configuracion, { resolve: { alias } }),
   typescript: {
     // La tabla de opciones de la página de documentación se saca de los tipos
     // de TypeScript. Hace falta para Button: sus opciones cambian según lleve

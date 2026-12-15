@@ -35,10 +35,10 @@
       "examples": ["src/components/Button.tsx"]
     },
     "import": {
-      "description": "Línea que hay que escribir para usarlo en una pantalla de src/screens/.",
+      "description": "Línea que hay que escribir para usarlo en cualquier archivo del proyecto: siempre desde el índice src/components/index.ts, con el alias @/components.",
       "type": "string",
-      "pattern": "^import \\{ [A-Z][A-Za-z0-9]* \\} from '\\.\\./components/[A-Z][A-Za-z0-9]*'$",
-      "examples": ["import { Button } from '../components/Button'"]
+      "pattern": "^import \\{ [A-Z][A-Za-z0-9]* \\} from '@/components'$",
+      "examples": ["import { Button } from '@/components'"]
     },
     "purpose": {
       "description": "Para qué sirve, en una o dos frases.",
