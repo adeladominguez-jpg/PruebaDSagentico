@@ -1,18 +1,17 @@
 # Estado de los componentes
 
-Una fila por componente de `src/components/`. Es la lista de componentes del design system, como dice el ADR-003 (`docs/adr/003-componentes.md`): un componente nuevo suma su fila en la misma PR en la que se crea.
+Una fila por componente de `src/components/`.
 
-| Componente | Sustituye a | Storybook | Solo tokens | Accesibilidad | Contrato |
-| --- | --- | :---: | :---: | :---: | :---: |
-| Badge | — | ✅ | ✅ | ✅ | ✅ |
-| Button | `<button>` | ✅ | ✅ | ✅ | ✅ |
-| Card | — | ✅ | ✅ | ✅ | ✅ |
-| Dialog | `<dialog>` | ✅ | ✅ | ✅ | ✅ |
-| Input | `<input>` | ✅ | ✅ | ✅ | ✅ |
-| Textarea | `<textarea>` | ✅ | ✅ | ✅ | ✅ |
-| Toast | — | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
+| --- | :---: | :---: | :---: | :---: |
+| Badge | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ |
+| Dialog | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ |
+| Textarea | ✅ | ✅ | ✅ | ✅ |
+| Toast | ✅ | ✅ | ✅ | ✅ |
 
-- **Sustituye a:** el elemento HTML que hace el componente. Las pantallas no lo escriben a mano: usan el componente, como pide el principio 2 del ADR-001, con el cambio del ADR-003. «—» quiere decir que el componente no sustituye ningún elemento.
 - **Storybook:** ✅ si el componente tiene historia en Storybook.
 - **Solo tokens:** ✅ si todos sus colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token, como pide el principio 1 del ADR-001 (`docs/adr/001-alcance.md`). Lo comprueba una búsqueda en el código.
 - **Accesibilidad:** ✅ si el componente pasa las cuatro reglas de `docs/accesibilidad.md`, como pide el principio 3 del ADR-001. Así se comprueba cada una:
