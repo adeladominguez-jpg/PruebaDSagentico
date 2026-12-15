@@ -17,7 +17,13 @@ Es la primera decisión del design system. Las siguientes la tendrán como punto
 - la lista cerrada de valores de `variant` y `size` pasa a ser la de `docs/prop-map.md`;
 - la lista de grupos de tokens semánticos suma `icon-size`.
 
-El texto de abajo se deja como se aceptó. Para el principio 5, manda el ADR-002.
+**Cambiado en parte por el [ADR-003](003-componentes.md)** el 15 de diciembre de 2026. Ese ADR hace que el alcance y los principios valgan para todos los componentes, los de hoy y los que vengan:
+
+- la lista «Entra en la primera versión» no es cerrada: un componente nuevo entra cuando una pantalla lo necesita;
+- el principio 2 prohíbe en las pantallas todos los elementos de la columna «Sustituye a» de `docs/componentes.md`, no solo `<button>` e `<input>`;
+- el principio 5 pide un grupo de tokens de componente por cada componente de `src/components/`, no solo `button`, `input`, `card` y `badge`.
+
+El texto de abajo se deja como se aceptó. Para el alcance y el principio 2, manda el ADR-003. Para el principio 5, mandan el ADR-002 y el ADR-003.
 
 ## Contexto
 
@@ -35,6 +41,8 @@ La foto del design system antes de esta decisión está guardada en la rama `ant
 ## Decisión
 
 ### Alcance
+
+> **Cambiado por el [ADR-003](003-componentes.md).** La lista «Entra en la primera versión» dice lo que tenía que tener la primera versión, no los únicos componentes que puede haber. Lo de abajo es el texto original.
 
 **Qué es el design system:** el conjunto de valores con nombre propio (los *tokens*), componentes y reglas con que se construyen todas las pantallas web de Faro.
 
@@ -72,6 +80,9 @@ Los componentes y las pantallas no escriben colores, radios, sombras, tamaños d
 - no hay tamaños de icono escritos como número, como `size={22}`.
 
 **2. Las pantallas solo colocan componentes.**
+
+> **Cambiado por el [ADR-003](003-componentes.md).** Las pantallas no usan ningún elemento HTML de la columna «Sustituye a» de `docs/componentes.md`, no solo `<button>` e `<input>`. Lo de abajo es el texto original.
+
 Una pantalla decide dónde va cada componente, pero no le da estilo. Si a una pantalla le falta una pieza, no se copia a mano: se crea el componente en `src/components/`, con su historia en Storybook.
 *Cómo se comprueba, revisando el código:* en `src/screens/`:
 - solo hay clases de esta lista cerrada de colocación, también con prefijos de ancho de pantalla como `sm:` o `md:`:
@@ -112,7 +123,7 @@ Cada token de color con significado (fondo, texto, borde…) tiene un valor para
 
 **5. Un nombre por idea, en inglés.**
 
-> **Cambiado por el [ADR-002](002-api.md).** Los nombres de props y los valores de `variant` siguen `docs/prop-map.md` (`error`, no `danger`), y los grupos semánticos suman `icon-size`. Lo de abajo es el texto original.
+> **Cambiado por el [ADR-002](002-api.md).** Los nombres de props y los valores de `variant` siguen `docs/prop-map.md` (`error`, no `danger`), y los grupos semánticos suman `icon-size`. Con el [ADR-003](003-componentes.md), el grupo `component` tiene uno por cada componente de `src/components/`. Lo de abajo es el texto original.
 
 Los nombres propios del design system (tokens, componentes, opciones y valores de variante) van en inglés, como en las clases. Una misma idea se llama igual en todos los componentes: por ejemplo, `danger` en todos, y no `danger` en uno y `error` en otro.
 *Cómo se comprueba, revisando el código:*

@@ -38,3 +38,4 @@ ADR del design system:
 | --- | --- | --- |
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en el design system y sus cinco principios comprobables. | Aceptado |
 | [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se nombran los props y las variantes según `docs/prop-map.md`, qué atributos de HTML no se renombran y quién decide un nombre nuevo. Además, suma el grupo de tokens `icon-size`, para que el tamaño de los iconos salga de un token. | Aceptado |
+| [ADR-003 · Los principios valen para todos los componentes](docs/adr/003-componentes.md) | Que el alcance y los principios del ADR-001 sirven para todos los componentes, los de hoy y los que vengan. La lista de componentes vive en `docs/componentes.md`, y un componente nuevo no necesita un ADR si cumple los principios. | Aceptado |
