@@ -29,8 +29,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 
 - **React con TypeScript**, sobre **Vite**.
 - **Tailwind** para los estilos y **Tabler Icons** para los iconos.
-- **Storybook** para ver cada componente y probar su teclado y su accesibilidad.
-- **Vitest** con Testing Library para los tests de lógica de cada componente.
+- **Storybook** para ver cada componente y probar su teclado y su accesibilidad, y **Vitest** con Testing Library para los tests de lógica.
 - **Ninguna librería de componentes.** Los componentes los creamos desde cero. No instales librerías como MUI, Chakra, shadcn/ui, Radix o similares.
 
 ## Comandos
@@ -38,8 +37,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - `npm run dev`: abre la app para probarla en el navegador.
 - `npm run storybook`: abre Storybook.
 - `npm run abrir-storybook`: cambia a `main`, trae lo último y abre Storybook.
-- `npm run tokens`: genera los archivos que salen de los tokens.
-- `npm run tokens -- --check`: comprueba, sin escribir nada, que esos archivos están al día.
+- `npm run tokens`: genera los archivos que salen de los tokens. Con `-- --check`, solo comprueba que están al día, sin escribir nada.
 - `npm run contrast`: mide el contraste de los colores.
 - `npm test`: pasa los tests de lógica.
 - `npm run lint`: busca errores en el código.
@@ -73,6 +71,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 2. **Solo nombres del prop map** (ADR-002). *Se comprueba* buscando en `src/` y `contracts/` los nombres de su columna Prohibido: no sale ninguno.
 3. **Cada componente, con su contrato.** *Se comprueba* con `contracts/contract.schema.json`: el contrato lo cumple y sus tokens existen en `tokens/tokens.json`.
 4. **Accesibilidad según `docs/accesibilidad.md`.** *Se comprueba* con `npm run contrast` (0 parejas que fallan) y, en Storybook, con la historia **Teclado** (PASS) y el panel **Accessibility** (0 fallos).
+5. **Tokens y Figma sin diferencias, y con las skills que existan** (ADR-003). Antes de escribir código, mira en `.claude/skills/` si hay una skill para la tarea y síguela. Si cambias `tokens/tokens.json`, pásalo a Figma con `tokens-to-figma` en la misma PR: si no coinciden, se cambia Figma, no los tokens. *Se comprueba* con `figma/variables.json`: cada token tiene su variable o su estilo, con el mismo valor o alias que en `tokens/tokens.json`.
 
 ## Reglas de uso
 
@@ -117,3 +116,4 @@ Las decisiones del design system viven en [`docs/adr/`](docs/adr/), una por arch
 | --- | --- | --- |
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en el design system y sus cinco principios comprobables. | Aceptado. El ADR-002 cambia su principio 5. |
 | [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Cómo se nombran los props y las variantes según `docs/prop-map.md`, qué atributos de HTML no se renombran y quién decide un nombre nuevo. Además, suma el grupo de tokens `icon-size`, para que el tamaño de los iconos salga de un token. | Aceptado |
+| [ADR-003 · Fuente de verdad](docs/adr/003-fuente-de-verdad.md) | Los tokens y los contratos mandan; Figma y Storybook son reflejos. Si no coinciden, se cambia Figma, no los tokens. | Propuesto |
