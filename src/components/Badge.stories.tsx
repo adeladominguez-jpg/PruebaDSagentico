@@ -6,8 +6,8 @@ import {
   IconInfoCircle,
   IconX,
 } from '@tabler/icons-react'
+import { Badge } from '@/components'
 import { recorrerConTab } from '../stories/teclado'
-import { Badge } from './Badge'
 
 // Iconos que se pueden elegir desde el panel de controles.
 const icons = {

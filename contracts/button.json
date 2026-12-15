@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from '../components/Button'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Botón que lanza una acción al pulsarlo, como guardar una cita o borrar un medicamento. Lleva texto, icono o los dos.",
   "neverUseFor": [
     "Ir a otra página o abrir una dirección: eso es un enlace, que todavía no tiene componente.",

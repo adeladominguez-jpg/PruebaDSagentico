@@ -6,11 +6,9 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react'
+import { Badge, Button, Card } from '@/components'
 import imagenRevision from '../stories/assets/revision-medica.svg'
-import { Badge } from './Badge'
-import { Button } from './Button'
 import { recorrerConTab } from '../stories/teclado'
-import { Card } from './Card'
 
 // Iconos que se pueden elegir desde el panel de controles.
 const icons = { Ninguno: undefined, IconPill, IconCalendarEvent, IconStethoscope }

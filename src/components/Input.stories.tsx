@@ -1,8 +1,8 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconPill, IconSearch } from '@tabler/icons-react'
 import { expect, userEvent } from 'storybook/test'
+import { Input } from '@/components'
 import { recorrerConTab } from '../stories/teclado'
-import { Input } from './Input'
 
 // Iconos que se pueden elegir desde el panel de controles.
 const icons = { Ninguno: undefined, IconSearch, IconMail, IconPill }

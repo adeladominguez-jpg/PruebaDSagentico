@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type ReactNode } from 'react'
 import { expect, fn, userEvent, waitFor } from 'storybook/test'
+import { Button, Dialog, Textarea, type DialogProps } from '@/components'
 import { comprobarAnillo } from '../stories/teclado'
-import { Button } from './Button'
-import { Dialog, type DialogProps } from './Dialog'
-import { Textarea } from './Textarea'
 
 // Un botón que abre el diálogo, como en una pantalla. El diálogo empieza
 // abierto o cerrado según «abierto». Los botones del pie reciben «cerrar».

@@ -7,7 +7,7 @@ import {
   type TablerIcon,
 } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 type ToastVariant = 'secondary' | 'info' | 'success' | 'warning' | 'error'
 

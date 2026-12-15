@@ -21,7 +21,13 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* Alias: «@/components» es el índice src/components/index.ts, como en vite.config.ts.
+       Solo existe esa forma exacta: «@/components/Button» da error. */
+    "paths": {
+      "@/components": ["./src/components/index.ts"]
+    }
   },
   "include": ["src"]
 }

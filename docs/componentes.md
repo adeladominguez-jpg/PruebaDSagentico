@@ -2,6 +2,15 @@
 
 Una fila por componente de `src/components/`.
 
+Todos se importan desde el índice `src/components/index.ts`, siempre con el alias `@/components`:
+
+```tsx
+import { Button, Card, type ButtonProps } from '@/components'
+```
+
+- **Un componente nuevo** suma su línea en el índice, con el tipo de sus props.
+- **`@/components/Button` no funciona,** para que todo pase por el índice.
+
 | Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
 | --- | :---: | :---: | :---: | :---: |
 | Badge | ✅ | ✅ | ✅ | ✅ |

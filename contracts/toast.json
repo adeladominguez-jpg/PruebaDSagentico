@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Toast",
   "file": "src/components/Toast.tsx",
-  "import": "import { Toast } from '../components/Toast'",
+  "import": "import { Toast } from '@/components'",
   "purpose": "Aviso corto que sale abajo de la pantalla para contar qué ha pasado después de una acción, como «Cita guardada», sin interrumpir lo que se está haciendo.",
   "neverUseFor": [
     "El error de un campo de un formulario: va debajo del campo, con invalid y errorMessage de Input o Textarea.",
