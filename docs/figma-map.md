@@ -4,7 +4,7 @@
 
 Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Todo lo que acaba en Figma va en inglés, igual que las props del código: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
 
-**Resumen:** 7 componentes y 65 props. 42 pasan a Figma (3 de ellas por una excepción de su contrato) y 23 no pasan.
+**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (4 de ellas por una excepción de su contrato) y 22 no pasan.
 
 ## Reglas
 
@@ -150,6 +150,6 @@ Contrato: [`contracts/toast.json`](../contracts/toast.json).
 | `children` | `children` | TEXT | — | `text` | Es un texto que sale siempre. Lo pinta la capa `message`, que es un texto. |
 | `variant` | `variant` | VARIANT | `secondary`, `info`, `success`, `warning`, `error` | `fixed-values` | Tiene unos valores fijos: cada uno es una variante. |
 | `iconStart` | `iconStart`<br>`iconStart.` | INSTANCE_SWAP<br>BOOLEAN | —<br>— | `icon` | Es un icono: la INSTANCE_SWAP elige cuál y, si es opcional, la BOOLEAN lo enseña u oculta. |
-| `onClose` | — | — | — | `not-in-figma` | Es un evento: dice qué pasa al usar el componente, y eso no se dibuja. |
+| `onClose` | `onClose` | BOOLEAN | — | excepción del contrato | Las reglas dejan fuera de Figma los eventos, pero en Toast onClose también decide si sale el botón Cerrar: solo sale si se pasa. Sin esta propiedad, en Figma no se podría enseñar un aviso sin botón Cerrar. |
 
 **Capas**, de fuera adentro: `root` · `panel` · `icon-start` · `message` · `close-button`.

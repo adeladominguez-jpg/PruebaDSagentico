@@ -152,6 +152,15 @@
     ]
   },
   "composedOf": ["Button"],
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "onClose",
+      "figma": [{ "name": "onClose", "type": "BOOLEAN" }],
+      "description": "En Figma, onClose es una BOOLEAN que enseña u oculta la capa close-button, aunque es un evento.",
+      "reason": "Las reglas dejan fuera de Figma los eventos, pero en Toast onClose también decide si sale el botón Cerrar: solo sale si se pasa. Sin esta propiedad, en Figma no se podría enseñar un aviso sin botón Cerrar."
+    }
+  ],
   "guidelines": {
     "do": [
       "Pon el Toast siempre en la pantalla y ábrelo con open cuando pase algo.",
