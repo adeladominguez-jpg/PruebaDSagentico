@@ -84,6 +84,7 @@ description: Pasa un componente de src/components a Figma, en su propia página,
   - Son las variables de la colección `Component` de su contrato, como `button/background/brand` o `button/padding-x/md`. Su id está en `figma/variables.json`.
   - Las sombras usan su estilo de `elevation`: lo dice `notVariables` en `figma/variables.json`.
   - El ancho y el alto de los iconos van enlazados a la variable `icon-size` del componente.
+  - El color de cada icono va en el relleno de su capa `SVG`, enlazado a la variable `icon` del componente, como `button/icon/brand/inverted`. El trazo de los iconos es una forma rellena (`icons-to-figma`, paso 4): no hay trazo que pintar.
 - **Las medidas del componente no tienen tokens:** su alto, su ancho o el cuadrado de un icono.
   - Van con el número que tienen en el código.
   - Cuáles son lo dice «Lo que usa la escala de Tailwind», en `docs/componentes.md`.
@@ -125,18 +126,22 @@ Una **booleana de estado** es una VARIANT de `false` y `true` cuya prop es un es
 
 - **Filas:** las dos primeras VARIANT del mapa, en su orden, sin contar `state` ni las booleanas de estado.
   - La primera es el grupo de fuera, y la segunda, el de dentro.
-  - Por ejemplo, `variant` agrupa a `primary`, `secondary`, `ghost` y `error`, y dentro de cada una van `sm`, `md` y `lg`.
-- **Columnas:** las demás VARIANT del mapa, en su orden, cada una un nivel de grupo, como `fullWidth`.
+  - Por ejemplo, `variant` agrupa a `primary`, `secondary`, `ghost` y `error`, y dentro de cada una van `md`, `sm` y `lg`.
+- **Columnas:** las demás VARIANT del mapa, en su orden, cada una un nivel de grupo, como `iconOnly` y `fullWidth`.
   - Las booleanas que no son estados, como `fullWidth`, son un nivel de grupo.
 - **El último nivel de columnas:**
   - primero, una columna por cada valor de `state`, con las booleanas de estado en `false`;
   - después, una columna por cada booleana de estado: esa en `true`, las demás en `false` y `state` en su valor por defecto.
+- **En cada nivel, primero va el valor por defecto,** y después los demás, en el orden del mapa. Por eso, en Button, `md` va antes que `sm`.
+  - Figma usa como variante por defecto la de arriba a la izquierda: es la que sale al poner el componente en un diseño. Tiene que llevar los valores por defecto (paso 2).
+  - Solo cambia el sitio de cada variante en la cuadrícula: los valores de cada propiedad siguen en el orden del mapa.
 - **Todos los grupos de un mismo nivel tienen las mismas columnas.**
 
 Por ejemplo, Button:
 
-- **Filas:** 12, de `primary`, `secondary`, `ghost` y `error`, cada una con `sm`, `md` y `lg`.
-- **Columnas:** 10, de `fullWidth: false` y `fullWidth: true`, cada una con `default`, `hover`, `focus`, `pressed` y `disabled: true`.
+- **Filas:** 12, de `primary`, `secondary`, `ghost` y `error`, cada una con `md`, `sm` y `lg`.
+- **Columnas:** 20. Primero, `iconOnly: false`, y después, `iconOnly: true`. Dentro de cada una, `fullWidth: false` y `fullWidth: true`, y dentro de estas, `default`, `hover`, `focus`, `pressed` y `disabled: true`.
+- **Arriba a la izquierda:** `primary`, `md`, `iconOnly: false`, `fullWidth: false`, `disabled: false` y `default`, los valores por defecto.
 
 ### Las etiquetas
 
@@ -177,6 +182,10 @@ Por ejemplo, Button:
    - el título y la línea están dentro del marco;
    - no hay casillas vacías ni variantes fuera de su sitio;
    - cada grupo tiene su corchete.
+3. **Comprueba los nombres y la variante por defecto:**
+   - no hay dos variantes con el mismo nombre;
+   - la variante de arriba a la izquierda lleva los valores por defecto;
+   - una instancia de prueba sale con esos valores y cambia como su historia al tocar cada VARIANT. Bórrala al acabar.
 
 ## Lo que no resuelve el mapa
 
@@ -226,10 +235,12 @@ Antes de terminar, comprueba:
 - [ ] Se ve igual que su historia de Storybook.
 - [ ] Todos los nombres en Figma están en inglés.
 - [ ] Cada propiedad es igual que en el mapa, con el valor por defecto de la historia principal.
+- [ ] No hay dos variantes con el mismo nombre, y la de arriba a la izquierda lleva los valores por defecto.
 - [ ] Ningún texto ni contenido es inventado.
 - [ ] Los componentes de dentro son instancias.
 - [ ] Los textos llevan su estilo de texto.
 - [ ] No hay ningún valor suelto.
+- [ ] El color de cada icono va en el relleno de su capa `SVG`.
 - [ ] Las capas llevan los nombres de `anatomy`, en inglés.
 - [ ] La cuadrícula está dentro de un marco con el título y la línea, sin descripción.
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.

@@ -90,7 +90,7 @@ Cada variable lleva sus `scopes`: dicen en qué selectores de Figma aparece. Nun
 | Todas las de `Primitives` | En ningún sitio (`[]`): solo sirven de alias. |
 | `background` | Rellenos de marcos y formas: `FRAME_FILL` y `SHAPE_FILL`. |
 | `text` | Color del texto: `TEXT_FILL`. |
-| `icon` | Solo el trazo: `STROKE_COLOR`. Los iconos de Tabler son trazos de vectores. Figma no separa el trazo de un vector del de un marco, y esto es lo más cerca. |
+| `icon` | Solo el relleno de las formas: `SHAPE_FILL`. En Figma, el trazo de cada icono de Tabler es una forma rellena (`icons-to-figma`, paso 4), y su color va en el relleno. |
 | `border` | Trazo: `STROKE_COLOR`. |
 | `backdrop` | Relleno de marcos: `FRAME_FILL`. |
 | `font-family`, `font-size`, `line-height` y `font-weight` | `FONT_FAMILY`, `FONT_SIZE`, `LINE_HEIGHT` y `FONT_WEIGHT`. |
@@ -214,7 +214,7 @@ Antes de terminar, comprueba:
 - [ ] Todas las de `Semantic` son alias de `Primitives`, y todas las de `Component`, alias de `Semantic`. Ninguna tiene un valor escrito.
 - [ ] Cada variable da el mismo valor que en el código: los colores, iguales; los rem, multiplicados por 16.
 - [ ] Ninguna variable tiene `ALL_SCOPES`.
-- [ ] Las de `Primitives` no se ofrecen en ningún sitio, y las de `icon` solo en el trazo.
+- [ ] Las de `Primitives` no se ofrecen en ningún sitio, y las de `icon` solo en el relleno de las formas.
 - [ ] Cada variable tiene su sintaxis de código web, igual a su variable de `tokens.css`, escrita como `var(--ds-…)`.
 - [ ] Hay un estilo de texto por cada estilo de `semantic.typography`, con sus cuatro propiedades enlazadas:
   - `font-family`, como texto;
