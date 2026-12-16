@@ -237,6 +237,15 @@
       "Cambiar sus colores, su radio, su tipografía, el tamaño de su icono o su anillo de foco."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "hideLabel",
+      "figma": [{ "name": "hideLabel", "type": "VARIANT", "values": ["false", "true"] }],
+      "description": "En Figma, hideLabel es una VARIANT con false y true, y no una BOOLEAN, aunque solo esconde una parte: la etiqueta.",
+      "reason": "Funciona al revés que una BOOLEAN de Figma. Con hideLabel en true, la etiqueta no se ve; una BOOLEAN, en cambio, enseña su capa cuando es true. Con el mismo nombre, en Figma haría lo contrario que en el código."
+    }
+  ],
   "guidelines": {
     "do": [
       "Pon en hint lo que ayuda a escribir, como qué contar o cuánto puede ocupar.",
