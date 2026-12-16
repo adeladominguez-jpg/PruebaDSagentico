@@ -113,6 +113,12 @@
   --leading-label: var(--ds-semantic-typography-label-line-height);
   --text-label--font-weight: var(--ds-semantic-typography-label-font-weight);
   --font-weight-label: var(--ds-semantic-typography-label-font-weight);
+  --font-family-label-lg: var(--ds-semantic-typography-label-lg-font-family);
+  --text-label-lg: var(--ds-semantic-typography-label-lg-font-size);
+  --text-label-lg--line-height: var(--ds-semantic-typography-label-lg-line-height);
+  --leading-label-lg: var(--ds-semantic-typography-label-lg-line-height);
+  --text-label-lg--font-weight: var(--ds-semantic-typography-label-lg-font-weight);
+  --font-weight-label-lg: var(--ds-semantic-typography-label-lg-font-weight);
   --font-family-caption: var(--ds-semantic-typography-caption-font-family);
   --text-caption: var(--ds-semantic-typography-caption-font-size);
   --text-caption--line-height: var(--ds-semantic-typography-caption-line-height);

@@ -225,6 +225,19 @@
       "Un botón que sea un enlace o que muestre que está cargando."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "iconStart",
+      "figma": [
+        { "name": "iconStart", "type": "INSTANCE_SWAP" },
+        { "name": "iconStart.", "type": "BOOLEAN" },
+        { "name": "iconOnly", "type": "VARIANT", "values": ["false", "true"] }
+      ],
+      "description": "En Figma, iconStart tiene además una VARIANT iconOnly, con false y true. Con iconOnly en true, el botón solo lleva el icono de iconStart: es un cuadrado de 32, 40 o 48 px, sin relleno y sin texto, como en el código.",
+      "reason": "En el código, un botón con iconStart y sin texto se vuelve cuadrado. En Figma, apagar el texto con children. no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Va con iconStart porque el botón con solo icono usa iconStart (docs/prop-map.md)."
+    }
+  ],
   "guidelines": {
     "do": [
       "Un solo primary por grupo de acciones: es la acción principal. Las demás van en secondary o, si pesan menos, en ghost.",

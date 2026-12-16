@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-15T14:36:11Z",
+  "syncedAt": "2026-12-16T12:26:46Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -1908,6 +1908,46 @@
             "FONT_WEIGHT"
           ]
         },
+        "typography/label-lg/font-family": {
+          "id": "VariableID:39:2",
+          "token": "semantic.typography.label-lg.font-family",
+          "type": "STRING",
+          "aliasOf": "font-family.sans",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-family)",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "typography/label-lg/font-size": {
+          "id": "VariableID:39:3",
+          "token": "semantic.typography.label-lg.font-size",
+          "type": "FLOAT",
+          "aliasOf": "font-size.base",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "typography/label-lg/line-height": {
+          "id": "VariableID:39:4",
+          "token": "semantic.typography.label-lg.line-height",
+          "type": "FLOAT",
+          "aliasOf": "line-height.600",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ]
+        },
+        "typography/label-lg/font-weight": {
+          "id": "VariableID:39:5",
+          "token": "semantic.typography.label-lg.font-weight",
+          "type": "FLOAT",
+          "aliasOf": "font-weight.500",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
         "typography/caption/font-family": {
           "id": "VariableID:6:82",
           "token": "semantic.typography.caption.font-family",
@@ -2460,7 +2500,7 @@
           "id": "VariableID:7:28",
           "token": "component.button.font-size.lg",
           "type": "FLOAT",
-          "aliasOf": "semantic.typography.body.font-size",
+          "aliasOf": "semantic.typography.label-lg.font-size",
           "codeSyntax": "var(--ds-component-button-font-size-lg)",
           "scopes": [
             "FONT_SIZE"
@@ -2490,7 +2530,7 @@
           "id": "VariableID:7:31",
           "token": "component.button.line-height.lg",
           "type": "FLOAT",
-          "aliasOf": "semantic.typography.body.line-height",
+          "aliasOf": "semantic.typography.label-lg.line-height",
           "codeSyntax": "var(--ds-component-button-line-height-lg)",
           "scopes": [
             "LINE_HEIGHT"
@@ -4247,6 +4287,10 @@
     "typography/label": {
       "id": "S:ee84f57be8afa0303ced8708860892bf8d4beaea,",
       "token": "semantic.typography.label"
+    },
+    "typography/label-lg": {
+      "id": "S:77e8592bdf58563d28952c4d5430352dbe4f3ff4,",
+      "token": "semantic.typography.label-lg"
     },
     "typography/caption": {
       "id": "S:67cf073e317d1054788795cc70565a66ca941353,",

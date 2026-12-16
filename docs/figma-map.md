@@ -4,7 +4,7 @@
 
 Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Todo lo que acaba en Figma va en inglés, igual que las props del código: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
 
-**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (4 de ellas por una excepción de su contrato) y 22 no pasan.
+**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (5 de ellas por una excepción de su contrato) y 22 no pasan.
 
 ## Reglas
 
@@ -46,7 +46,7 @@ Contrato: [`contracts/button.json`](../contracts/button.json).
 | `children` | `children.`<br>`children` | BOOLEAN<br>TEXT | —<br>— | `optional-text` | Es un texto que no siempre sale: la BOOLEAN lo enseña u oculta y la TEXT lo cambia. Lo pinta la capa `label`, que es un texto. |
 | `variant` | `variant` | VARIANT | `primary`, `secondary`, `ghost`, `error` | `fixed-values` | Tiene unos valores fijos: cada uno es una variante. |
 | `size` | `size` | VARIANT | `sm`, `md`, `lg` | `fixed-values` | Tiene unos valores fijos: cada uno es una variante. |
-| `iconStart` | `iconStart`<br>`iconStart.` | INSTANCE_SWAP<br>BOOLEAN | —<br>— | `icon` | Es un icono: la INSTANCE_SWAP elige cuál y, si es opcional, la BOOLEAN lo enseña u oculta. |
+| `iconStart` | `iconStart`<br>`iconStart.`<br>`iconOnly` | INSTANCE_SWAP<br>BOOLEAN<br>VARIANT | —<br>—<br>`false`, `true` | excepción del contrato | En el código, un botón con iconStart y sin texto se vuelve cuadrado. En Figma, apagar el texto con children. no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Va con iconStart porque el botón con solo icono usa iconStart (docs/prop-map.md). |
 | `iconEnd` | `iconEnd`<br>`iconEnd.` | INSTANCE_SWAP<br>BOOLEAN | —<br>— | `icon` | Es un icono: la INSTANCE_SWAP elige cuál y, si es opcional, la BOOLEAN lo enseña u oculta. |
 | `fullWidth` | `fullWidth` | VARIANT | `false`, `true` | `boolean-appearance` | Es un true/false que cambia cómo se ve (color, tamaño o ancho): cada valor es una variante. |
 | `aria-label` | — | — | — | `not-in-figma` | Es un atributo de HTML de accesibilidad: lo dice el lector de pantalla, pero no se ve. |

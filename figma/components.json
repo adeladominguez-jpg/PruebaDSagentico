@@ -1,0 +1,102 @@
+{
+  "syncedAt": "2026-12-16T14:25:35Z",
+  "figmaFile": "InZypexEwsueYSQBLk0hSK",
+  "components": {
+    "Button": {
+      "key": "6e89b393cfda6e8ac0c6c39de06cd85282b55ec8",
+      "id": "42:1446",
+      "file": "src/components/Button.tsx",
+      "properties": [
+        {
+          "name": "children.",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "children",
+          "type": "TEXT",
+          "default": "Guardar"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost",
+            "error"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "default": "Trash"
+        },
+        {
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "iconEnd",
+          "type": "INSTANCE_SWAP",
+          "default": "ArrowRight"
+        },
+        {
+          "name": "iconEnd.",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "fullWidth",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus",
+            "pressed"
+          ],
+          "default": "default"
+        }
+      ]
+    }
+  }
+}

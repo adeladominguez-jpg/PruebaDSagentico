@@ -254,6 +254,18 @@
   "semantic.typography.label.font-weight": [
     "font-label"
   ],
+  "semantic.typography.label-lg.font-family": [
+    "font-family-label-lg"
+  ],
+  "semantic.typography.label-lg.font-size": [
+    "text-label-lg"
+  ],
+  "semantic.typography.label-lg.line-height": [
+    "leading-label-lg"
+  ],
+  "semantic.typography.label-lg.font-weight": [
+    "font-label-lg"
+  ],
   "semantic.typography.caption.font-family": [
     "font-family-caption"
   ],
