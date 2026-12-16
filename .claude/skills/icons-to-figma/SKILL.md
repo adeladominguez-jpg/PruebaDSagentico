@@ -1,6 +1,6 @@
 ---
 name: icons-to-figma
-description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente empiece a usar un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
+description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, más los que pida components-to-figma porque salen en una historia, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente o components-to-figma necesiten un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
 ---
 
 # icons-to-figma
@@ -8,6 +8,7 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 ## Alcance
 
 - **Pasa a Figma los iconos que usan los componentes,** no toda la librería de Tabler Icons.
+- **Y los que pida `components-to-figma` porque salen en una historia,** aunque el componente no los importe, como `Trash` en la historia `Error` de Button. Se dibujan igual que los demás.
 - **Solo en versión outline, nunca los filled.** Un icono filled se reconoce porque su nombre acaba en `Filled` (`IconAlertCircleFilled`). Si un componente importa uno, no se pasa: apúntalo y avisa.
 - **Se usa antes de `components-to-figma`,** que pone estos iconos dentro de los componentes.
 - **Requisito: `tokens-to-figma` ya ejecutada.** Los tokens los pasa `tokens-to-figma`, y los componentes, `components-to-figma`.
@@ -19,12 +20,13 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 - **`src/components/*.tsx`:** qué iconos importan de `@tabler/icons-react`.
   - Solo los componentes: no cuentan las historias (`*.stories.tsx`) ni los tests (`*.test.tsx`).
   - Solo los nombres que empiezan por `Icon`. `type TablerIcon` es un tipo, no un icono.
-  - Los iconos que llegan a un componente por un prop, como `iconStart` en `Button`, los elige quien lo usa: no cuentan.
+  - Los iconos que llegan a un componente por un prop, como `iconStart` en `Button`, los elige quien lo usa: no cuentan, salvo los que pida `components-to-figma`.
 - **`node_modules/@tabler/icons-react`:** el dibujo de cada icono, en `dist/esm/icons/<Nombre>.mjs`.
   - Sus paths están en `__iconNode`: una lista de `["path", { "d": "…" }]`.
   - La línea `createReactComponent("outline", …)` confirma que es la versión outline.
   - Cómo se pinta un icono outline está en `dist/esm/defaultAttributes.mjs`: 24 × 24 px, sin relleno, trazo de 2 px y puntas y esquinas redondeadas.
 - **`figma/variables.json`:** el archivo de Figma (`figmaFile`) y el id de las variables `color/icon/neutral` y `border-width/strong`.
+- **`figma/components.json`, si existe:** los iconos que ya usan los componentes de Figma como valor por defecto de un intercambio de instancia (`INSTANCE_SWAP`). Son los que pidió `components-to-figma`.
 
 ## Pasos
 
@@ -33,7 +35,7 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 - **Busca la página `Icons`** en el archivo de Figma. Si no existe, créala.
 - **Apunta los iconos que ya tiene:** los componentes de la página, por su nombre.
 - **Crea solo los que falten,** sin duplicar ninguno. Así, cuando un componente use un icono nuevo, basta con volver a usar la skill.
-- **Si en la página sobra un icono** que ya no usa ningún componente, no lo borres: apúntalo y pregunta, porque borrarlo rompe lo que lo use.
+- **Si en la página sobra un icono** que ya no usa ningún componente, ni en el código ni en `figma/components.json`, no lo borres: apúntalo y pregunta, porque borrarlo rompe lo que lo use.
 
 ### 2. Nombra cada icono como en el código, sin `Icon`
 
@@ -108,4 +110,4 @@ Antes de terminar, comprueba:
 - [ ] El grosor del trazo está enlazado a la variable `border-width/strong` y el color, al token `color.icon.neutral`.
 - [ ] La descripción lleva el nombre completo y el trazo.
 - [ ] No hay ningún duplicado.
-- [ ] Están solo los iconos que usan los componentes.
+- [ ] Están solo los iconos que usan los componentes, más los que ha pedido `components-to-figma`.
