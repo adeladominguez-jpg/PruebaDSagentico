@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T15:46:44Z",
+  "syncedAt": "2026-12-16T18:12:54Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "components": {
     "Button": {
@@ -9,8 +9,12 @@
       "properties": [
         {
           "name": "children.",
-          "type": "BOOLEAN",
-          "default": true
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
         },
         {
           "name": "children",
@@ -47,15 +51,6 @@
           "name": "iconStart.",
           "type": "BOOLEAN",
           "default": false
-        },
-        {
-          "name": "iconOnly",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ],
-          "default": "false"
         },
         {
           "name": "iconEnd",
