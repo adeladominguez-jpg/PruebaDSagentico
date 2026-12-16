@@ -13,7 +13,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`src/components/`](src/components/): los componentes, con sus historias de Storybook y sus tests.
 - [`docs/componentes.md`](docs/componentes.md): qué componentes hay, su estado y cómo se importan.
 - [`contracts/`](contracts/): el contrato de cada componente, que dice cómo se usa. Qué lleva un contrato, en [`contract.schema.json`](contracts/contract.schema.json).
-- [`docs/prop-map.md`](docs/prop-map.md): los nombres de props y variantes.
+- [`docs/prop-map.md`](docs/prop-map.md): los nombres de props y variantes. Cómo pasa cada prop a Figma, en [`figma/reglas.json`](figma/reglas.json), y qué propiedad de Figma le toca, en [`docs/figma-map.md`](docs/figma-map.md), que escribe `npm run figma-map`.
 - [`docs/accesibilidad.md`](docs/accesibilidad.md): las reglas de accesibilidad y su checklist.
 - [`docs/contraste.md`](docs/contraste.md): el contraste de cada pareja de colores. Lo escribe `npm run contrast`.
 - [`docs/tokens.md`](docs/tokens.md): cada token con su clase. Lo escribe `npm run tokens`.

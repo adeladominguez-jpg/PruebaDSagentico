@@ -257,6 +257,15 @@
       "Un selector o un campo con botón dentro: son componentes nuevos."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "hideLabel",
+      "figma": [{ "name": "hideLabel", "type": "VARIANT", "values": ["false", "true"] }],
+      "description": "En Figma, hideLabel es una VARIANT con false y true, y no una BOOLEAN, aunque solo esconde una parte: la etiqueta.",
+      "reason": "Funciona al revés que una BOOLEAN de Figma. Con hideLabel en true, la etiqueta no se ve; una BOOLEAN, en cambio, enseña su capa cuando es true. Con el mismo nombre, en Figma haría lo contrario que en el código."
+    }
+  ],
   "guidelines": {
     "do": [
       "Pon hint solo si ayuda a escribir bien el dato, como el formato de una fecha.",

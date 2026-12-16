@@ -190,6 +190,15 @@
       "Una tarjeta que se pueda pulsar entera."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "image",
+      "figma": [{ "name": "image", "type": "BOOLEAN" }],
+      "description": "En Figma, image es una BOOLEAN que enseña u oculta la capa image. La imagen se cambia en el relleno de esa capa.",
+      "reason": "Ninguna regla habla de imágenes, y Figma no tiene un tipo de propiedad para ellas: con una propiedad, solo se puede elegir si se ve o no."
+    }
+  ],
   "guidelines": {
     "do": [
       "Una tarjeta por cada cosa: un medicamento, una cita o un análisis.",

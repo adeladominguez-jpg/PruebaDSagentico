@@ -1,0 +1,115 @@
+{
+  "$description": "Reglas para convertir cada prop de un contrato (contracts/) en una propiedad de Figma, según su tipo. «npm run figma-map» las aplica a todos los contratos y escribe docs/figma-map.md. Cada prop se compara con las reglas en orden y se queda con la primera que encaja. Lo que no encaje en ninguna va como excepción en el contrato del componente («exceptions», con «prop» y «figma»), y lo aprueba una persona. Los nombres, los tipos y los valores de Figma van en inglés, igual que las props del código. Las propiedades de Figma van en el mismo orden que las props del contrato, y al final las que existen solo en Figma.",
+  "propertyTypes": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"],
+  "parts": {
+    "$description": "Un ReactNode puede ser un texto o un hueco para otro contenido. Para saberlo, se mira la parte de anatomy que lo pinta: la que nombra la prop entre paréntesis en «element» o en «description», como «(children)», o, si no hay ninguna, la que se llama como la prop («iconStart» → «icon-start»). Cuenta la primera palabra de su «element».",
+    "text": ["texto", "p", "span", "label", "h1", "h2", "h3", "h4", "h5", "h6"],
+    "slot": ["div"]
+  },
+  "rules": [
+    {
+      "id": "not-in-figma",
+      "$description": "Evento (on…), atributo de HTML, id, ref, className o datos: no pasa a Figma.",
+      "when": [
+        {
+          "propPattern": "^on[A-Z]",
+          "why": "Es un evento: dice qué pasa al usar el componente, y eso no se dibuja."
+        },
+        {
+          "propPattern": "^(aria-|role$)",
+          "why": "Es un atributo de HTML de accesibilidad: lo dice el lector de pantalla, pero no se ve."
+        },
+        {
+          "propPattern": "^data-",
+          "why": "Son datos propios del código: no se ven."
+        },
+        {
+          "props": ["id", "ref", "className"],
+          "why": "Es para el código: identifica el elemento o lo coloca en la pantalla, sin cambiar el componente."
+        },
+        {
+          "inherited": true,
+          "props": ["type", "name", "title", "value", "defaultValue", "placeholder", "required", "readOnly", "autoComplete", "inputMode", "min", "max", "step", "maxLength", "pattern", "rows", "href", "target", "rel", "src", "alt", "htmlFor", "tabIndex", "autoFocus", "form"],
+          "why": "Es un atributo de HTML, que usa el navegador, y no una opción del design system."
+        }
+      ],
+      "figma": []
+    },
+    {
+      "id": "fixed-values",
+      "$description": "Valores fijos: VARIANT con el mismo nombre y los mismos valores.",
+      "when": [{ "type": "^(?:'[^']*'|-?\\d+)(?:\\s*\\|\\s*(?:'[^']*'|-?\\d+))*$" }],
+      "why": "Tiene unos valores fijos: cada uno es una variante.",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": "{values}" }]
+    },
+    {
+      "id": "boolean-visibility",
+      "$description": "true/false que solo enseña u oculta una parte: BOOLEAN con el mismo nombre.",
+      "when": [{ "type": "^boolean$", "props": ["open"] }],
+      "why": "Es un true/false que solo enseña u oculta una parte.",
+      "figma": [{ "name": "{prop}", "type": "BOOLEAN" }]
+    },
+    {
+      "id": "boolean-appearance",
+      "$description": "true/false que cambia cómo se ve (color, tamaño o ancho, como disabled, isLoading o fullWidth): VARIANT con el mismo nombre y los valores false y true.",
+      "when": [{ "type": "^boolean$", "props": ["disabled", "invalid", "isLoading", "fullWidth"] }],
+      "why": "Es un true/false que cambia cómo se ve (color, tamaño o ancho): cada valor es una variante.",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }]
+    },
+    {
+      "id": "text",
+      "$description": "Texto: TEXT con el nombre de la prop.",
+      "when": [
+        { "type": "^string$", "required": true },
+        { "type": "ReactNode", "part": "text", "required": true }
+      ],
+      "why": "Es un texto que sale siempre.",
+      "figma": [{ "name": "{prop}", "type": "TEXT" }]
+    },
+    {
+      "id": "optional-text",
+      "$description": "Texto opcional: BOOLEAN con el nombre y un punto al final (hint.) y TEXT con el nombre.",
+      "when": [
+        { "type": "^string$", "required": false },
+        { "type": "ReactNode", "part": "text", "required": false }
+      ],
+      "why": "Es un texto que no siempre sale: la BOOLEAN lo enseña u oculta y la TEXT lo cambia.",
+      "figma": [
+        { "name": "{prop}.", "type": "BOOLEAN" },
+        { "name": "{prop}", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "icon",
+      "$description": "Icono (con los nombres de docs/prop-map.md, como iconStart e iconEnd): INSTANCE_SWAP con su nombre y, si es opcional, un BOOLEAN con el nombre y un punto al final.",
+      "when": [{ "type": "^TablerIcon$", "props": ["iconStart", "iconEnd"] }],
+      "why": "Es un icono: la INSTANCE_SWAP elige cuál y, si es opcional, la BOOLEAN lo enseña u oculta.",
+      "figma": [
+        { "name": "{prop}", "type": "INSTANCE_SWAP" },
+        { "name": "{prop}.", "type": "BOOLEAN", "onlyIfOptional": true }
+      ]
+    },
+    {
+      "id": "slot",
+      "$description": "Hueco para otro contenido: BOOLEAN con su nombre que enseña u oculta el hueco.",
+      "when": [{ "type": "ReactNode", "part": "slot" }],
+      "why": "Es un hueco para otro contenido: la BOOLEAN lo enseña u oculta.",
+      "figma": [{ "name": "{prop}", "type": "BOOLEAN" }]
+    },
+    {
+      "id": "list",
+      "$description": "Lista de elementos (como options): VARIANT con su nombre y los valores 2, 3, 4, 5, 6 y 7, cuántos elementos se ven.",
+      "when": [{ "type": "(\\[\\]|^(?:Readonly)?Array<.*>)$" }],
+      "why": "Es una lista de elementos: cada variante enseña cuántos se ven.",
+      "figma": [{ "name": "{prop}", "type": "VARIANT", "values": ["2", "3", "4", "5", "6", "7"] }]
+    }
+  ],
+  "figmaOnly": [
+    {
+      "id": "state",
+      "$description": "Una sola propiedad que existe solo en Figma: la VARIANT state, con default, hover, focus y pressed, para los estados que pone el navegador. Cada componente lleva default y los de esta lista que tenga en «states.intrinsic» de su contrato; si no tiene ninguno, no lleva state.",
+      "why": "Solo existe en Figma: default, en reposo, y los estados que pone el navegador según states.intrinsic del contrato.",
+      "figma": { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"] }
+    }
+  ]
+}

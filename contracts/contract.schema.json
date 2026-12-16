@@ -348,10 +348,21 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["rule", "description", "reason"],
+      "dependentRequired": { "figma": ["prop"] },
       "properties": {
         "rule": {
           "description": "Qué regla, como «Principio 1 del ADR-001».",
           "$ref": "#/$defs/text"
+        },
+        "prop": {
+          "description": "Opcional. La prop a la que afecta, si la excepción es de una sola. Tiene que estar en props.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*(-[a-z]+)*$"
+        },
+        "figma": {
+          "description": "Opcional. Las propiedades de Figma de la prop, cuando no encaja en ninguna regla de figma/reglas.json. Las lee npm run figma-map en lugar de las reglas.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/figmaProperty" }
         },
         "description": {
           "description": "Qué hace distinto.",
@@ -362,6 +373,35 @@
           "$ref": "#/$defs/text"
         }
       }
+    },
+    "figmaProperty": {
+      "description": "Una propiedad de un componente de Figma, en inglés, como las props del código.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "description": "Nombre, como hideLabel, o con un punto al final si enseña u oculta otra propiedad, como hint.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*(-[a-z]+)*\\.?$"
+        },
+        "type": {
+          "description": "Tipo de propiedad de Figma.",
+          "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"]
+        },
+        "values": {
+          "description": "Solo en las VARIANT: sus valores, en inglés.",
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "pattern": "\\S" }
+        }
+      },
+      "if": {
+        "properties": { "type": { "const": "VARIANT" } },
+        "required": ["type"]
+      },
+      "then": { "required": ["values"] },
+      "else": { "not": { "required": ["values"] } }
     },
     "combination": {
       "description": "Cómo se combina con otro componente.",
