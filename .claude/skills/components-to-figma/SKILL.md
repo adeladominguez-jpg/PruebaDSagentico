@@ -59,6 +59,11 @@ description: Pasa un componente de src/components a Figma, en su propia página,
   - Una prop que no está en las `args` toma el valor por defecto de su contrato (`default`).
   - Si una variante necesita otro texto, sale de su propia historia, como «Cancelar» en `secondary`, de la historia `Secundario`.
   - Si la historia principal no lleva algo que está oculto por defecto, como un icono o un texto de ayuda, sale de la primera historia que lo lleve. Si no lo lleva ninguna, para y pregunta.
+- **Cada INSTANCE_SWAP ofrece los mismos iconos que su control de Storybook,** en el mismo orden: son sus valores preferidos (`preferredValues`).
+  - En Button, `iconStart` e `iconEnd` ofrecen `Plus`, `Check`, `ArrowRight`, `Trash` y `X`.
+  - La opción «Ninguno» del control es su BOOLEAN con punto, como `iconStart.`: no va en la lista.
+  - Si el control no tiene lista, ofrece los iconos que salen en sus historias.
+  - Si falta alguno en la página `Icons`, pídelo a `icons-to-figma`.
 - **Lo que lleva dentro otro componente es una instancia de ese componente,** como un botón de cerrar o los botones de un `footer`.
   - Sus propiedades van puestas como en el código. Por ejemplo, el botón Cerrar de Dialog es un `Button` en `ghost` y `sm`, con el icono `X`.
 
@@ -193,6 +198,10 @@ Por ejemplo, Button:
    - Abre la historia principal en Storybook y mira la lista del panel Controls: cada fila es una prop del código. Las obligatorias llevan un asterisco, como `label*`, que no cuenta en el nombre.
    - Cada propiedad de Figma, salvo `state`, tiene su fila con el mismo nombre, sin el punto del final: `iconStart.` va con `iconStart`.
    - Si una no la tiene, no sale del código: para, porque choca con el ADR-002, y avisa antes de seguir.
+   - Cada propiedad ofrece lo mismo que su control:
+     - una VARIANT, los mismos valores que sus opciones;
+     - una INSTANCE_SWAP, los mismos iconos que su lista y en el mismo orden, sin «Ninguno»;
+     - una TEXT, un texto que se escribe. Si Storybook pide editarlo como JSON («Edit … as JSON»), avisa: su historia necesita `control: 'text'`.
    - Cada fila está también en el mapa, con su propiedad o con «—». Si falta una, avisa: el contrato no tiene esa prop.
 
 ## Lo que no resuelve el mapa
@@ -208,7 +217,7 @@ Por ejemplo, Button:
 - **`figma/components.json`:** cada componente que hay en Figma, con:
   - su clave;
   - su archivo de código;
-  - y sus propiedades tal como han quedado en Figma, en su orden, cada una con su nombre, su tipo, sus valores y su valor por defecto.
+  - y sus propiedades tal como han quedado en Figma, en su orden, cada una con su nombre, su tipo, sus valores (en una INSTANCE_SWAP, los iconos que ofrece) y su valor por defecto.
 
   ```json
   {
@@ -223,7 +232,7 @@ Por ejemplo, Button:
           { "name": "children.", "type": "VARIANT", "values": ["false", "true"], "default": "true" },
           { "name": "children", "type": "TEXT", "default": "Guardar" },
           { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost", "error"], "default": "primary" },
-          { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Trash" },
+          { "name": "iconStart", "type": "INSTANCE_SWAP", "values": ["Plus", "Check", "ArrowRight", "Trash", "X"], "default": "Trash" },
           { "name": "iconStart.", "type": "BOOLEAN", "default": false }
         ]
       }
@@ -243,7 +252,7 @@ Antes de terminar, comprueba:
 - [ ] Se ve igual que su historia de Storybook.
 - [ ] Todos los nombres en Figma están en inglés.
 - [ ] Cada propiedad es igual que en el mapa, con el valor por defecto de la historia principal.
-- [ ] Cada propiedad, salvo `state`, tiene su fila en el panel Controls de la historia principal, con el mismo nombre sin el punto del final.
+- [ ] Cada propiedad, salvo `state`, tiene su fila en el panel Controls de la historia principal, con el mismo nombre sin el punto del final, y ofrece lo mismo que su control: los mismos valores, los mismos iconos o un texto.
 - [ ] No hay dos variantes con el mismo nombre, y la de arriba a la izquierda lleva los valores por defecto.
 - [ ] Ningún texto ni contenido es inventado.
 - [ ] Los componentes de dentro son instancias.

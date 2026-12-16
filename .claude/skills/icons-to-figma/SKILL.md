@@ -1,6 +1,6 @@
 ---
 name: icons-to-figma
-description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, más los que pida components-to-figma porque salen en una historia, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente o components-to-figma necesiten un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
+description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, más los que pida components-to-figma porque salen en una historia o en la lista de iconos de un control de Storybook, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente o components-to-figma necesiten un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
 ---
 
 # icons-to-figma
@@ -8,7 +8,7 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 ## Alcance
 
 - **Pasa a Figma los iconos que usan los componentes,** no toda la librería de Tabler Icons.
-- **Y los que pida `components-to-figma` porque salen en una historia,** aunque el componente no los importe, como `Trash` en la historia `Error` de Button. Se dibujan igual que los demás.
+- **Y los que pida `components-to-figma` porque salen en una historia o en la lista de iconos de un control de Storybook,** aunque el componente no los importe, como `Trash`, de la historia `Error` de Button, o `Check`, de la lista de su control `iconStart`. Así Figma ofrece los mismos iconos que Storybook. Se dibujan igual que los demás.
 - **Solo en versión outline, nunca los filled.** Un icono filled se reconoce porque su nombre acaba en `Filled` (`IconAlertCircleFilled`). Si un componente importa uno, no se pasa: apúntalo y avisa.
 - **Se usa antes de `components-to-figma`,** que pone estos iconos dentro de los componentes.
 - **Requisito: `tokens-to-figma` ya ejecutada.** Los tokens los pasa `tokens-to-figma`, y los componentes, `components-to-figma`.
@@ -26,7 +26,7 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
   - La línea `createReactComponent("outline", …)` confirma que es la versión outline.
   - Cómo se pinta un icono outline está en `dist/esm/defaultAttributes.mjs`: 24 × 24 px, sin relleno, trazo de 2 px y puntas y esquinas redondeadas.
 - **`figma/variables.json`:** el archivo de Figma (`figmaFile`) y el id de la variable `color/icon/neutral`.
-- **`figma/components.json`, si existe:** los iconos que ya usan los componentes de Figma como valor por defecto de un intercambio de instancia (`INSTANCE_SWAP`). Son los que pidió `components-to-figma`.
+- **`figma/components.json`, si existe:** los iconos que ya usan los componentes de Figma en un intercambio de instancia (`INSTANCE_SWAP`): su valor por defecto (`default`) y su lista de iconos (`values`). Son los que pidió `components-to-figma`.
 
 ## Pasos
 
