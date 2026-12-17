@@ -360,7 +360,7 @@
           "pattern": "^[a-z][A-Za-z0-9]*(-[a-z]+)*$"
         },
         "figma": {
-          "description": "Opcional. Las propiedades de Figma de la prop, cuando no encaja en ninguna regla de figma/reglas.json. Las lee npm run figma-map en lugar de las reglas.",
+          "description": "Opcional. Las propiedades de Figma de la prop, cuando no encaja en ninguna regla de figma/reglas.json. Las lee npm run figma-map en lugar de las reglas. Cada una se llama como la prop, con un punto al final o sin él: una excepción cambia el tipo de una propiedad, nunca su nombre (ADR-002).",
           "type": "array",
           "items": { "$ref": "#/$defs/figmaProperty" }
         },
@@ -375,7 +375,7 @@
       }
     },
     "figmaProperty": {
-      "description": "Una propiedad de un componente de Figma, en inglés, como las props del código.",
+      "description": "Una propiedad de un componente de Figma. Se llama igual que su prop del código, con un punto al final o sin él, y va en inglés.",
       "type": "object",
       "additionalProperties": false,
       "required": ["name", "type"],

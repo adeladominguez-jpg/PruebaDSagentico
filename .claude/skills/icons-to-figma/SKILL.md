@@ -1,6 +1,6 @@
 ---
 name: icons-to-figma
-description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, más los que pida components-to-figma porque salen en una historia, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente o components-to-figma necesiten un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
+description: Pasa a una página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, más los que pida components-to-figma porque salen en una historia o en la lista de iconos de un control de Storybook, y solo esos, como componentes de 24 × 24 px en versión outline. Úsala antes de components-to-figma, y otra vez cuando un componente o components-to-figma necesiten un icono nuevo. Necesita que tokens-to-figma ya se haya ejecutado. No pasa los tokens (tokens-to-figma) ni los componentes (components-to-figma).
 ---
 
 # icons-to-figma
@@ -8,12 +8,12 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 ## Alcance
 
 - **Pasa a Figma los iconos que usan los componentes,** no toda la librería de Tabler Icons.
-- **Y los que pida `components-to-figma` porque salen en una historia,** aunque el componente no los importe, como `Trash` en la historia `Error` de Button. Se dibujan igual que los demás.
+- **Y los que pida `components-to-figma` porque salen en una historia o en la lista de iconos de un control de Storybook,** aunque el componente no los importe, como `Trash`, de la historia `Error` de Button, o `Check`, de la lista de su control `iconStart`. Así Figma ofrece los mismos iconos que Storybook. Se dibujan igual que los demás.
 - **Solo en versión outline, nunca los filled.** Un icono filled se reconoce porque su nombre acaba en `Filled` (`IconAlertCircleFilled`). Si un componente importa uno, no se pasa: apúntalo y avisa.
 - **Se usa antes de `components-to-figma`,** que pone estos iconos dentro de los componentes.
 - **Requisito: `tokens-to-figma` ya ejecutada.** Los tokens los pasa `tokens-to-figma`, y los componentes, `components-to-figma`.
   - Se conecta a Figma igual que `tokens-to-figma`: con el MCP de Figma o con figma-cli (su paso 1).
-  - Si no existe `figma/variables.json`, o le faltan `color/icon/neutral` o `border-width/strong`, para: hay que ejecutar antes `tokens-to-figma`.
+  - Si no existe `figma/variables.json`, o le falta `color/icon/neutral`, para: hay que ejecutar antes `tokens-to-figma`.
 
 ## Archivos que lee
 
@@ -25,8 +25,8 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
   - Sus paths están en `__iconNode`: una lista de `["path", { "d": "…" }]`.
   - La línea `createReactComponent("outline", …)` confirma que es la versión outline.
   - Cómo se pinta un icono outline está en `dist/esm/defaultAttributes.mjs`: 24 × 24 px, sin relleno, trazo de 2 px y puntas y esquinas redondeadas.
-- **`figma/variables.json`:** el archivo de Figma (`figmaFile`) y el id de las variables `color/icon/neutral` y `border-width/strong`.
-- **`figma/components.json`, si existe:** los iconos que ya usan los componentes de Figma como valor por defecto de un intercambio de instancia (`INSTANCE_SWAP`). Son los que pidió `components-to-figma`.
+- **`figma/variables.json`:** el archivo de Figma (`figmaFile`) y el id de la variable `color/icon/neutral`.
+- **`figma/components.json`, si existe:** los iconos que ya usan los componentes de Figma en un intercambio de instancia (`INSTANCE_SWAP`): su valor por defecto (`default`) y su lista de iconos (`values`). Son los que pidió `components-to-figma`.
 
 ## Pasos
 
@@ -35,6 +35,8 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 - **Busca la página `Icons`** en el archivo de Figma. Si no existe, créala.
 - **Apunta los iconos que ya tiene:** los componentes de la página, por su nombre.
 - **Crea solo los que falten,** sin duplicar ninguno. Así, cuando un componente use un icono nuevo, basta con volver a usar la skill.
+- **Si un icono que ya está tiene trazo** (su capa `SVG` tiene trazo y no relleno), es de cuando el trazo no se convertía en forma. Conviértelo en su sitio con el paso 4, sin borrar el componente, para que no se rompan las instancias que lo usan.
+  - Después, vuelve a pasar con `components-to-figma` los componentes que lo usan: el color de sus iconos tiene que pasar del trazo al relleno.
 - **Si en la página sobra un icono** que ya no usa ningún componente, ni en el código ni en `figma/components.json`, no lo borres: apúntalo y pregunta, porque borrarlo rompe lo que lo use.
 
 ### 2. Nombra cada icono como en el código, sin `Icon`
@@ -52,26 +54,30 @@ description: Pasa a una página Icons de Figma los iconos de Tabler Icons que us
 - **El dibujo es el de Tabler Icons, sin cambiar nada.**
   1. Escribe un SVG con los atributos de `defaultAttributes.mjs` (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, `stroke-linecap="round"` y `stroke-linejoin="round"`) y un `<path d="…">` por cada path de `__iconNode`.
   2. Llévalo a Figma con `figma.createNodeFromSvg(svg)`.
-- **Todos sus paths se juntan en un único trazo vectorizado:**
-  - se aplanan con `figma.flatten` en un solo vector;
-  - el trazo sigue siendo trazo: no se convierte en relleno (Outline stroke), porque entonces su grosor no se podría enlazar (paso 5);
-  - sin relleno, con las puntas y las esquinas redondeadas (`strokeCap` y `strokeJoin` en `ROUND`), como en Tabler. Sin ellas, los puntos como el de `AlertCircle` desaparecen.
-- **Una sola capa, que se llama siempre `SVG`,** dentro del componente. Borra el marco que crea `createNodeFromSvg`.
-- **Su color usa el token semántico `color.icon.neutral`:** el trazo va enlazado a la variable `color/icon/neutral` (`setBoundVariableForPaint`), no a un color escrito.
-- **El vector conserva su tamaño y su posición naturales dentro de los 24 px:**
-  - no se estira ni se deforma: en `X`, el vector mide 12 × 12 px y empieza en el punto 6, 6;
+- **Todos sus paths se juntan en una sola forma:**
+  1. Se aplanan con `figma.flatten` en un solo vector, con las puntas y las esquinas redondeadas (`strokeCap` y `strokeJoin` en `ROUND`), como en Tabler. Sin ellas, los puntos como el de `AlertCircle` desaparecen.
+  2. Su trazo se convierte en forma con `outlineStroke()` (en Figma, Outline stroke): el contorno del trazo pasa a ser una forma rellena. Por qué, en el paso 5.
+  3. La forma va justo donde se veía el trazo: en el `absoluteRenderBounds` del vector, menos la posición del componente.
+  4. Se borra el vector con trazo.
+- **Una sola capa, que se llama siempre `SVG`,** dentro del componente: la forma, sin trazo. Borra el marco que crea `createNodeFromSvg`.
+  - `outlineStroke()` puede dejar la forma suelta en la página, fuera del componente. Métela en él y comprueba que en la página solo quedan los iconos.
+- **Su color usa el token semántico `color.icon.neutral`:** el relleno de la forma va enlazado a la variable `color/icon/neutral` (`setBoundVariableForPaint`), no a un color escrito.
+- **La forma conserva su tamaño y su posición naturales dentro de los 24 px:**
+  - no se estira ni se deforma: en `X`, la forma mide 14 × 14 px y empieza en el punto 5, 5. Es el dibujo, de 12 × 12 px, más 1 px de trazo por cada lado;
   - escala con el componente: sus restricciones van en `SCALE`, en horizontal y en vertical.
 
-### 5. Enlaza el grosor del trazo
+### 5. El grosor del trazo va en la forma
 
-- **El grosor del trazo** (`strokeWeight`) va enlazado a la variable `border-width/strong` (`setBoundVariable`), no a un número escrito.
+- **No se enlaza a ninguna variable:** es parte del dibujo de Tabler. En el código tampoco sale de un token.
+- **Así adelgaza con el icono, como en el código.** Tabler dibuja un trazo de 2 px en un icono de 24 px, y con otro tamaño el trazo cambia en la misma proporción: 1,33 px a 16 px, 1,5 px a 18 px y 1,67 px a 20 px. La forma hace lo mismo cuando cambia de tamaño.
+- **Por eso no se queda como trazo.** Un trazo no cambia de grosor cuando cambia el tamaño del icono. Como el tamaño de los iconos va enlazado a un `icon-size` (`components-to-figma`, paso 5), el trazo seguiría en 2 px, más grueso que en Storybook.
 
 ### 6. Escribe la descripción
 
 - **La descripción de cada icono dice:**
   - que es un icono outline de Tabler Icons;
   - su nombre completo;
-  - su trazo, que es el valor de `border-width/strong`: hoy, 2px.
+  - su trazo en Tabler, a 24 px: 2px.
 - **Por ejemplo:** «Icono outline de Tabler Icons · IconPlus · trazo 2px».
 - **Sin los componentes que lo usan.**
 
@@ -104,10 +110,11 @@ Antes de terminar, comprueba:
 
 - [ ] Los nombres van sin prefijo: `Plus`, nunca `IconPlus` ni `tabler/Plus`.
 - [ ] Cada icono es un componente de 24 × 24 px.
-- [ ] Cada icono tiene una sola capa, `SVG`, con un único trazo vectorizado.
+- [ ] Cada icono tiene una sola capa, `SVG`: una forma con relleno y sin trazo.
 - [ ] El dibujo es igual que el de Tabler Icons.
 - [ ] Ningún icono está deformado.
-- [ ] El grosor del trazo está enlazado a la variable `border-width/strong` y el color, al token `color.icon.neutral`.
+- [ ] El relleno está enlazado a la variable `color/icon/neutral`, del token `color.icon.neutral`.
+- [ ] En la página no queda nada suelto: solo los componentes de los iconos.
 - [ ] La descripción lleva el nombre completo y el trazo.
 - [ ] No hay ningún duplicado.
 - [ ] Están solo los iconos que usan los componentes, más los que ha pedido `components-to-figma`.

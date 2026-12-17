@@ -39,14 +39,14 @@ type ButtonWithTextProps = ButtonBaseProps & {
   children: Exclude<ReactNode, null | undefined | boolean>
 }
 
-type ButtonIconOnlyProps = ButtonBaseProps & {
+type ButtonWithoutTextProps = ButtonBaseProps & {
   children?: never
   iconStart: TablerIcon
   iconEnd?: never
   'aria-label': string
 }
 
-export type ButtonProps = ButtonWithTextProps | ButtonIconOnlyProps
+export type ButtonProps = ButtonWithTextProps | ButtonWithoutTextProps
 
 // Fondo, texto y borde de cada variante, con sus tokens de componente. La
 // variante error usa los tokens del rol danger (docs/prop-map.md).
@@ -77,7 +77,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 }
 
 // Botón cuadrado, para cuando solo lleva icono.
-const iconOnlySizeClasses: Record<ButtonSize, string> = {
+const squareSizeClasses: Record<ButtonSize, string> = {
   sm: 'size-8',
   md: 'size-10',
   lg: 'size-12',
@@ -101,7 +101,7 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const iconOnly =
+  const square =
     IconStart !== undefined && IconEnd === undefined && (children === undefined || children === null)
 
   const classes = [
@@ -115,7 +115,7 @@ export function Button({
     'outline-button-border-focus-inverted focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset',
     'disabled:cursor-not-allowed disabled:bg-button-background-neutral-disabled disabled:text-button-text-neutral-disabled',
     variantClasses[variant],
-    iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size],
+    square ? squareSizeClasses[size] : sizeClasses[size],
     fullWidth && 'w-full',
     className,
   ]

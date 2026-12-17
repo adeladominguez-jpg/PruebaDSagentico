@@ -228,14 +228,13 @@
   "exceptions": [
     {
       "rule": "Reglas de figma/reglas.json",
-      "prop": "iconStart",
+      "prop": "children",
       "figma": [
-        { "name": "iconStart", "type": "INSTANCE_SWAP" },
-        { "name": "iconStart.", "type": "BOOLEAN" },
-        { "name": "iconOnly", "type": "VARIANT", "values": ["false", "true"] }
+        { "name": "children.", "type": "VARIANT", "values": ["false", "true"] },
+        { "name": "children", "type": "TEXT" }
       ],
-      "description": "En Figma, iconStart tiene además una VARIANT iconOnly, con false y true. Con iconOnly en true, el botón solo lleva el icono de iconStart: es un cuadrado de 32, 40 o 48 px, sin relleno y sin texto, como en el código.",
-      "reason": "En el código, un botón con iconStart y sin texto se vuelve cuadrado. En Figma, apagar el texto con children. no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Va con iconStart porque el botón con solo icono usa iconStart (docs/prop-map.md)."
+      "description": "En Figma, children. es una VARIANT con false y true, y no una BOOLEAN. Con children. en false, el botón no lleva texto: es un cuadrado de 32, 40 o 48 px con el icono de iconStart, como en la historia «Solo icono».",
+      "reason": "En el código, un botón con iconStart y sin texto es cuadrado. Una BOOLEAN enseña u oculta el texto, pero no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Cambia el tipo de children., pero no su nombre, como pide el ADR-002."
     }
   ],
   "guidelines": {

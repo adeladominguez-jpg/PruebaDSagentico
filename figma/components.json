@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T14:25:35Z",
+  "syncedAt": "2026-12-16T20:42:47Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "components": {
     "Button": {
@@ -9,8 +9,12 @@
       "properties": [
         {
           "name": "children.",
-          "type": "BOOLEAN",
-          "default": true
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
         },
         {
           "name": "children",
@@ -41,6 +45,13 @@
         {
           "name": "iconStart",
           "type": "INSTANCE_SWAP",
+          "values": [
+            "Plus",
+            "Check",
+            "ArrowRight",
+            "Trash",
+            "X"
+          ],
           "default": "Trash"
         },
         {
@@ -49,17 +60,15 @@
           "default": false
         },
         {
-          "name": "iconOnly",
-          "type": "VARIANT",
-          "values": [
-            "false",
-            "true"
-          ],
-          "default": "false"
-        },
-        {
           "name": "iconEnd",
           "type": "INSTANCE_SWAP",
+          "values": [
+            "Plus",
+            "Check",
+            "ArrowRight",
+            "Trash",
+            "X"
+          ],
           "default": "ArrowRight"
         },
         {
