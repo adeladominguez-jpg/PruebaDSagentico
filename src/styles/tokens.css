@@ -251,6 +251,10 @@
   --ds-semantic-typography-label-font-size: var(--ds-font-size-sm);
   --ds-semantic-typography-label-line-height: var(--ds-line-height-500);
   --ds-semantic-typography-label-font-weight: var(--ds-font-weight-500);
+  --ds-semantic-typography-label-lg-font-family: var(--ds-font-family-sans);
+  --ds-semantic-typography-label-lg-font-size: var(--ds-font-size-base);
+  --ds-semantic-typography-label-lg-line-height: var(--ds-line-height-600);
+  --ds-semantic-typography-label-lg-font-weight: var(--ds-font-weight-500);
   --ds-semantic-typography-caption-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-caption-font-size: var(--ds-font-size-xs);
   --ds-semantic-typography-caption-line-height: var(--ds-line-height-400);
@@ -314,10 +318,10 @@
   --ds-component-button-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
   --ds-component-button-font-size-sm: var(--ds-semantic-typography-label-font-size);
   --ds-component-button-font-size-md: var(--ds-semantic-typography-label-font-size);
-  --ds-component-button-font-size-lg: var(--ds-semantic-typography-body-font-size);
+  --ds-component-button-font-size-lg: var(--ds-semantic-typography-label-lg-font-size);
   --ds-component-button-line-height-sm: var(--ds-semantic-typography-label-line-height);
   --ds-component-button-line-height-md: var(--ds-semantic-typography-label-line-height);
-  --ds-component-button-line-height-lg: var(--ds-semantic-typography-body-line-height);
+  --ds-component-button-line-height-lg: var(--ds-semantic-typography-label-lg-line-height);
   --ds-component-button-font-weight: var(--ds-semantic-typography-label-font-weight);
   --ds-component-button-padding-x-sm: var(--ds-semantic-space-md);
   --ds-component-button-padding-x-md: var(--ds-semantic-space-lg);

@@ -2,13 +2,13 @@
 
 > **Archivo generado**: no lo edites a mano. Sale de [`contracts/`](../contracts/) y [`figma/reglas.json`](../figma/reglas.json) con `npm run figma-map`.
 
-Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Todo lo que acaba en Figma va en inglés, igual que las props del código: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
+Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Cada propiedad de Figma se llama igual que su prop del código, con un punto al final o sin él (ADR-002). La única que no sale de una prop es `state`. Todo lo que acaba en Figma va en inglés: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
 
-**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (4 de ellas por una excepción de su contrato) y 22 no pasan.
+**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (5 de ellas por una excepción de su contrato) y 22 no pasan.
 
 ## Reglas
 
-Cada prop se compara con las reglas en este orden y se queda con la primera que encaja. Lo que no encaja en ninguna va como excepción en el contrato del componente, y lo aprueba una persona. Las propiedades de Figma van en el mismo orden que las props del contrato, y al final las que existen solo en Figma.
+Cada prop se compara con las reglas en este orden y se queda con la primera que encaja. Lo que no encaja en ninguna va como excepción en el contrato del componente, y lo aprueba una persona. Una excepción puede cambiar el tipo de una propiedad, pero no su nombre. Las propiedades de Figma van en el mismo orden que las props del contrato, y al final las que existen solo en Figma.
 
 | Regla | Qué dice |
 | --- | --- |
@@ -43,7 +43,7 @@ Contrato: [`contracts/button.json`](../contracts/button.json).
 
 | Prop | Propiedad en Figma | Tipo | Valores | Regla | Por qué |
 | --- | --- | --- | --- | --- | --- |
-| `children` | `children.`<br>`children` | BOOLEAN<br>TEXT | —<br>— | `optional-text` | Es un texto que no siempre sale: la BOOLEAN lo enseña u oculta y la TEXT lo cambia. Lo pinta la capa `label`, que es un texto. |
+| `children` | `children.`<br>`children` | VARIANT<br>TEXT | `false`, `true`<br>— | excepción del contrato | En el código, un botón con iconStart y sin texto es cuadrado. Una BOOLEAN enseña u oculta el texto, pero no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Cambia el tipo de children., pero no su nombre, como pide el ADR-002. |
 | `variant` | `variant` | VARIANT | `primary`, `secondary`, `ghost`, `error` | `fixed-values` | Tiene unos valores fijos: cada uno es una variante. |
 | `size` | `size` | VARIANT | `sm`, `md`, `lg` | `fixed-values` | Tiene unos valores fijos: cada uno es una variante. |
 | `iconStart` | `iconStart`<br>`iconStart.` | INSTANCE_SWAP<br>BOOLEAN | —<br>— | `icon` | Es un icono: la INSTANCE_SWAP elige cuál y, si es opcional, la BOOLEAN lo enseña u oculta. |

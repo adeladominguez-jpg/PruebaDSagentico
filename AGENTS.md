@@ -23,7 +23,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`docs/audit.md`](docs/audit.md): la auditoría del design system antes de tener reglas.
 - [`docs/adr/`](docs/adr/): las decisiones, una por archivo.
 - [`.claude/skills/`](.claude/skills/): las skills, que explican paso a paso una tarea, como pasar los tokens a Figma.
-- [`figma/variables.json`](figma/variables.json): lo que hay en Figma después de pasar los tokens, con la fecha y los id de cada variable y estilo. Lo escribe la skill `tokens-to-figma`.
+- [`figma/variables.json`](figma/variables.json) y [`figma/components.json`](figma/components.json): lo que hay en Figma, con la fecha y los id. El primero, cada variable y estilo, lo escribe la skill `tokens-to-figma`; el segundo, cada componente con su clave y sus propiedades, lo escribe `components-to-figma`.
 
 ## Tecnología
 

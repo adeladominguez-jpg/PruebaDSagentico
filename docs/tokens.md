@@ -48,7 +48,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (110)
+## Semánticos (114)
 
 ### Color de fondo
 
@@ -158,6 +158,10 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.typography.label.font-size` | `text-label`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-label-font-size` |
 | `semantic.typography.label.line-height` | `leading-label` | `--ds-semantic-typography-label-line-height` |
 | `semantic.typography.label.font-weight` | `font-label` | `--ds-semantic-typography-label-font-weight` |
+| `semantic.typography.label-lg.font-family` | `font-family-label-lg` | `--ds-semantic-typography-label-lg-font-family` |
+| `semantic.typography.label-lg.font-size` | `text-label-lg`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-label-lg-font-size` |
+| `semantic.typography.label-lg.line-height` | `leading-label-lg` | `--ds-semantic-typography-label-lg-line-height` |
+| `semantic.typography.label-lg.font-weight` | `font-label-lg` | `--ds-semantic-typography-label-lg-font-weight` |
 | `semantic.typography.caption.font-family` | `font-family-caption` | `--ds-semantic-typography-caption-font-family` |
 | `semantic.typography.caption.font-size` | `text-caption`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-caption-font-size` |
 | `semantic.typography.caption.line-height` | `leading-caption` | `--ds-semantic-typography-caption-line-height` |

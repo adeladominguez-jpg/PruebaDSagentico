@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-15T14:36:11Z",
+  "syncedAt": "2026-12-16T15:46:44Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -1475,7 +1475,7 @@
           "aliasOf": "color.gray.700",
           "codeSyntax": "var(--ds-semantic-color-icon-neutral)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/neutral/subtle": {
@@ -1485,7 +1485,7 @@
           "aliasOf": "color.gray.500",
           "codeSyntax": "var(--ds-semantic-color-icon-neutral-subtle)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/neutral/inverted": {
@@ -1495,7 +1495,7 @@
           "aliasOf": "color.white",
           "codeSyntax": "var(--ds-semantic-color-icon-neutral-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/neutral/disabled": {
@@ -1505,7 +1505,7 @@
           "aliasOf": "color.gray.300",
           "codeSyntax": "var(--ds-semantic-color-icon-neutral-disabled)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/brand": {
@@ -1515,7 +1515,7 @@
           "aliasOf": "color.brand.700",
           "codeSyntax": "var(--ds-semantic-color-icon-brand)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/brand/inverted": {
@@ -1525,7 +1525,7 @@
           "aliasOf": "color.gray.950",
           "codeSyntax": "var(--ds-semantic-color-icon-brand-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/info": {
@@ -1535,7 +1535,7 @@
           "aliasOf": "color.blue.600",
           "codeSyntax": "var(--ds-semantic-color-icon-info)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/info/inverted": {
@@ -1545,7 +1545,7 @@
           "aliasOf": "color.white",
           "codeSyntax": "var(--ds-semantic-color-icon-info-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/success": {
@@ -1555,7 +1555,7 @@
           "aliasOf": "color.green.700",
           "codeSyntax": "var(--ds-semantic-color-icon-success)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/success/inverted": {
@@ -1565,7 +1565,7 @@
           "aliasOf": "color.white",
           "codeSyntax": "var(--ds-semantic-color-icon-success-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/warning": {
@@ -1575,7 +1575,7 @@
           "aliasOf": "color.orange.700",
           "codeSyntax": "var(--ds-semantic-color-icon-warning)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/warning/inverted": {
@@ -1585,7 +1585,7 @@
           "aliasOf": "color.gray.950",
           "codeSyntax": "var(--ds-semantic-color-icon-warning-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/danger": {
@@ -1595,7 +1595,7 @@
           "aliasOf": "color.red.600",
           "codeSyntax": "var(--ds-semantic-color-icon-danger)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/icon/danger/inverted": {
@@ -1605,7 +1605,7 @@
           "aliasOf": "color.white",
           "codeSyntax": "var(--ds-semantic-color-icon-danger-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "color/border/neutral": {
@@ -1904,6 +1904,46 @@
           "type": "FLOAT",
           "aliasOf": "font-weight.500",
           "codeSyntax": "var(--ds-semantic-typography-label-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "typography/label-lg/font-family": {
+          "id": "VariableID:39:2",
+          "token": "semantic.typography.label-lg.font-family",
+          "type": "STRING",
+          "aliasOf": "font-family.sans",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-family)",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "typography/label-lg/font-size": {
+          "id": "VariableID:39:3",
+          "token": "semantic.typography.label-lg.font-size",
+          "type": "FLOAT",
+          "aliasOf": "font-size.base",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "typography/label-lg/line-height": {
+          "id": "VariableID:39:4",
+          "token": "semantic.typography.label-lg.line-height",
+          "type": "FLOAT",
+          "aliasOf": "line-height.600",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ]
+        },
+        "typography/label-lg/font-weight": {
+          "id": "VariableID:39:5",
+          "token": "semantic.typography.label-lg.font-weight",
+          "type": "FLOAT",
+          "aliasOf": "font-weight.500",
+          "codeSyntax": "var(--ds-semantic-typography-label-lg-font-weight)",
           "scopes": [
             "FONT_WEIGHT"
           ]
@@ -2363,7 +2403,7 @@
           "aliasOf": "semantic.color.icon.brand.$root",
           "codeSyntax": "var(--ds-component-button-icon-brand)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "button/icon/brand/inverted": {
@@ -2373,7 +2413,7 @@
           "aliasOf": "semantic.color.icon.brand.inverted",
           "codeSyntax": "var(--ds-component-button-icon-brand-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "button/icon/neutral": {
@@ -2383,7 +2423,7 @@
           "aliasOf": "semantic.color.icon.neutral.$root",
           "codeSyntax": "var(--ds-component-button-icon-neutral)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "button/icon/neutral/disabled": {
@@ -2393,7 +2433,7 @@
           "aliasOf": "semantic.color.icon.neutral.disabled",
           "codeSyntax": "var(--ds-component-button-icon-neutral-disabled)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "button/icon/danger/inverted": {
@@ -2403,7 +2443,7 @@
           "aliasOf": "semantic.color.icon.danger.inverted",
           "codeSyntax": "var(--ds-component-button-icon-danger-inverted)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "button/border/neutral/strong": {
@@ -2460,7 +2500,7 @@
           "id": "VariableID:7:28",
           "token": "component.button.font-size.lg",
           "type": "FLOAT",
-          "aliasOf": "semantic.typography.body.font-size",
+          "aliasOf": "semantic.typography.label-lg.font-size",
           "codeSyntax": "var(--ds-component-button-font-size-lg)",
           "scopes": [
             "FONT_SIZE"
@@ -2490,7 +2530,7 @@
           "id": "VariableID:7:31",
           "token": "component.button.line-height.lg",
           "type": "FLOAT",
-          "aliasOf": "semantic.typography.body.line-height",
+          "aliasOf": "semantic.typography.label-lg.line-height",
           "codeSyntax": "var(--ds-component-button-line-height-lg)",
           "scopes": [
             "LINE_HEIGHT"
@@ -2705,7 +2745,7 @@
           "aliasOf": "semantic.color.icon.neutral.subtle",
           "codeSyntax": "var(--ds-component-input-icon-neutral-subtle)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "input/icon/danger": {
@@ -2715,7 +2755,7 @@
           "aliasOf": "semantic.color.icon.danger.$root",
           "codeSyntax": "var(--ds-component-input-icon-danger)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "input/border/neutral/strong": {
@@ -3038,7 +3078,7 @@
           "aliasOf": "semantic.color.icon.brand.$root",
           "codeSyntax": "var(--ds-component-card-icon-brand)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "card/border/neutral": {
@@ -3323,7 +3363,7 @@
           "aliasOf": "semantic.color.icon.neutral.subtle",
           "codeSyntax": "var(--ds-component-badge-icon-neutral-subtle)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "badge/icon/info": {
@@ -3333,7 +3373,7 @@
           "aliasOf": "semantic.color.icon.info.$root",
           "codeSyntax": "var(--ds-component-badge-icon-info)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "badge/icon/success": {
@@ -3343,7 +3383,7 @@
           "aliasOf": "semantic.color.icon.success.$root",
           "codeSyntax": "var(--ds-component-badge-icon-success)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "badge/icon/warning": {
@@ -3353,7 +3393,7 @@
           "aliasOf": "semantic.color.icon.warning.$root",
           "codeSyntax": "var(--ds-component-badge-icon-warning)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "badge/icon/danger": {
@@ -3363,7 +3403,7 @@
           "aliasOf": "semantic.color.icon.danger.$root",
           "codeSyntax": "var(--ds-component-badge-icon-danger)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "badge/font-size/sm": {
@@ -3575,7 +3615,7 @@
           "aliasOf": "semantic.color.icon.danger.$root",
           "codeSyntax": "var(--ds-component-textarea-icon-danger)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "textarea/border/neutral/strong": {
@@ -4031,7 +4071,7 @@
           "aliasOf": "semantic.color.icon.neutral.$root",
           "codeSyntax": "var(--ds-component-toast-icon-neutral)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "toast/icon/info": {
@@ -4041,7 +4081,7 @@
           "aliasOf": "semantic.color.icon.info.$root",
           "codeSyntax": "var(--ds-component-toast-icon-info)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "toast/icon/success": {
@@ -4051,7 +4091,7 @@
           "aliasOf": "semantic.color.icon.success.$root",
           "codeSyntax": "var(--ds-component-toast-icon-success)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "toast/icon/warning": {
@@ -4061,7 +4101,7 @@
           "aliasOf": "semantic.color.icon.warning.$root",
           "codeSyntax": "var(--ds-component-toast-icon-warning)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "toast/icon/danger": {
@@ -4071,7 +4111,7 @@
           "aliasOf": "semantic.color.icon.danger.$root",
           "codeSyntax": "var(--ds-component-toast-icon-danger)",
           "scopes": [
-            "STROKE_COLOR"
+            "SHAPE_FILL"
           ]
         },
         "toast/border/neutral": {
@@ -4247,6 +4287,10 @@
     "typography/label": {
       "id": "S:ee84f57be8afa0303ced8708860892bf8d4beaea,",
       "token": "semantic.typography.label"
+    },
+    "typography/label-lg": {
+      "id": "S:77e8592bdf58563d28952c4d5430352dbe4f3ff4,",
+      "token": "semantic.typography.label-lg"
     },
     "typography/caption": {
       "id": "S:67cf073e317d1054788795cc70565a66ca941353,",

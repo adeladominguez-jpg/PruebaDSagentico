@@ -51,11 +51,19 @@ description: Pasa un componente de src/components a Figma, en su propia página,
 ### 2. Las propiedades, como dice el mapa
 
 - **Exactamente como en `docs/figma-map.md`:** sus nombres, sus tipos, sus valores y su orden. Ni una más ni una menos.
+- **Cada propiedad se llama como una prop del código,** con su punto al final si lo lleva, como `iconStart.` (ADR-002).
+  - La única que no sale de una prop es `state`.
+  - Si el mapa trae otra, para y no la crees: choca con el ADR-002. Avisa del choque y propón un ADR nuevo.
 - **El valor por defecto de cada propiedad y el contenido de ejemplo salen de las `args` de la historia principal:** los textos, los iconos y lo que va en `children` o en `footer`.
   - Nunca se inventan.
   - Una prop que no está en las `args` toma el valor por defecto de su contrato (`default`).
   - Si una variante necesita otro texto, sale de su propia historia, como «Cancelar» en `secondary`, de la historia `Secundario`.
   - Si la historia principal no lleva algo que está oculto por defecto, como un icono o un texto de ayuda, sale de la primera historia que lo lleve. Si no lo lleva ninguna, para y pregunta.
+- **Cada INSTANCE_SWAP ofrece los mismos iconos que su control de Storybook,** en el mismo orden: son sus valores preferidos (`preferredValues`).
+  - En Button, `iconStart` e `iconEnd` ofrecen `Plus`, `Check`, `ArrowRight`, `Trash` y `X`.
+  - La opción «Ninguno» del control es su BOOLEAN con punto, como `iconStart.`: no va en la lista.
+  - Si el control no tiene lista, ofrece los iconos que salen en sus historias.
+  - Si falta alguno en la página `Icons`, pídelo a `icons-to-figma`.
 - **Lo que lleva dentro otro componente es una instancia de ese componente,** como un botón de cerrar o los botones de un `footer`.
   - Sus propiedades van puestas como en el código. Por ejemplo, el botón Cerrar de Dialog es un `Button` en `ghost` y `sm`, con el icono `X`.
 
@@ -84,6 +92,7 @@ description: Pasa un componente de src/components a Figma, en su propia página,
   - Son las variables de la colección `Component` de su contrato, como `button/background/brand` o `button/padding-x/md`. Su id está en `figma/variables.json`.
   - Las sombras usan su estilo de `elevation`: lo dice `notVariables` en `figma/variables.json`.
   - El ancho y el alto de los iconos van enlazados a la variable `icon-size` del componente.
+  - El color de cada icono va en el relleno de su capa `SVG`, enlazado a la variable `icon` del componente, como `button/icon/brand/inverted`. El trazo de los iconos es una forma rellena (`icons-to-figma`, paso 4): no hay trazo que pintar.
 - **Las medidas del componente no tienen tokens:** su alto, su ancho o el cuadrado de un icono.
   - Van con el número que tienen en el código.
   - Cuáles son lo dice «Lo que usa la escala de Tailwind», en `docs/componentes.md`.
@@ -125,18 +134,22 @@ Una **booleana de estado** es una VARIANT de `false` y `true` cuya prop es un es
 
 - **Filas:** las dos primeras VARIANT del mapa, en su orden, sin contar `state` ni las booleanas de estado.
   - La primera es el grupo de fuera, y la segunda, el de dentro.
-  - Por ejemplo, `variant` agrupa a `primary`, `secondary`, `ghost` y `error`, y dentro de cada una van `sm`, `md` y `lg`.
-- **Columnas:** las demás VARIANT del mapa, en su orden, cada una un nivel de grupo, como `fullWidth`.
-  - Las booleanas que no son estados, como `fullWidth`, son un nivel de grupo.
+  - Por ejemplo, en Button, `children.` agrupa a `true` y `false`, y dentro de cada uno van `primary`, `secondary`, `ghost` y `error`.
+- **Columnas:** las demás VARIANT del mapa, en su orden, cada una un nivel de grupo, como `size` y `fullWidth`.
+  - Las booleanas que no son estados, como `children.` o `fullWidth`, son un nivel de grupo.
 - **El último nivel de columnas:**
   - primero, una columna por cada valor de `state`, con las booleanas de estado en `false`;
   - después, una columna por cada booleana de estado: esa en `true`, las demás en `false` y `state` en su valor por defecto.
+- **En cada nivel, primero va el valor por defecto,** y después los demás, en el orden del mapa. Por eso, en Button, `children.: true` va antes que `children.: false`, y `md` antes que `sm`.
+  - Figma usa como variante por defecto la de arriba a la izquierda: es la que sale al poner el componente en un diseño. Tiene que llevar los valores por defecto (paso 2).
+  - Solo cambia el sitio de cada variante en la cuadrícula: los valores de cada propiedad siguen en el orden del mapa.
 - **Todos los grupos de un mismo nivel tienen las mismas columnas.**
 
 Por ejemplo, Button:
 
-- **Filas:** 12, de `primary`, `secondary`, `ghost` y `error`, cada una con `sm`, `md` y `lg`.
-- **Columnas:** 10, de `fullWidth: false` y `fullWidth: true`, cada una con `default`, `hover`, `focus`, `pressed` y `disabled: true`.
+- **Filas:** 8. Primero, `children.: true`, y después, `children.: false`. Dentro de cada una, `primary`, `secondary`, `ghost` y `error`.
+- **Columnas:** 30, de `md`, `sm` y `lg`. Dentro de cada una, `fullWidth: false` y `fullWidth: true`, y dentro de estas, `default`, `hover`, `focus`, `pressed` y `disabled: true`.
+- **Arriba a la izquierda:** `children.: true`, `primary`, `md`, `fullWidth: false`, `disabled: false` y `default`, los valores por defecto.
 
 ### Las etiquetas
 
@@ -151,7 +164,7 @@ Por ejemplo, Button:
   - en las columnas, horizontal y encima;
   - en las filas, vertical y a la izquierda.
 - **Su etiqueta va centrada junto al corchete.**
-- **Un grupo es un valor que tiene otro nivel dentro,** como `primary`, que tiene `sm`, `md` y `lg`. Las filas y las columnas del último nivel solo llevan su etiqueta.
+- **Un grupo es un valor que tiene otro nivel dentro,** como `children.: true`, que tiene `primary`, `secondary`, `ghost` y `error`. Las filas y las columnas del último nivel solo llevan su etiqueta.
 
 ### Las casillas
 
@@ -170,13 +183,26 @@ Por ejemplo, Button:
 ## Al acabar
 
 1. **Compara cada variante principal con su historia.**
-   - Las variantes principales son los valores de la primera VARIANT del mapa, como `primary`, `secondary`, `ghost` y `error` en Button.
+   - Las variantes principales son los valores de `variant`, como `primary`, `secondary`, `ghost` y `error` en Button. Si el componente no tiene `variant`, son los de la primera VARIANT del mapa.
    - Haz una captura de cada una y ponla al lado de la captura de la historia que la enseña.
    - Si no se parecen (el contenido, el tamaño, el color, el texto, qué se ve y qué no), arréglalo antes de seguir.
 2. **Comprueba la cuadrícula con una captura:**
    - el título y la línea están dentro del marco;
    - no hay casillas vacías ni variantes fuera de su sitio;
    - cada grupo tiene su corchete.
+3. **Comprueba los nombres y la variante por defecto:**
+   - no hay dos variantes con el mismo nombre;
+   - la variante de arriba a la izquierda lleva los valores por defecto;
+   - una instancia de prueba sale con esos valores y cambia como su historia al tocar cada VARIANT. Bórrala al acabar.
+4. **Compara las propiedades con el panel Controls de Storybook.**
+   - Abre la historia principal en Storybook y mira la lista del panel Controls: cada fila es una prop del código. Las obligatorias llevan un asterisco, como `label*`, que no cuenta en el nombre.
+   - Cada propiedad de Figma, salvo `state`, tiene su fila con el mismo nombre, sin el punto del final: `iconStart.` va con `iconStart`.
+   - Si una no la tiene, no sale del código: para, porque choca con el ADR-002, y avisa antes de seguir.
+   - Cada propiedad ofrece lo mismo que su control:
+     - una VARIANT, los mismos valores que sus opciones;
+     - una INSTANCE_SWAP, los mismos iconos que su lista y en el mismo orden, sin «Ninguno»;
+     - una TEXT, un texto que se escribe. Si Storybook pide editarlo como JSON («Edit … as JSON»), avisa: su historia necesita `control: 'text'`.
+   - Cada fila está también en el mapa, con su propiedad o con «—». Si falta una, avisa: el contrato no tiene esa prop.
 
 ## Lo que no resuelve el mapa
 
@@ -191,7 +217,7 @@ Por ejemplo, Button:
 - **`figma/components.json`:** cada componente que hay en Figma, con:
   - su clave;
   - su archivo de código;
-  - y sus propiedades tal como han quedado en Figma, en su orden, cada una con su nombre, su tipo, sus valores y su valor por defecto.
+  - y sus propiedades tal como han quedado en Figma, en su orden, cada una con su nombre, su tipo, sus valores (en una INSTANCE_SWAP, los iconos que ofrece) y su valor por defecto.
 
   ```json
   {
@@ -203,10 +229,10 @@ Por ejemplo, Button:
         "id": "12:34",
         "file": "src/components/Button.tsx",
         "properties": [
-          { "name": "children.", "type": "BOOLEAN", "default": true },
+          { "name": "children.", "type": "VARIANT", "values": ["false", "true"], "default": "true" },
           { "name": "children", "type": "TEXT", "default": "Guardar" },
           { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost", "error"], "default": "primary" },
-          { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Trash" },
+          { "name": "iconStart", "type": "INSTANCE_SWAP", "values": ["Plus", "Check", "ArrowRight", "Trash", "X"], "default": "Trash" },
           { "name": "iconStart.", "type": "BOOLEAN", "default": false }
         ]
       }
@@ -226,10 +252,13 @@ Antes de terminar, comprueba:
 - [ ] Se ve igual que su historia de Storybook.
 - [ ] Todos los nombres en Figma están en inglés.
 - [ ] Cada propiedad es igual que en el mapa, con el valor por defecto de la historia principal.
+- [ ] Cada propiedad, salvo `state`, tiene su fila en el panel Controls de la historia principal, con el mismo nombre sin el punto del final, y ofrece lo mismo que su control: los mismos valores, los mismos iconos o un texto.
+- [ ] No hay dos variantes con el mismo nombre, y la de arriba a la izquierda lleva los valores por defecto.
 - [ ] Ningún texto ni contenido es inventado.
 - [ ] Los componentes de dentro son instancias.
 - [ ] Los textos llevan su estilo de texto.
 - [ ] No hay ningún valor suelto.
+- [ ] El color de cada icono va en el relleno de su capa `SVG`.
 - [ ] Las capas llevan los nombres de `anatomy`, en inglés.
 - [ ] La cuadrícula está dentro de un marco con el título y la línea, sin descripción.
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.

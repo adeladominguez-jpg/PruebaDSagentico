@@ -225,6 +225,18 @@
       "Un botón que sea un enlace o que muestre que está cargando."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "children",
+      "figma": [
+        { "name": "children.", "type": "VARIANT", "values": ["false", "true"] },
+        { "name": "children", "type": "TEXT" }
+      ],
+      "description": "En Figma, children. es una VARIANT con false y true, y no una BOOLEAN. Con children. en false, el botón no lleva texto: es un cuadrado de 32, 40 o 48 px con el icono de iconStart, como en la historia «Solo icono».",
+      "reason": "En el código, un botón con iconStart y sin texto es cuadrado. Una BOOLEAN enseña u oculta el texto, pero no quita el relleno, y el botón mediría 50 × 40 px en vez de 40 × 40: solo una VARIANT puede cambiar el tamaño. Cambia el tipo de children., pero no su nombre, como pide el ADR-002."
+    }
+  ],
   "guidelines": {
     "do": [
       "Un solo primary por grupo de acciones: es la acción principal. Las demás van en secondary o, si pesan menos, en ghost.",

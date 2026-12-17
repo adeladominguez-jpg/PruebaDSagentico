@@ -10,7 +10,8 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { Button } from '@/components'
 import { recorrerConTab } from '../stories/teclado'
 
-// Iconos que se pueden elegir desde el panel de controles.
+// Iconos que se pueden elegir desde el panel de controles. En Figma, iconStart
+// e iconEnd ofrecen los mismos, en el mismo orden.
 const icons = {
   Ninguno: undefined,
   IconPlus,
@@ -33,6 +34,8 @@ const meta = {
     onClick: fn(),
   },
   argTypes: {
+    // El texto del botón se escribe tal cual, como en Figma.
+    children: { control: 'text' },
     variant: {
       control: 'inline-radio',
       options: ['primary', 'secondary', 'ghost', 'error'],

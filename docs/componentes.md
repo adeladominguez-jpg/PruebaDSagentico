@@ -11,15 +11,15 @@ import { Button, Card, type ButtonProps } from '@/components'
 - **Un componente nuevo** suma su línea en el índice, con el tipo de sus props.
 - **`@/components/Button` no funciona,** para que todo pase por el índice.
 
-| Componente | Storybook | Solo tokens | Accesibilidad | Contrato |
-| --- | :---: | :---: | :---: | :---: |
-| Badge | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ |
-| Dialog | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ |
-| Toast | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Figma |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Badge | ✅ | ✅ | ✅ | ✅ | — |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ | — |
+| Dialog | ✅ | ✅ | ✅ | ✅ | — |
+| Input | ✅ | ✅ | ✅ | ✅ | — |
+| Textarea | ✅ | ✅ | ✅ | ✅ | — |
+| Toast | ✅ | ✅ | ✅ | ✅ | — |
 
 - **Storybook:** ✅ si el componente tiene historia en Storybook.
 - **Solo tokens:** ✅ si todos sus colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token, como pide el principio 1 del ADR-001 (`docs/adr/001-alcance.md`). Lo comprueba una búsqueda en el código.
@@ -31,6 +31,7 @@ import { Button, Card, type ButtonProps } from '@/components'
 
   Además, el panel **Accessibility** de Storybook da 0 fallos en todas sus historias. Hoy se comprueba solo en modo claro, porque el modo oscuro todavía no existe. Cuando exista, hay que volver a comprobar las cuatro reglas en oscuro.
 - **Contrato:** ✅ si el componente tiene su contrato en `contracts/` (por ejemplo, `contracts/button.json`), cumple el esquema `contracts/contract.schema.json` y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. El contrato dice para qué sirve el componente, sus props, estados, partes, tokens y accesibilidad, qué se puede cambiar en una pantalla y sus reglas de uso: cómo se usa bien (`guidelines`) y cómo se escriben sus textos (`content`).
+- **Figma:** ✅ si el componente está en Figma, pasado con `components-to-figma` y apuntado en `figma/components.json`.
 
 ## Lo que usa la escala de Tailwind
 
