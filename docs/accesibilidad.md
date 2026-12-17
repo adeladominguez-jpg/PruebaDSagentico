@@ -4,6 +4,8 @@ La accesibilidad engloba muchos criterios (las pautas WCAG 2.2, la referencia in
 
 Cada componente de `src/components/` tiene que cumplir las cuatro, en modo claro y en modo oscuro. Así lo pide el principio 3 del [ADR-001](adr/001-alcance.md). Al final hay una tabla con lo que no se cubre.
 
+Para revisar un componente o una pantalla con las cuatro reglas está la skill [`ds-a11y-checker`](../.claude/skills/ds-a11y-checker/SKILL.md): da un informe por regla y arregla lo que falle.
+
 ## 1. Contraste
 
 *Criterios 1.4.3 y 1.4.11 de WCAG 2.2.*
