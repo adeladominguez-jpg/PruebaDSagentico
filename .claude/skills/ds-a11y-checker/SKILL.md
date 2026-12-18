@@ -61,7 +61,7 @@ description: Revisa la accesibilidad de un componente de src/components o de una
      - Cada historia se ve sola en `http://localhost:6006/iframe.html?id=<id>&viewMode=story`.
      - El id junta su `title` y el nombre de la historia, en minúsculas y con guiones: `componentes-button--teclado`.
      - La lista de sus historias está en `http://localhost:6006/index.json`: las entradas de tipo `story` con su `title`, como `Componentes/Button`.
-   - **Una pantalla:** con `npm run dev`, que al arrancar escribe la dirección de la app. La pantalla está en esa dirección, con `#/` y el nombre del archivo sin `.tsx` al final: `http://localhost:5173/#/antes`.
+   - **Una pantalla:** con `npm run dev`, que al arrancar escribe la dirección de la app. La pantalla está en esa dirección, con `#/` y el nombre del archivo sin `.tsx` al final: `http://localhost:3000/#/antes`.
 3. **Manéjalo con un navegador que se controle desde fuera, como Playwright.** Así lees los resultados sin mirar la pantalla, y las teclas son pulsaciones de verdad.
    - Si no tienes ninguno, pide a la persona que mire en Storybook las pestañas Interactions y Accessibility de cada historia.
    - Lo que no hayas podido comprobar tú, apúntalo en el informe.
