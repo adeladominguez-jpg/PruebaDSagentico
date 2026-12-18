@@ -1,6 +1,6 @@
 # Estado de los componentes
 
-Una fila por componente de `src/components/`.
+Una fila por componente de `src/components/`. Un componente nuevo se crea con la skill `ds-component-creator` (`.claude/skills/ds-component-creator/SKILL.md`), que también añade su fila.
 
 Todos se importan desde el índice `src/components/index.ts`, siempre con el alias `@/components`:
 
