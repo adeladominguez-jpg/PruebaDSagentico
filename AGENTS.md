@@ -22,6 +22,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - [`src/stories/`](src/stories/): las páginas de fundamentos y de estado de Storybook.
 - [`docs/audit.md`](docs/audit.md): la auditoría del design system antes de tener reglas.
 - [`docs/adr/`](docs/adr/): las decisiones, una por archivo.
+- [`evals/`](evals/): los evals, que miden cuántas veces acierta Claude con el design system. **Solo se lee para corregir, nunca al construir** un componente, una pantalla o un prototipo.
 - [`.claude/skills/`](.claude/skills/): las skills, que explican paso a paso una tarea, como pasar los tokens a Figma.
 - [`figma/variables.json`](figma/variables.json) y [`figma/components.json`](figma/components.json): lo que hay en Figma, con la fecha y los id. El primero, cada variable y estilo, lo escribe la skill `tokens-to-figma`; el segundo, cada componente con su clave y sus propiedades, lo escribe `components-to-figma`.
 
