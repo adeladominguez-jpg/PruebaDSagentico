@@ -135,7 +135,10 @@
     "notes": [
       "Nombre: el texto (label), que es obligatorio y nunca va vacío. Va dentro de la etiqueta de HTML, así que también se puede pulsar.",
       "El lector dice el nombre, que es un interruptor y si está activado, porque es una casilla de HTML con role=\"switch\". No pases aria-checked: el navegador ya lo dice con checked.",
-      "La bola está oculta al lector de pantalla (aria-hidden)."
+      "La bola está oculta al lector de pantalla (aria-hidden).",
+      "Contraste: sus colores de texto y de borde pasan en docs/contraste.md. El texto, con 17,74:1 (mínimo 4,5:1); el borde de la pista, desde 4,39:1 (desactivado y con el ratón encima, mínimo 3:1). La bola, que es un fondo sobre otro y no sale en ese archivo, desde 8,39:1 (activado y con el ratón encima). Lo desactivado con disabled no necesita contraste.",
+      "Foco: el anillo doble tiene 9,03:1 entre sus dos anillos (mínimo 9:1), así que pasa 3:1 sobre cualquier fondo.",
+      "Storybook: la historia Teclado da PASS (Tab, Mayúsculas + Tab, Espacio, orden y anillo doble), y el panel Accessibility da 0 fallos en sus 5 historias."
     ]
   },
   "usage": {
