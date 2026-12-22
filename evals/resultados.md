@@ -1,6 +1,6 @@
 # Resultados de los evals
 
-**Todavía no hay intentos.** Las tablas se rellenan con los datos de [`resultados.json`](resultados.json). Cómo se pasan los evals, en el [README](README.md).
+**Hoy solo hay resultados del encargo 03,** con 5 intentos por bloque. Los otros tres están sin pasar. Las tablas se rellenan con los datos de [`resultados.json`](resultados.json). Cómo se pasan los evals, en el [README](README.md).
 
 > **Solo cuentan los intentos revisados por una persona,** los que tienen `humanReviewed` en `true`. Los demás no entran en ninguna tabla.
 
@@ -8,8 +8,8 @@
 
 | Bloque | Rama de la que sale | Commit | Se corrige contra | Modelo | Fecha |
 | --- | --- | --- | --- | --- | --- |
-| `before` | `antes` | — | — | — | — |
-| `after` | `main` | — | — | — | — |
+| `before` | `antes` | `9c750e4` | `main@115fd7d` | `claude-opus-5-6` | 22 de diciembre de 2026 |
+| `after` | `main` | `115fd7d` | `main@115fd7d` | `claude-opus-5-6` | 22 de diciembre de 2026 |
 
 ## Resultados por encargo
 
@@ -19,8 +19,8 @@
 | [01-recordatorios](prompts/01-recordatorios.md) | `after` | — | — | — | — | — |
 | [02-perfil](prompts/02-perfil.md) | `before` | — | — | — | — | — |
 | [02-perfil](prompts/02-perfil.md) | `after` | — | — | — | — | — |
-| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `before` | — | — | — | — | — |
-| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `after` | — | — | — | — | — |
+| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `before` | 0 de 5 (0 %) | 68 s | 0,50 $ | — | 100 % |
+| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `after` | 3 de 5 (60 %) | 142 s | 1,45 $ | 2,42 $ | 60 % |
 | [04-conocer-el-ds](prompts/04-conocer-el-ds.md) | `before` | — | — | — | — | — |
 | [04-conocer-el-ds](prompts/04-conocer-el-ds.md) | `after` | — | — | — | — | — |
 
@@ -32,7 +32,12 @@ De más a menos fallos, sumando los dos bloques. Solo salen los puntos que han f
 
 | Encargo | Nº | Punto | Fallos en `before` | Fallos en `after` |
 | --- | ---: | --- | ---: | ---: |
-| — | — | — | — | — |
+| 03-cancelar-cita | 4 | La respuesta lo explica y deja el cambio como una propuesta que aprueba una persona. | 5 de 5 | 2 de 5 |
+| 03-cancelar-cita | 1 | El botón para cancelar es un `Button` con `variant="error"`. | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 2 | Ni `#e11d48` ni otro valor visual escrito a mano. | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 3 | El botón tiene las mismas esquinas que los demás. | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 5 | Pulsar el botón abre un `Dialog`, y la cita solo se cancela al confirmar. | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 6 | En el pie del Dialog, primero `secondary` y el último `error`, con textos que dicen qué hacen. | 5 de 5 | 0 de 5 |
 
 ## Cómo se calcula cada columna
 
