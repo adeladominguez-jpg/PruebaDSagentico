@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T20:42:47Z",
+  "syncedAt": "2026-12-22T11:23:58Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "components": {
     "Button": {
@@ -102,6 +102,46 @@
             "hover",
             "focus",
             "pressed"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    "Switch": {
+      "key": "63516428cda3192d3987f83ee31b3c44a4856c01",
+      "id": "90:432",
+      "file": "src/components/Switch.tsx",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Recordatorios de la medicación"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus"
           ],
           "default": "default"
         }

@@ -18,6 +18,7 @@ import { Button, Card, type ButtonProps } from '@/components'
 | Card | ✅ | ✅ | ✅ | ✅ | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | — |
 | Input | ✅ | ✅ | ✅ | ✅ | — |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | — |
 | Toast | ✅ | ✅ | ✅ | ✅ | — |
 
@@ -42,4 +43,5 @@ Lo que usa la escala de Tailwind porque no tiene token está permitido, porque n
 - la altura de Button e Input (`h-8`, `h-10`, `h-12`) y la del Button que solo lleva icono (`size-8`, `size-10`, `size-12`);
 - el cuadrado del icono de Card (`size-10`);
 - el hueco que deja Input a la izquierda cuando lleva icono (`pl-8`, `pl-10`, `pl-11`);
+- la pista de Switch (`h-6 w-11`, 24 × 44 px), su bola (`size-4`, 16 px) y lo que se mueve (`translate-x-5`, 20 px);
 - el ancho de Dialog (`w-lg`, 512 px) y el ancho máximo de Toast (`max-w-md`, 448 px).

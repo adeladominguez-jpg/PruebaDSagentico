@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T15:46:44Z",
+  "syncedAt": "2026-12-22T11:23:58Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -4262,6 +4262,222 @@
           "codeSyntax": "var(--ds-component-toast-icon-size)",
           "scopes": [
             "WIDTH_HEIGHT"
+          ]
+        },
+        "switch/background/neutral": {
+          "id": "VariableID:89:127",
+          "token": "component.switch.background.neutral.$root",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.neutral.$root",
+          "codeSyntax": "var(--ds-component-switch-background-neutral)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/background/neutral/inverted": {
+          "id": "VariableID:89:128",
+          "token": "component.switch.background.neutral.inverted",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.neutral.inverted",
+          "codeSyntax": "var(--ds-component-switch-background-neutral-inverted)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/background/neutral/hover": {
+          "id": "VariableID:89:129",
+          "token": "component.switch.background.neutral.hover",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.neutral.hover",
+          "codeSyntax": "var(--ds-component-switch-background-neutral-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/background/neutral/disabled": {
+          "id": "VariableID:89:130",
+          "token": "component.switch.background.neutral.disabled",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.neutral.disabled",
+          "codeSyntax": "var(--ds-component-switch-background-neutral-disabled)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/background/brand": {
+          "id": "VariableID:89:131",
+          "token": "component.switch.background.brand.$root",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.brand.$root",
+          "codeSyntax": "var(--ds-component-switch-background-brand)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/background/brand/hover": {
+          "id": "VariableID:89:132",
+          "token": "component.switch.background.brand.hover",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.background.brand.hover",
+          "codeSyntax": "var(--ds-component-switch-background-brand-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "switch/text/neutral": {
+          "id": "VariableID:89:133",
+          "token": "component.switch.text.neutral.$root",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.text.neutral.$root",
+          "codeSyntax": "var(--ds-component-switch-text-neutral)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        "switch/text/neutral/disabled": {
+          "id": "VariableID:89:134",
+          "token": "component.switch.text.neutral.disabled",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.text.neutral.disabled",
+          "codeSyntax": "var(--ds-component-switch-text-neutral-disabled)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        "switch/border/neutral/strong": {
+          "id": "VariableID:89:135",
+          "token": "component.switch.border.neutral.strong",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.border.neutral.strong",
+          "codeSyntax": "var(--ds-component-switch-border-neutral-strong)",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        },
+        "switch/border/brand": {
+          "id": "VariableID:89:136",
+          "token": "component.switch.border.brand",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.border.brand",
+          "codeSyntax": "var(--ds-component-switch-border-brand)",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        },
+        "switch/border/focus": {
+          "id": "VariableID:89:137",
+          "token": "component.switch.border.focus.$root",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.border.focus.$root",
+          "codeSyntax": "var(--ds-component-switch-border-focus)",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        },
+        "switch/border/focus/inverted": {
+          "id": "VariableID:89:138",
+          "token": "component.switch.border.focus.inverted",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.border.focus.inverted",
+          "codeSyntax": "var(--ds-component-switch-border-focus-inverted)",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        },
+        "switch/font-size": {
+          "id": "VariableID:89:139",
+          "token": "component.switch.font-size",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.label-lg.font-size",
+          "codeSyntax": "var(--ds-component-switch-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "switch/line-height": {
+          "id": "VariableID:89:140",
+          "token": "component.switch.line-height",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.label-lg.line-height",
+          "codeSyntax": "var(--ds-component-switch-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ]
+        },
+        "switch/font-weight": {
+          "id": "VariableID:89:141",
+          "token": "component.switch.font-weight",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.label-lg.font-weight",
+          "codeSyntax": "var(--ds-component-switch-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "switch/padding": {
+          "id": "VariableID:89:142",
+          "token": "component.switch.padding",
+          "type": "FLOAT",
+          "aliasOf": "semantic.space.xs",
+          "codeSyntax": "var(--ds-component-switch-padding)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        "switch/gap": {
+          "id": "VariableID:89:143",
+          "token": "component.switch.gap",
+          "type": "FLOAT",
+          "aliasOf": "semantic.space.sm",
+          "codeSyntax": "var(--ds-component-switch-gap)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        "switch/radius": {
+          "id": "VariableID:89:144",
+          "token": "component.switch.radius",
+          "type": "FLOAT",
+          "aliasOf": "semantic.radius.full",
+          "codeSyntax": "var(--ds-component-switch-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        },
+        "switch/border-width/default": {
+          "id": "VariableID:89:145",
+          "token": "component.switch.border-width.default",
+          "type": "FLOAT",
+          "aliasOf": "semantic.border-width.default",
+          "codeSyntax": "var(--ds-component-switch-border-width-default)",
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        },
+        "switch/border-width/focus": {
+          "id": "VariableID:89:146",
+          "token": "component.switch.border-width.focus",
+          "type": "FLOAT",
+          "aliasOf": "semantic.border-width.focus",
+          "codeSyntax": "var(--ds-component-switch-border-width-focus)",
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        },
+        "switch/focus-offset": {
+          "id": "VariableID:89:147",
+          "token": "component.switch.focus-offset",
+          "type": "FLOAT",
+          "aliasOf": "semantic.border-width.focus",
+          "codeSyntax": "var(--ds-component-switch-focus-offset)",
+          "scopes": [
+            "GAP"
           ]
         }
       }

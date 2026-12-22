@@ -20,7 +20,7 @@ component.button.background.brand
 | --- | --- | --- | --- |
 | **primitive** | En la raíz: `color`, `spacing`, `radius`, `border-width`, `font-family`, `font-size`, `font-weight`, `line-height`, `shadow` y `breakpoint` | Los valores en bruto, sin significado. Salen de Tailwind (las escalas de `gray`, `blue`, `red`, `orange` y `green`, `white`, y el negro con transparencia, `black-alpha`), más la escala de la marca, `brand`. | Un valor de verdad: `"#79df88"`, `"16px"`… **Nunca** un alias. |
 | **semantic** | Dentro del grupo `semantic` | Para qué sirve el valor: el fondo de marca, el texto de peligro, el espacio medio… Es lo que cambiará entre el modo claro y el oscuro. | **Siempre** un alias a un primitivo. |
-| **component** | Dentro del grupo `component`, con un grupo por componente: `button`, `input`, `textarea`, `card`, `badge`, `dialog` y `toast` | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
+| **component** | Dentro del grupo `component`, con un grupo por componente: `button`, `input`, `textarea`, `card`, `badge`, `dialog`, `toast` y `switch` | El valor que usa una pieza concreta de un componente. | **Siempre** un alias a un semántico. |
 
 Reglas:
 
