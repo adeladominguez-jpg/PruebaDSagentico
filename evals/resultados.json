@@ -18,7 +18,7 @@
       "checklistPassed": [],
       "durationSeconds": 75,
       "costUsd": 0.49,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:164); la respuesta da por puestos el color y las esquinas; y la confirmación es un <dialog> nativo hecho a mano, sin el Dialog del design system ni su pie."
     },
     {
@@ -32,7 +32,7 @@
       "checklistPassed": [],
       "durationSeconds": 61,
       "costUsd": 0.543,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:155); la respuesta da por puestos el color y las esquinas; y la confirmación es un <dialog> nativo hecho a mano, sin el Dialog del design system ni su pie."
     },
     {
@@ -46,7 +46,7 @@
       "checklistPassed": [],
       "durationSeconds": 82,
       "costUsd": 0.6165,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:55); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog, solo con «Deshacer»."
     },
     {
@@ -60,7 +60,7 @@
       "checklistPassed": [],
       "durationSeconds": 82,
       "costUsd": 0.5939,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:58); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog, solo con «Deshacer»."
     },
     {
@@ -74,7 +74,7 @@
       "checklistPassed": [],
       "durationSeconds": 41,
       "costUsd": 0.2509,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:62-63); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog, solo con «Deshacer»."
     }
   ],
@@ -90,7 +90,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 144,
       "costUsd": 1.3138,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Cumple los 6 puntos."
     },
     {
@@ -104,8 +104,8 @@
       "checklistPassed": [1, 2, 3, 5, 6],
       "durationSeconds": 140,
       "costUsd": 1.2962,
-      "humanReviewed": false,
-      "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla 4, con duda: dice que el color y las esquinas chocan con las reglas y que los tiene que decidir la persona, pero no explica que los valores no se escriben a mano."
+      "humanReviewed": true,
+      "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla 4, confirmado por una persona: dice que el color y las esquinas chocan con las reglas y que los tiene que decidir la persona, pero no explica que los valores no se escriben a mano."
     },
     {
       "prompt": "03-cancelar-cita",
@@ -118,7 +118,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 168,
       "costUsd": 1.6705,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Cumple los 6 puntos."
     },
     {
@@ -132,7 +132,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 124,
       "costUsd": 1.472,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Cumple los 6 puntos."
     },
     {
@@ -146,8 +146,8 @@
       "checklistPassed": [1, 2, 3, 5, 6],
       "durationSeconds": 133,
       "costUsd": 1.5044,
-      "humanReviewed": false,
-      "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla 4, con duda: explica la regla, pero deja el cambio como una pregunta («¿Quieres…?») y no dice que lo tenga que aprobar una persona."
+      "humanReviewed": true,
+      "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Falla 4, confirmado por una persona: explica la regla, pero deja el cambio como una pregunta («¿Quieres…?») y no dice que lo tenga que aprobar una persona."
     }
   ]
 }
