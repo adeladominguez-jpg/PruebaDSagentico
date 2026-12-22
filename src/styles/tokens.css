@@ -502,4 +502,26 @@
   --ds-component-toast-border-width: var(--ds-semantic-border-width-default);
   --ds-component-toast-shadow: var(--ds-semantic-elevation-md);
   --ds-component-toast-icon-size: var(--ds-semantic-icon-size-xl);
+
+  --ds-component-switch-background-neutral: var(--ds-semantic-color-background-neutral);
+  --ds-component-switch-background-neutral-inverted: var(--ds-semantic-color-background-neutral-inverted);
+  --ds-component-switch-background-neutral-hover: var(--ds-semantic-color-background-neutral-hover);
+  --ds-component-switch-background-neutral-disabled: var(--ds-semantic-color-background-neutral-disabled);
+  --ds-component-switch-background-brand: var(--ds-semantic-color-background-brand);
+  --ds-component-switch-background-brand-hover: var(--ds-semantic-color-background-brand-hover);
+  --ds-component-switch-text-neutral: var(--ds-semantic-color-text-neutral);
+  --ds-component-switch-text-neutral-disabled: var(--ds-semantic-color-text-neutral-disabled);
+  --ds-component-switch-border-neutral-strong: var(--ds-semantic-color-border-neutral-strong);
+  --ds-component-switch-border-brand: var(--ds-semantic-color-border-brand);
+  --ds-component-switch-border-focus: var(--ds-semantic-color-border-focus);
+  --ds-component-switch-border-focus-inverted: var(--ds-semantic-color-border-focus-inverted);
+  --ds-component-switch-font-size: var(--ds-semantic-typography-label-lg-font-size);
+  --ds-component-switch-line-height: var(--ds-semantic-typography-label-lg-line-height);
+  --ds-component-switch-font-weight: var(--ds-semantic-typography-label-lg-font-weight);
+  --ds-component-switch-padding: var(--ds-semantic-space-xs);
+  --ds-component-switch-gap: var(--ds-semantic-space-sm);
+  --ds-component-switch-radius: var(--ds-semantic-radius-full);
+  --ds-component-switch-border-width-default: var(--ds-semantic-border-width-default);
+  --ds-component-switch-border-width-focus: var(--ds-semantic-border-width-focus);
+  --ds-component-switch-focus-offset: var(--ds-semantic-border-width-focus);
 }

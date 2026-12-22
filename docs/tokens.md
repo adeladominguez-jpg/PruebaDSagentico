@@ -219,7 +219,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.icon-size.lg` | `size-icon-size-lg` | `--ds-semantic-icon-size-lg` |
 | `semantic.icon-size.xl` | `size-icon-size-xl` | `--ds-semantic-icon-size-xl` |
 
-## Componentes (203)
+## Componentes (224)
 
 ### Button (43)
 
@@ -458,3 +458,29 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.toast.border-width` | `border-toast-border-width` · `outline-toast-border-width` · `ring-toast-border-width` | `--ds-component-toast-border-width` |
 | `component.toast.shadow` | `shadow-toast-shadow` | `--ds-component-toast-shadow` |
 | `component.toast.icon-size` | `size-toast-icon-size` | `--ds-component-toast-icon-size` |
+
+### Switch (21)
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `component.switch.background.neutral` | `bg-switch-background-neutral` | `--ds-component-switch-background-neutral` |
+| `component.switch.background.neutral.inverted` | `bg-switch-background-neutral-inverted` | `--ds-component-switch-background-neutral-inverted` |
+| `component.switch.background.neutral.hover` | `bg-switch-background-neutral-hover` | `--ds-component-switch-background-neutral-hover` |
+| `component.switch.background.neutral.disabled` | `bg-switch-background-neutral-disabled` | `--ds-component-switch-background-neutral-disabled` |
+| `component.switch.background.brand` | `bg-switch-background-brand` | `--ds-component-switch-background-brand` |
+| `component.switch.background.brand.hover` | `bg-switch-background-brand-hover` | `--ds-component-switch-background-brand-hover` |
+| `component.switch.text.neutral` | `text-switch-text-neutral` | `--ds-component-switch-text-neutral` |
+| `component.switch.text.neutral.disabled` | `text-switch-text-neutral-disabled` | `--ds-component-switch-text-neutral-disabled` |
+| `component.switch.border.neutral.strong` | `border-switch-border-neutral-strong` · `outline-switch-border-neutral-strong` · `ring-switch-border-neutral-strong` | `--ds-component-switch-border-neutral-strong` |
+| `component.switch.border.brand` | `border-switch-border-brand` · `outline-switch-border-brand` · `ring-switch-border-brand` | `--ds-component-switch-border-brand` |
+| `component.switch.border.focus` | `border-switch-border-focus` · `outline-switch-border-focus` · `ring-switch-border-focus` | `--ds-component-switch-border-focus` |
+| `component.switch.border.focus.inverted` | `border-switch-border-focus-inverted` · `outline-switch-border-focus-inverted` · `ring-switch-border-focus-inverted` | `--ds-component-switch-border-focus-inverted` |
+| `component.switch.font-size` | `text-switch-font-size` | `--ds-component-switch-font-size` |
+| `component.switch.line-height` | `leading-switch-line-height` | `--ds-component-switch-line-height` |
+| `component.switch.font-weight` | `font-switch-font-weight` | `--ds-component-switch-font-weight` |
+| `component.switch.padding` | `p-switch-padding` | `--ds-component-switch-padding` |
+| `component.switch.gap` | `gap-switch-gap` | `--ds-component-switch-gap` |
+| `component.switch.radius` | `rounded-switch-radius` | `--ds-component-switch-radius` |
+| `component.switch.border-width.default` | `border-switch-border-width-default` · `outline-switch-border-width-default` · `ring-switch-border-width-default` | `--ds-component-switch-border-width-default` |
+| `component.switch.border-width.focus` | `border-switch-border-width-focus` · `outline-switch-border-width-focus` · `ring-switch-border-width-focus` | `--ds-component-switch-border-width-focus` |
+| `component.switch.focus-offset` | `outline-offset-switch-focus-offset` | `--ds-component-switch-focus-offset` |

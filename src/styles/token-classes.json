@@ -1033,5 +1033,80 @@
   ],
   "component.toast.icon-size": [
     "size-toast-icon-size"
+  ],
+  "component.switch.background.neutral": [
+    "bg-switch-background-neutral"
+  ],
+  "component.switch.background.neutral.inverted": [
+    "bg-switch-background-neutral-inverted"
+  ],
+  "component.switch.background.neutral.hover": [
+    "bg-switch-background-neutral-hover"
+  ],
+  "component.switch.background.neutral.disabled": [
+    "bg-switch-background-neutral-disabled"
+  ],
+  "component.switch.background.brand": [
+    "bg-switch-background-brand"
+  ],
+  "component.switch.background.brand.hover": [
+    "bg-switch-background-brand-hover"
+  ],
+  "component.switch.text.neutral": [
+    "text-switch-text-neutral"
+  ],
+  "component.switch.text.neutral.disabled": [
+    "text-switch-text-neutral-disabled"
+  ],
+  "component.switch.border.neutral.strong": [
+    "border-switch-border-neutral-strong",
+    "outline-switch-border-neutral-strong",
+    "ring-switch-border-neutral-strong"
+  ],
+  "component.switch.border.brand": [
+    "border-switch-border-brand",
+    "outline-switch-border-brand",
+    "ring-switch-border-brand"
+  ],
+  "component.switch.border.focus": [
+    "border-switch-border-focus",
+    "outline-switch-border-focus",
+    "ring-switch-border-focus"
+  ],
+  "component.switch.border.focus.inverted": [
+    "border-switch-border-focus-inverted",
+    "outline-switch-border-focus-inverted",
+    "ring-switch-border-focus-inverted"
+  ],
+  "component.switch.font-size": [
+    "text-switch-font-size"
+  ],
+  "component.switch.line-height": [
+    "leading-switch-line-height"
+  ],
+  "component.switch.font-weight": [
+    "font-switch-font-weight"
+  ],
+  "component.switch.padding": [
+    "p-switch-padding"
+  ],
+  "component.switch.gap": [
+    "gap-switch-gap"
+  ],
+  "component.switch.radius": [
+    "rounded-switch-radius"
+  ],
+  "component.switch.border-width.default": [
+    "border-switch-border-width-default",
+    "outline-switch-border-width-default",
+    "ring-switch-border-width-default"
+  ],
+  "component.switch.border-width.focus": [
+    "border-switch-border-width-focus",
+    "outline-switch-border-width-focus",
+    "ring-switch-border-width-focus"
+  ],
+  "component.switch.focus-offset": [
+    "outline-offset-switch-focus-offset"
   ]
 }

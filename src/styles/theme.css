@@ -401,6 +401,33 @@
   --ring-width-toast-border-width: var(--ds-component-toast-border-width);
   --shadow-toast-shadow: var(--ds-component-toast-shadow);
   --spacing-toast-icon-size: var(--ds-component-toast-icon-size);
+
+  /* Componentes · switch */
+  --color-switch-background-neutral: var(--ds-component-switch-background-neutral);
+  --color-switch-background-neutral-inverted: var(--ds-component-switch-background-neutral-inverted);
+  --color-switch-background-neutral-hover: var(--ds-component-switch-background-neutral-hover);
+  --color-switch-background-neutral-disabled: var(--ds-component-switch-background-neutral-disabled);
+  --color-switch-background-brand: var(--ds-component-switch-background-brand);
+  --color-switch-background-brand-hover: var(--ds-component-switch-background-brand-hover);
+  --color-switch-text-neutral: var(--ds-component-switch-text-neutral);
+  --color-switch-text-neutral-disabled: var(--ds-component-switch-text-neutral-disabled);
+  --color-switch-border-neutral-strong: var(--ds-component-switch-border-neutral-strong);
+  --color-switch-border-brand: var(--ds-component-switch-border-brand);
+  --color-switch-border-focus: var(--ds-component-switch-border-focus);
+  --color-switch-border-focus-inverted: var(--ds-component-switch-border-focus-inverted);
+  --text-switch-font-size: var(--ds-component-switch-font-size);
+  --leading-switch-line-height: var(--ds-component-switch-line-height);
+  --font-weight-switch-font-weight: var(--ds-component-switch-font-weight);
+  --spacing-switch-padding: var(--ds-component-switch-padding);
+  --spacing-switch-gap: var(--ds-component-switch-gap);
+  --radius-switch-radius: var(--ds-component-switch-radius);
+  --border-width-switch-border-width-default: var(--ds-component-switch-border-width-default);
+  --outline-width-switch-border-width-default: var(--ds-component-switch-border-width-default);
+  --ring-width-switch-border-width-default: var(--ds-component-switch-border-width-default);
+  --border-width-switch-border-width-focus: var(--ds-component-switch-border-width-focus);
+  --outline-width-switch-border-width-focus: var(--ds-component-switch-border-width-focus);
+  --ring-width-switch-border-width-focus: var(--ds-component-switch-border-width-focus);
+  --outline-offset-switch-focus-offset: var(--ds-component-switch-focus-offset);
 }
 
 /* La letra de toda la app: semantic.typography.body.font-family. */
