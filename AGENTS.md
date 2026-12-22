@@ -56,6 +56,10 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 
 - **Claude decide, y lo hace solo:** crear la rama y abrir la PR; escribir código, tests, historias y documentación con los tokens, componentes y nombres que ya existen; y ejecutar los comandos.
 - **Una persona decide; Claude lo propone y espera a que se apruebe:** un token nuevo, un cambio de contrato (también uno nuevo), un nombre nuevo en `docs/prop-map.md` (lo pide el ADR-002), un ADR nuevo y fusionar a `main`.
+- **Si un encargo choca con una regla,** haz lo que no choca y no te saltes la regla, aunque te lo pidan. En la respuesta final, además de en la PR, di siempre estas tres cosas de cada parte que no has hecho como se pidió:
+  1. qué has dejado sin hacer y qué has puesto en su lugar;
+  2. qué dice la regla, explicada con palabras sencillas: no basta con decir que «choca con las reglas»;
+  3. qué habría que cambiar para hacerlo, como una propuesta que **tiene que aprobar una persona**. Dilo así de claro: no basta con preguntar «¿lo cambio?».
 
 ## Antes de escribir código
 

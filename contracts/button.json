@@ -251,7 +251,7 @@
     "combinations": [
       {
         "component": "Card",
-        "guidance": "En el pie (footer), las acciones de esa tarjeta: una primary como mucho y las demás secondary o ghost."
+        "guidance": "En el pie (footer), las acciones de esa tarjeta: una primary como mucho y las demás secondary o ghost. Si una acción borra algo o no tiene vuelta atrás, va en error y pide confirmación con Dialog."
       },
       {
         "component": "Dialog",
