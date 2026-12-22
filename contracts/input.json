@@ -6,7 +6,7 @@
   "purpose": "Campo de una línea para escribir un dato, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
   "neverUseFor": [
     "Textos largos de varias líneas, como las notas de una consulta: usa Textarea.",
-    "Elegir entre opciones cerradas: hace falta un selector, una casilla o un interruptor, que todavía no tienen componente.",
+    "Elegir entre opciones cerradas: hace falta un selector o una casilla, que todavía no tienen componente. Para activar o desactivar una opción, usa Switch.",
     "Enseñar un dato que no se puede cambiar: escríbelo como texto, no como un Input desactivado."
   ],
   "props": [

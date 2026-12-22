@@ -6,7 +6,7 @@
   "purpose": "Área de varias líneas para escribir un texto largo, como las notas de una consulta o cómo te sientes, con su etiqueta encima y, si hace falta, un texto de ayuda o un mensaje de error debajo.",
   "neverUseFor": [
     "Un dato corto de una línea, como un nombre, un correo o una dosis: usa Input.",
-    "Elegir entre opciones cerradas: hace falta un selector, una casilla o un interruptor, que todavía no tienen componente.",
+    "Elegir entre opciones cerradas: hace falta un selector o una casilla, que todavía no tienen componente. Para activar o desactivar una opción, usa Switch.",
     "Enseñar un texto que no se puede cambiar: escríbelo como texto, no como un Textarea desactivado."
   ],
   "props": [
