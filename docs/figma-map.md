@@ -4,7 +4,7 @@
 
 Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Cada propiedad de Figma se llama igual que su prop del código, con un punto al final o sin él (ADR-002). La única que no sale de una prop es `state`. Todo lo que acaba en Figma va en inglés: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
 
-**Resumen:** 7 componentes y 65 props. 43 pasan a Figma (5 de ellas por una excepción de su contrato) y 22 no pasan.
+**Resumen:** 8 componentes y 70 props. 46 pasan a Figma (6 de ellas por una excepción de su contrato) y 24 no pasan.
 
 ## Reglas
 
@@ -115,6 +115,21 @@ Contrato: [`contracts/input.json`](../contracts/input.json).
 | solo en Figma | `state` | VARIANT | `default`, `focus` | `state` | Solo existe en Figma: default, en reposo, y los estados que pone el navegador según states.intrinsic del contrato. |
 
 **Capas**, de fuera adentro: `root` · `label` · `icon-start` · `field` · `message` · `error-icon`.
+
+## Switch
+
+Contrato: [`contracts/switch.json`](../contracts/switch.json).
+
+| Prop | Propiedad en Figma | Tipo | Valores | Regla | Por qué |
+| --- | --- | --- | --- | --- | --- |
+| `label` | `label` | TEXT | — | `text` | Es un texto que sale siempre. |
+| `checked` | `checked` | VARIANT | `false`, `true` | excepción del contrato | Cambia cómo se ve el interruptor (color y posición de la bola). La regla boolean-appearance lleva una lista cerrada de props, y checked es nueva: hoy solo la tiene Switch. |
+| `onChange` | — | — | — | `not-in-figma` | Es un evento: dice qué pasa al usar el componente, y eso no se dibuja. |
+| `disabled` | `disabled` | VARIANT | `false`, `true` | `boolean-appearance` | Es un true/false que cambia cómo se ve (color, tamaño o ancho): cada valor es una variante. |
+| `className` | — | — | — | `not-in-figma` | Es para el código: identifica el elemento o lo coloca en la pantalla, sin cambiar el componente. |
+| solo en Figma | `state` | VARIANT | `default`, `hover`, `focus` | `state` | Solo existe en Figma: default, en reposo, y los estados que pone el navegador según states.intrinsic del contrato. |
+
+**Capas**, de fuera adentro: `root` · `track` · `thumb` · `label`.
 
 ## Textarea
 

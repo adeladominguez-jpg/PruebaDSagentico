@@ -1,0 +1,208 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Switch",
+  "file": "src/components/Switch.tsx",
+  "import": "import { Switch } from '@/components'",
+  "purpose": "Interruptor para activar o desactivar una opción al momento, como los recordatorios de la medicación, con su texto al lado.",
+  "neverUseFor": [
+    "Elegir algo que no se aplica hasta pulsar un botón, como aceptar unas condiciones antes de enviar: hace falta una casilla, que todavía no tiene componente.",
+    "Elegir entre varias opciones, como mañana, tarde o noche: hace falta un selector, que todavía no tiene componente.",
+    "Lanzar una acción, como guardar una cita: usa Button.",
+    "Decir el estado de algo que la persona no puede cambiar: usa Badge."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto al lado del interruptor: dice qué opción se activa y es su nombre para el lector de pantalla. Nunca va vacío. Al pulsarlo también se cambia.",
+      "inherited": false
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si es true, la opción está activada. Lo controla la pantalla: lo cambia dentro de onChange.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": true,
+      "description": "Qué pasa cuando la persona lo cambia, con un clic o con Espacio. El valor nuevo está en event.target.checked, y la pantalla tiene que ponerlo en checked.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, no se puede cambiar y Tab se lo salta.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para el bloque completo (interruptor y texto), para colocarlo en la pantalla.",
+      "inherited": false
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima del interruptor o de su texto, el fondo se oscurece: neutral.hover si está desactivada la opción y brand.hover si está activada. No pasa con disabled."
+      },
+      {
+        "name": "focus",
+        "description": "Al llegar con el teclado, sale el anillo doble alrededor de la pista: el de color (border.focus) pegado a ella y el blanco (border.focus.inverted) por fuera."
+      }
+    ],
+    "authored": [
+      {
+        "name": "checked",
+        "prop": "checked",
+        "description": "La bola pasa de la izquierda a la derecha, el fondo de blanco (background.neutral) a verde (background.brand) y el borde de gris (border.neutral.strong) a verde oscuro (border.brand). La posición de la bola lo dice sin depender del color."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo gris (background.neutral.disabled), borde gris (border.neutral.strong), bola blanca con borde y texto gris (text.neutral.disabled), con el puntero de prohibido. La bola sigue diciendo si está activada. No se puede cambiar y Tab se lo salta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "label",
+      "optional": false,
+      "description": "El bloque que junta el interruptor y su texto, uno al lado del otro. Es la etiqueta de HTML: por eso, al pulsar en cualquier parte, se cambia."
+    },
+    {
+      "part": "track",
+      "element": "input (type=\"checkbox\" y role=\"switch\")",
+      "optional": false,
+      "description": "La pista por la que se mueve la bola, con su fondo, su borde y el anillo de foco. Es el control de verdad."
+    },
+    {
+      "part": "thumb",
+      "element": "span",
+      "optional": false,
+      "description": "La bola: a la izquierda si la opción está desactivada y a la derecha si está activada. Oculta al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "El texto (label), a la derecha de la pista. Si ocupa varias líneas, la pista se queda junto a la primera."
+    }
+  ],
+  "tokens": [
+    "component.switch.background.neutral",
+    "component.switch.background.neutral.hover",
+    "component.switch.background.neutral.inverted",
+    "component.switch.background.neutral.disabled",
+    "component.switch.background.brand",
+    "component.switch.background.brand.hover",
+    "component.switch.text.neutral",
+    "component.switch.text.neutral.disabled",
+    "component.switch.border.neutral.strong",
+    "component.switch.border.brand",
+    "component.switch.border.focus",
+    "component.switch.border.focus.inverted",
+    "component.switch.font-size",
+    "component.switch.line-height",
+    "component.switch.font-weight",
+    "component.switch.padding",
+    "component.switch.gap",
+    "component.switch.radius",
+    "component.switch.border-width.default",
+    "component.switch.border-width.focus",
+    "component.switch.focus-offset"
+  ],
+  "a11y": {
+    "role": "switch",
+    "keyboard": [
+      { "key": "Tab", "action": "Llega al interruptor. Si tiene disabled, se lo salta." },
+      { "key": "Shift+Tab", "action": "Vuelve al elemento anterior." },
+      { "key": "Space", "action": "Lo activa o lo desactiva, como un clic." }
+    ],
+    "notes": [
+      "Nombre: el texto (label), que es obligatorio y nunca va vacío. Va dentro de la etiqueta de HTML, así que también se puede pulsar.",
+      "El lector dice el nombre, que es un interruptor y si está activado, porque es una casilla de HTML con role=\"switch\". No pases aria-checked: el navegador ya lo dice con checked.",
+      "La bola está oculta al lector de pantalla (aria-hidden)."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes, ancho y posición.",
+      "Su texto y qué hace al cambiarlo."
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o una opción nuevos, como un texto de ayuda o el texto a la izquierda.",
+      "Cambiar sus colores, su radio, su tipografía o su anillo de foco.",
+      "Una casilla o un grupo de opciones: son componentes nuevos."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "Reglas de figma/reglas.json",
+      "prop": "checked",
+      "figma": [{ "name": "checked", "type": "VARIANT", "values": ["false", "true"] }],
+      "description": "En Figma, checked es una VARIANT con false y true, igual que disabled, pero no está en la lista de ninguna regla.",
+      "reason": "Cambia cómo se ve el interruptor (color y posición de la bola). La regla boolean-appearance lleva una lista cerrada de props, y checked es nueva: hoy solo la tiene Switch."
+    },
+    {
+      "rule": "Regla 2 de docs/accesibilidad.md: Enter y Espacio hacen lo mismo que un clic",
+      "description": "Solo se cambia con Espacio. Enter no lo cambia.",
+      "reason": "Funciona como la casilla de HTML, que solo se marca con Espacio, y es la tecla que la tabla de esa misma regla da para una casilla. Quien usa el teclado ya lo espera así."
+    }
+  ],
+  "guidelines": {
+    "do": [
+      "Aplica el cambio en cuanto se pulsa, sin un botón de guardar.",
+      "Si el cambio no se puede guardar, devuelve checked a como estaba y cuéntalo con un Toast."
+    ],
+    "dont": [
+      "No cambies el texto según esté activado o no: la posición de la bola y el lector de pantalla ya lo dicen.",
+      "No escribas el texto fuera, con otro elemento al lado: usa label, o el interruptor se queda sin nombre y sin poder pulsar su texto."
+    ],
+    "combinations": [
+      {
+        "component": "Card",
+        "guidance": "Dentro del contenido, para las opciones de esa tarjeta, como los recordatorios de un medicamento."
+      },
+      {
+        "component": "Toast",
+        "guidance": "Si el cambio falla, un Toast error dice qué ha pasado. Si va bien no hace falta: el interruptor ya lo enseña."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "Di qué se activa, con un nombre y no con una orden ni una pregunta.",
+        "Tiene que entenderse igual activado que desactivado.",
+        "Corto, sin punto ni dos puntos al final."
+      ],
+      "do": [
+        "Recordatorios de la medicación",
+        "Avisos de citas"
+      ],
+      "dont": [
+        "Activar recordatorios",
+        "Recordatorios desactivados",
+        "¿Quieres recibir avisos?"
+      ]
+    }
+  ]
+}
