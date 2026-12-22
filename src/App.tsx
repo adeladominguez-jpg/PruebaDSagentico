@@ -5,6 +5,7 @@ import Tailwind from './Tailwind.tsx'
 //
 // Cada archivo de src/screens/ es una pantalla y aparece sola en el menú.
 // Su nombre de archivo es su dirección: src/screens/antes.tsx se abre en #/antes.
+// Los tests (*.test.tsx) no son pantallas y se quedan fuera.
 
 type Page = {
   slug: string
@@ -13,7 +14,7 @@ type Page = {
 }
 
 const screenFiles = import.meta.glob<{ default: ComponentType }>(
-  './screens/*.tsx',
+  ['./screens/*.tsx', '!./screens/*.test.tsx'],
   { eager: true },
 )
 
