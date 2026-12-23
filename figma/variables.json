@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T11:23:58Z",
+  "syncedAt": "2026-12-23T09:36:12Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -4478,6 +4478,46 @@
           "codeSyntax": "var(--ds-component-switch-focus-offset)",
           "scopes": [
             "GAP"
+          ]
+        },
+        "page-title/text/neutral": {
+          "id": "VariableID:102:2",
+          "token": "component.page-title.text.neutral",
+          "type": "COLOR",
+          "aliasOf": "semantic.color.text.neutral.$root",
+          "codeSyntax": "var(--ds-component-page-title-text-neutral)",
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        "page-title/font-size": {
+          "id": "VariableID:102:3",
+          "token": "component.page-title.font-size",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.heading.font-size",
+          "codeSyntax": "var(--ds-component-page-title-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "page-title/line-height": {
+          "id": "VariableID:102:4",
+          "token": "component.page-title.line-height",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.heading.line-height",
+          "codeSyntax": "var(--ds-component-page-title-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ]
+        },
+        "page-title/font-weight": {
+          "id": "VariableID:102:5",
+          "token": "component.page-title.font-weight",
+          "type": "FLOAT",
+          "aliasOf": "semantic.typography.heading.font-weight",
+          "codeSyntax": "var(--ds-component-page-title-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
           ]
         }
       }

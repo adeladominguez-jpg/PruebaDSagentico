@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T11:23:58Z",
+  "syncedAt": "2026-12-23T09:36:12Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "components": {
     "Button": {
@@ -144,6 +144,18 @@
             "focus"
           ],
           "default": "default"
+        }
+      ]
+    },
+    "PageTitle": {
+      "key": "402c88387e71a8bf5c563e1ffaf1f090d73d48b3",
+      "id": "102:188",
+      "file": "src/components/PageTitle.tsx",
+      "properties": [
+        {
+          "name": "children",
+          "type": "TEXT",
+          "default": "Citas"
         }
       ]
     }
