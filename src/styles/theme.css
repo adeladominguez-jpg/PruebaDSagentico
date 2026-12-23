@@ -137,6 +137,7 @@
   --spacing-space-2xl: var(--ds-semantic-space-2xl);
   --spacing-space-3xl: var(--ds-semantic-space-3xl);
   --spacing-space-4xl: var(--ds-semantic-space-4xl);
+  --spacing-space-5xl: var(--ds-semantic-space-5xl);
 
   /* Semánticos · Radio */
   --radius-radius-none: var(--ds-semantic-radius-none);

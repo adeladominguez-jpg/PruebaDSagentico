@@ -61,11 +61,13 @@ const paddingLeftClasses: Record<InputSize, string> = {
 
 // Deja sitio al icono: el relleno, el icono y unos 8 px de separación. Aún no
 // hay token para esta medida, así que usa la escala de Tailwind.
+/* eslint-disable no-restricted-syntax -- Esta medida todavía no tiene token (docs/componentes.md). */
 const paddingLeftWithIconClasses: Record<InputSize, string> = {
   sm: 'pl-8',
   md: 'pl-10',
   lg: 'pl-11',
 }
+/* eslint-enable no-restricted-syntax */
 
 // El icono empieza donde empezaría el texto sin icono.
 const iconStartPlacementClasses: Record<InputSize, string> = {

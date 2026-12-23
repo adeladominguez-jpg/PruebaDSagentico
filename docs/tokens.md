@@ -48,7 +48,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (114)
+## Semánticos (115)
 
 ### Color de fondo
 
@@ -181,6 +181,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.space.2xl` | `p-space-2xl` · `gap-space-2xl` | `--ds-semantic-space-2xl` |
 | `semantic.space.3xl` | `p-space-3xl` · `gap-space-3xl` | `--ds-semantic-space-3xl` |
 | `semantic.space.4xl` | `p-space-4xl` · `gap-space-4xl` | `--ds-semantic-space-4xl` |
+| `semantic.space.5xl` | `p-space-5xl` · `gap-space-5xl` | `--ds-semantic-space-5xl` |
 
 ### Radio
 

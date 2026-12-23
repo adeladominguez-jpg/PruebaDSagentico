@@ -164,6 +164,7 @@
   "guidelines": {
     "do": [
       "Pon el Toast siempre en la pantalla y ábrelo con open cuando pase algo.",
+      "Deja un hueco de pb-space-5xl al final de la pantalla, para que el aviso no tape lo último.",
       "Usa secondary para lo normal, success cuando importa que ha ido bien, warning para algo que hay que vigilar y error cuando algo no ha salido."
     ],
     "dont": [

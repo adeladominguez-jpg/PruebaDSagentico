@@ -270,6 +270,7 @@
   --ds-semantic-space-2xl: var(--ds-spacing-800);
   --ds-semantic-space-3xl: var(--ds-spacing-1200);
   --ds-semantic-space-4xl: var(--ds-spacing-1600);
+  --ds-semantic-space-5xl: var(--ds-spacing-2400);
 
   --ds-semantic-radius-none: var(--ds-radius-0);
   --ds-semantic-radius-sm: var(--ds-radius-100);

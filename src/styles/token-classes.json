@@ -318,6 +318,10 @@
     "p-space-4xl",
     "gap-space-4xl"
   ],
+  "semantic.space.5xl": [
+    "p-space-5xl",
+    "gap-space-5xl"
+  ],
   "semantic.radius.none": [
     "rounded-radius-none"
   ],
