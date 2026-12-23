@@ -13,7 +13,8 @@ type Page = {
 }
 
 const screenFiles = import.meta.glob<{ default: ComponentType }>(
-  './screens/*.tsx',
+  // Los tests de las pantallas viven junto a ellas, pero no son pantallas.
+  ['./screens/*.tsx', '!./screens/*.test.tsx'],
   { eager: true },
 )
 
