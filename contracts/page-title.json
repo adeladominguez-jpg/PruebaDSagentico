@@ -58,7 +58,9 @@
       "Siempre es un h1, y hay uno solo por pantalla: es lo primero que busca quien salta de encabezado en encabezado con el lector de pantalla.",
       "El siguiente encabezado es un h2. Si debajo va directamente una Card con título, ponle titleLevel={2}.",
       "Su texto es obligatorio: TypeScript no deja escribir un PageTitle sin texto, porque un encabezado vacío no dice nada.",
-      "No se puede pulsar ni se maneja con el teclado, y Tab no se para en él."
+      "No se puede pulsar ni se maneja con el teclado, y Tab no se para en él.",
+      "Contraste: su color pasa en docs/contraste.md. El texto, desde 14,33:1 sobre los fondos claros (mínimo 4,5:1).",
+      "Storybook: la historia Teclado da PASS (Tab no se para), y el panel Accessibility da 0 fallos en sus 4 historias."
     ]
   },
   "usage": {
