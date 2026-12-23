@@ -41,7 +41,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 - `npm run tokens`: genera los archivos que salen de los tokens. Con `-- --check`, solo comprueba que están al día, sin escribir nada.
 - `npm run contrast`: mide el contraste de los colores.
 - `npm test`: pasa los tests de lógica.
-- `npm run lint`: busca errores en el código.
+- `npm run lint`: busca errores en el código y espacios escritos a mano.
 - `npm run build`: revisa los tipos y construye la app.
 - `npm run build-storybook`: construye Storybook para publicarlo.
 
@@ -72,7 +72,7 @@ PruebaDSagentico es el design system de **Faro**, una app de salud: los fundamen
 
 ## Reglas críticas
 
-1. **Sin valores escritos a mano.** Colores, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token (ADR-001, principio 1). *Se comprueba* buscando en `src/components/` y `src/screens/`: ni hexadecimales, ni valores entre corchetes, ni colores de la paleta de Tailwind, ni iconos con `size={número}`.
+1. **Sin valores escritos a mano.** Colores, espacios, radios, sombras, tamaños de texto, tipografías y tamaños de icono salen de un token (ADR-001, principio 1). Un relleno, un margen o una separación usa un token de espacio, como `p-space-lg`, y no un número de Tailwind, como `pb-24`; si ninguno sirve, propón uno. *Se comprueba* buscando en `src/components/` y `src/screens/`: ni hexadecimales, ni valores entre corchetes, ni colores de la paleta de Tailwind, ni iconos con `size={número}`. Los espacios los comprueba `npm run lint`.
 2. **Solo nombres del prop map** (ADR-002). *Se comprueba* buscando en `src/` y `contracts/` los nombres de su columna Prohibido: no sale ninguno.
 3. **Cada componente, con su contrato.** *Se comprueba* con `contracts/contract.schema.json`: el contrato lo cumple y sus tokens existen en `tokens/tokens.json`.
 4. **Accesibilidad según `docs/accesibilidad.md`.** *Se comprueba* con `npm run contrast` (0 parejas que fallan) y, en Storybook, con la historia **Teclado** (PASS) y el panel **Accessibility** (0 fallos).
@@ -89,7 +89,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo, cumple esto antes
 - [ ] Usa solo componentes del design system: nada copiado ni hecho a mano.
 - [ ] Usa solo tokens y nombres de `docs/prop-map.md`.
 - [ ] Cumple las cuatro reglas de `docs/accesibilidad.md`.
-- [ ] Pasan `npm run tokens -- --check`, `npm run build` y `npm test`.
+- [ ] Pasan `npm run tokens -- --check`, `npm run lint`, `npm run build` y `npm test`.
 
 ## Errores típicos
 
