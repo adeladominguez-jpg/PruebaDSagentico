@@ -48,7 +48,7 @@ La tabla da la clase de uso más habitual, pero vale cualquier utilidad del mism
 
 Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Para comprobar que están al día sin escribir nada, ejecuta `npm run tokens -- --check`.
 
-## Semánticos (115)
+## Semánticos (119)
 
 ### Color de fondo
 
@@ -146,6 +146,10 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.typography.heading.font-size` | `text-heading`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-heading-font-size` |
 | `semantic.typography.heading.line-height` | `leading-heading` | `--ds-semantic-typography-heading-line-height` |
 | `semantic.typography.heading.font-weight` | `font-heading` | `--ds-semantic-typography-heading-font-weight` |
+| `semantic.typography.heading-sm.font-family` | `font-family-heading-sm` | `--ds-semantic-typography-heading-sm-font-family` |
+| `semantic.typography.heading-sm.font-size` | `text-heading-sm`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-heading-sm-font-size` |
+| `semantic.typography.heading-sm.line-height` | `leading-heading-sm` | `--ds-semantic-typography-heading-sm-line-height` |
+| `semantic.typography.heading-sm.font-weight` | `font-heading-sm` | `--ds-semantic-typography-heading-sm-font-weight` |
 | `semantic.typography.title.font-family` | `font-family-title` | `--ds-semantic-typography-title-font-family` |
 | `semantic.typography.title.font-size` | `text-title`: pone a la vez el tamaño, el interlineado y el peso del estilo | `--ds-semantic-typography-title-font-size` |
 | `semantic.typography.title.line-height` | `leading-title` | `--ds-semantic-typography-title-line-height` |

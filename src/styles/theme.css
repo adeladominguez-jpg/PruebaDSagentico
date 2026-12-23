@@ -95,6 +95,12 @@
   --leading-heading: var(--ds-semantic-typography-heading-line-height);
   --text-heading--font-weight: var(--ds-semantic-typography-heading-font-weight);
   --font-weight-heading: var(--ds-semantic-typography-heading-font-weight);
+  --font-family-heading-sm: var(--ds-semantic-typography-heading-sm-font-family);
+  --text-heading-sm: var(--ds-semantic-typography-heading-sm-font-size);
+  --text-heading-sm--line-height: var(--ds-semantic-typography-heading-sm-line-height);
+  --leading-heading-sm: var(--ds-semantic-typography-heading-sm-line-height);
+  --text-heading-sm--font-weight: var(--ds-semantic-typography-heading-sm-font-weight);
+  --font-weight-heading-sm: var(--ds-semantic-typography-heading-sm-font-weight);
   --font-family-title: var(--ds-semantic-typography-title-font-family);
   --text-title: var(--ds-semantic-typography-title-font-size);
   --text-title--line-height: var(--ds-semantic-typography-title-line-height);

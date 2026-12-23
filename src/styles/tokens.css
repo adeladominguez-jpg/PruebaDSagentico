@@ -239,6 +239,10 @@
   --ds-semantic-typography-heading-font-size: var(--ds-font-size-3xl);
   --ds-semantic-typography-heading-line-height: var(--ds-line-height-900);
   --ds-semantic-typography-heading-font-weight: var(--ds-font-weight-700);
+  --ds-semantic-typography-heading-sm-font-family: var(--ds-font-family-sans);
+  --ds-semantic-typography-heading-sm-font-size: var(--ds-font-size-2xl);
+  --ds-semantic-typography-heading-sm-line-height: var(--ds-line-height-800);
+  --ds-semantic-typography-heading-sm-font-weight: var(--ds-font-weight-700);
   --ds-semantic-typography-title-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-title-font-size: var(--ds-font-size-xl);
   --ds-semantic-typography-title-line-height: var(--ds-line-height-700);
