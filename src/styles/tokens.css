@@ -524,4 +524,9 @@
   --ds-component-switch-border-width-default: var(--ds-semantic-border-width-default);
   --ds-component-switch-border-width-focus: var(--ds-semantic-border-width-focus);
   --ds-component-switch-focus-offset: var(--ds-semantic-border-width-focus);
+
+  --ds-component-page-title-text-neutral: var(--ds-semantic-color-text-neutral);
+  --ds-component-page-title-font-size: var(--ds-semantic-typography-heading-font-size);
+  --ds-component-page-title-line-height: var(--ds-semantic-typography-heading-line-height);
+  --ds-component-page-title-font-weight: var(--ds-semantic-typography-heading-font-weight);
 }

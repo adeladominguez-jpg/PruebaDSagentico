@@ -1108,5 +1108,17 @@
   ],
   "component.switch.focus-offset": [
     "outline-offset-switch-focus-offset"
+  ],
+  "component.page-title.text.neutral": [
+    "text-page-title-text-neutral"
+  ],
+  "component.page-title.font-size": [
+    "text-page-title-font-size"
+  ],
+  "component.page-title.line-height": [
+    "leading-page-title-line-height"
+  ],
+  "component.page-title.font-weight": [
+    "font-page-title-font-weight"
   ]
 }
