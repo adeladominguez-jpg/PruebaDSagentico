@@ -6,7 +6,7 @@
   "purpose": "Título de la pantalla, como «Citas» o «Medicación». Dice dónde se está, y es el encabezado principal (h1) para el lector de pantalla.",
   "neverUseFor": [
     "El título de una tarjeta o de una ventana: usa title de Card o de Dialog.",
-    "El título de una sección dentro de la pantalla: todavía no tiene componente.",
+    "El título de una sección dentro de la pantalla: es un h2 con las clases text-heading y text-text-neutral (ADR-004).",
     "Hacer grande un texto que no es el título de la pantalla, como una cifra o un aviso."
   ],
   "props": [
@@ -73,7 +73,7 @@
     ],
     "mustEscalateToDS": [
       "Otro tamaño, color o peso.",
-      "Un nivel de encabezado distinto de h1, como el título de una sección.",
+      "Un nivel de encabezado distinto de h1.",
       "Añadirle un icono, una descripción o botones."
     ]
   },

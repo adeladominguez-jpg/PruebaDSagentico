@@ -135,7 +135,7 @@ Quien usa un lector de pantalla no ve cómo está ordenada la pantalla: la escuc
 
 ```tsx
 <PageTitle>Mis análisis</PageTitle>
-<h2>Este año</h2>
+<h2 className="text-heading text-text-neutral">Este año</h2>
 <Card
   title="Análisis de sangre"
   image={{ src: grafica, alt: 'El colesterol bajó de 220 a 180 entre enero y junio' }}
