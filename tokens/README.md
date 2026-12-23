@@ -80,7 +80,7 @@ Ejemplos:
 | Grupo | Cómo se nombra | Ejemplo |
 | --- | --- | --- |
 | `typography` | `[estilo].[propiedad]`. Los estilos son `display`, `heading`, `title`, `body`, `label`, `label-lg` y `caption`, y cada uno tiene `font-family`, `font-size`, `line-height` y `font-weight`. La letra de `body` es la de toda la app. El interlineado es siempre un alias a la escala `line-height`, nunca una proporción como `1.5`. | `semantic.typography.body.line-height` → `{line-height.600}` |
-| `space` | En tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` y `4xl` | `semantic.space.md` → `{spacing.300}` |
+| `space` | En tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` y `5xl` | `semantic.space.md` → `{spacing.300}` |
 | `radius` | En tallas: `none`, `sm`, `md`, `lg`, `xl` y `full` | `semantic.radius.md` → `{radius.200}` |
 | `border-width` | `default`, `strong` y `focus` | `semantic.border-width.focus` → `{border-width.2}` |
 | `elevation` | `sm`, `md` y `lg`. Cada sombra se monta con piezas de `shadow`. | `semantic.elevation.md` |

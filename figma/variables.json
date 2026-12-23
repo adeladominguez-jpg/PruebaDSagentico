@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T09:36:12Z",
+  "syncedAt": "2026-12-23T09:47:06Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -2084,6 +2084,16 @@
           "type": "FLOAT",
           "aliasOf": "spacing.1600",
           "codeSyntax": "var(--ds-semantic-space-4xl)",
+          "scopes": [
+            "GAP"
+          ]
+        },
+        "space/5xl": {
+          "id": "VariableID:103:2",
+          "token": "semantic.space.5xl",
+          "type": "FLOAT",
+          "aliasOf": "spacing.2400",
+          "codeSyntax": "var(--ds-semantic-space-5xl)",
           "scopes": [
             "GAP"
           ]
