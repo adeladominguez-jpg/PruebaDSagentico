@@ -1,0 +1,120 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "PageTitle",
+  "file": "src/components/PageTitle.tsx",
+  "import": "import { PageTitle } from '@/components'",
+  "purpose": "Título de la pantalla, como «Citas» o «Medicación». Dice dónde se está, y es el encabezado principal (h1) para el lector de pantalla.",
+  "neverUseFor": [
+    "El título de una tarjeta o de una ventana: usa title de Card o de Dialog.",
+    "El título de una sección dentro de la pantalla: todavía no tiene componente.",
+    "Hacer grande un texto que no es el título de la pantalla, como una cifra o un aviso."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "Exclude<ReactNode, null | undefined | boolean>",
+      "default": null,
+      "required": true,
+      "description": "Texto del título.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases para colocarlo en la pantalla. Se añaden a las del título.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "h1",
+      "optional": false,
+      "description": "El encabezado principal de la pantalla, con el color y el tamaño del título. No tiene márgenes propios: la separación la pone la pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "El texto del título. Si no cabe en una línea, sigue en la siguiente: nunca se corta."
+    }
+  ],
+  "tokens": [
+    "component.page-title.text.neutral",
+    "component.page-title.font-size",
+    "component.page-title.line-height",
+    "component.page-title.font-weight"
+  ],
+  "a11y": {
+    "role": "heading",
+    "keyboard": [],
+    "notes": [
+      "Siempre es un h1, y hay uno solo por pantalla: es lo primero que busca quien salta de encabezado en encabezado con el lector de pantalla.",
+      "El siguiente encabezado es un h2. Si debajo va directamente una Card con título, ponle titleLevel={2}.",
+      "Su texto es obligatorio: TypeScript no deja escribir un PageTitle sin texto, porque un encabezado vacío no dice nada.",
+      "No se puede pulsar ni se maneja con el teclado, y Tab no se para en él.",
+      "Contraste: su color pasa en docs/contraste.md. El texto, desde 14,33:1 sobre los fondos claros (mínimo 4,5:1).",
+      "Storybook: la historia Teclado da PASS (Tab no se para), y el panel Accessibility da 0 fallos en sus 4 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo en la pantalla con className, solo con las clases de colocación del principio 2 del ADR-001: márgenes y posición.",
+      "Su texto."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño, color o peso.",
+      "Un nivel de encabezado distinto de h1, como el título de una sección.",
+      "Añadirle un icono, una descripción o botones."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Pon uno en cada pantalla, antes del contenido.",
+      "Usa el mismo nombre con el que se llega a la pantalla, como el del menú."
+    ],
+    "dont": [
+      "No pongas dos en la misma pantalla.",
+      "No escribas un h1 a mano con clases de texto en la pantalla: usa PageTitle."
+    ],
+    "combinations": [
+      {
+        "component": "Card",
+        "guidance": "Las tarjetas que van justo debajo, sin un título de sección en medio, llevan titleLevel={2}."
+      },
+      {
+        "component": "Button",
+        "guidance": "La acción principal de la pantalla puede ir al lado del título, colocada por la pantalla, pero no dentro de él."
+      }
+    ]
+  },
+  "content": [
+    {
+      "part": "label",
+      "rules": [
+        "De una a cuatro palabras, sin punto final.",
+        "Dice qué hay en la pantalla, no la saluda ni la explica.",
+        "Solo la primera palabra y los nombres propios van en mayúscula."
+      ],
+      "do": [
+        "Citas",
+        "Medicación",
+        "Mis análisis"
+      ],
+      "dont": [
+        "Bienvenida a tus citas",
+        "Mis Análisis De Sangre",
+        "Aquí puedes ver y cancelar tus citas."
+      ]
+    }
+  ]
+}

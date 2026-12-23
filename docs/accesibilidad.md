@@ -127,14 +127,14 @@ Por eso, además del panel, hay que repasar el checklist.
 
 Quien usa un lector de pantalla no ve cómo está ordenada la pantalla: la escucha. Para hacerse una idea, salta de encabezado en encabezado, como quien mira el índice de un libro. Y de las imágenes y los iconos solo sabe lo que diga su texto alternativo.
 
-- **Los encabezados van en orden:** `h1` es el título de la pantalla, `h2` el de cada sección y `h3` el de lo que va dentro de una sección. No se salta ningún nivel: después de un `h1` va un `h2`, no un `h3`. El nivel lo marca el lugar que ocupa el título, no el tamaño de la letra.
+- **Los encabezados van en orden:** `h1` es el título de la pantalla, que se pone con PageTitle, `h2` el de cada sección y `h3` el de lo que va dentro de una sección. No se salta ningún nivel: después de un `h1` va un `h2`, no un `h3`. El nivel lo marca el lugar que ocupa el título, no el tamaño de la letra.
 - **Lo que tiene significado lleva texto alternativo:** un texto que cuenta lo mismo que la imagen o el icono. En una imagen va en `alt`. Un icono con significado que va solo, como el de un botón sin texto, lo recibe con un `aria-label` (mira la regla 3).
 - **Lo decorativo se oculta:** una imagen de adorno lleva `alt=""`, y un icono que acompaña a un texto que ya dice lo mismo lleva `aria-hidden="true"`. Así el lector no lo nombra ni lo repite. Los iconos de los componentes ya lo hacen. Por eso Badge siempre lleva texto: su icono está oculto, y TypeScript no deja escribir un Badge sin texto.
 
 **✅ Así sí:**
 
 ```tsx
-<h1>Mis análisis</h1>
+<PageTitle>Mis análisis</PageTitle>
 <h2>Este año</h2>
 <Card
   title="Análisis de sangre"
@@ -147,7 +147,7 @@ Los encabezados van en orden: el título de Card sale como `h3`, su nivel si no 
 **❌ Así no:**
 
 ```tsx
-<h1>Mis análisis</h1>
+<PageTitle>Mis análisis</PageTitle>
 <Card
   title="Análisis de sangre"
   image={{ src: grafica, alt: 'gráfica' }}
@@ -158,7 +158,7 @@ Del `h1` se salta al `h3` del título de Card, así que parece que falta una sec
 
 **Checklist**
 
-- [ ] Hay un `h1` con el título de la pantalla.
+- [ ] Hay un `h1` con el título de la pantalla: un PageTitle.
 - [ ] Los encabezados no se saltan niveles: después de `h1` va `h2`, y después de `h2`, `h3`.
 - [ ] Cada Card con título tiene el `titleLevel` que le toca por su lugar en la pantalla.
 - [ ] Cada imagen que informa tiene un `alt` que cuenta lo que enseña, no lo que es («El colesterol bajó…», no «gráfica»).

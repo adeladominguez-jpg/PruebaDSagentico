@@ -219,7 +219,7 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `semantic.icon-size.lg` | `size-icon-size-lg` | `--ds-semantic-icon-size-lg` |
 | `semantic.icon-size.xl` | `size-icon-size-xl` | `--ds-semantic-icon-size-xl` |
 
-## Componentes (224)
+## Componentes (228)
 
 ### Button (43)
 
@@ -484,3 +484,12 @@ Ninguno se edita a mano. Después de cambiar `tokens/tokens.json`, ejecuta `npm 
 | `component.switch.border-width.default` | `border-switch-border-width-default` · `outline-switch-border-width-default` · `ring-switch-border-width-default` | `--ds-component-switch-border-width-default` |
 | `component.switch.border-width.focus` | `border-switch-border-width-focus` · `outline-switch-border-width-focus` · `ring-switch-border-width-focus` | `--ds-component-switch-border-width-focus` |
 | `component.switch.focus-offset` | `outline-offset-switch-focus-offset` | `--ds-component-switch-focus-offset` |
+
+### Page-title (4)
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `component.page-title.text.neutral` | `text-page-title-text-neutral` | `--ds-component-page-title-text-neutral` |
+| `component.page-title.font-size` | `text-page-title-font-size` | `--ds-component-page-title-font-size` |
+| `component.page-title.line-height` | `leading-page-title-line-height` | `--ds-component-page-title-line-height` |
+| `component.page-title.font-weight` | `font-page-title-font-weight` | `--ds-component-page-title-font-weight` |

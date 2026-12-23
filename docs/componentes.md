@@ -18,6 +18,7 @@ import { Button, Card, type ButtonProps } from '@/components'
 | Card | ✅ | ✅ | ✅ | ✅ | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | — |
 | Input | ✅ | ✅ | ✅ | ✅ | — |
+| PageTitle | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | — |
 | Toast | ✅ | ✅ | ✅ | ✅ | — |

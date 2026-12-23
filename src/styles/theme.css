@@ -428,6 +428,12 @@
   --outline-width-switch-border-width-focus: var(--ds-component-switch-border-width-focus);
   --ring-width-switch-border-width-focus: var(--ds-component-switch-border-width-focus);
   --outline-offset-switch-focus-offset: var(--ds-component-switch-focus-offset);
+
+  /* Componentes · page-title */
+  --color-page-title-text-neutral: var(--ds-component-page-title-text-neutral);
+  --text-page-title-font-size: var(--ds-component-page-title-font-size);
+  --leading-page-title-line-height: var(--ds-component-page-title-line-height);
+  --font-weight-page-title-font-weight: var(--ds-component-page-title-font-weight);
 }
 
 /* La letra de toda la app: semantic.typography.body.font-family. */

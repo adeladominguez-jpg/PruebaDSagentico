@@ -4,7 +4,7 @@
 
 Qué propiedad de Figma le toca a cada prop de cada componente, y por qué. Cada propiedad de Figma se llama igual que su prop del código, con un punto al final o sin él (ADR-002). La única que no sale de una prop es `state`. Todo lo que acaba en Figma va en inglés: los nombres de las propiedades, sus tipos, sus valores y los nombres de las capas. Solo la explicación del porqué va en español.
 
-**Resumen:** 8 componentes y 70 props. 46 pasan a Figma (6 de ellas por una excepción de su contrato) y 24 no pasan.
+**Resumen:** 9 componentes y 72 props. 47 pasan a Figma (6 de ellas por una excepción de su contrato) y 25 no pasan.
 
 ## Reglas
 
@@ -115,6 +115,17 @@ Contrato: [`contracts/input.json`](../contracts/input.json).
 | solo en Figma | `state` | VARIANT | `default`, `focus` | `state` | Solo existe en Figma: default, en reposo, y los estados que pone el navegador según states.intrinsic del contrato. |
 
 **Capas**, de fuera adentro: `root` · `label` · `icon-start` · `field` · `message` · `error-icon`.
+
+## PageTitle
+
+Contrato: [`contracts/page-title.json`](../contracts/page-title.json).
+
+| Prop | Propiedad en Figma | Tipo | Valores | Regla | Por qué |
+| --- | --- | --- | --- | --- | --- |
+| `children` | `children` | TEXT | — | `text` | Es un texto que sale siempre. Lo pinta la capa `label`, que es un texto. |
+| `className` | — | — | — | `not-in-figma` | Es para el código: identifica el elemento o lo coloca en la pantalla, sin cambiar el componente. |
+
+**Capas**, de fuera adentro: `root` · `label`.
 
 ## Switch
 
