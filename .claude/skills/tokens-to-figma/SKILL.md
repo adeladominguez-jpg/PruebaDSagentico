@@ -113,7 +113,7 @@ Así, quien inspecciona la variable en Figma ve el mismo nombre que en el códig
 
 ### 7. Crea los estilos de texto y de sombra
 
-- **Un estilo de texto por cada estilo de `semantic.typography`,** con su nombre: hoy, `typography/display`, `typography/heading`, `typography/title`, `typography/body`, `typography/label`, `typography/label-lg` y `typography/caption`.
+- **Un estilo de texto por cada estilo de `semantic.typography`,** con su nombre: hoy, `typography/display`, `typography/heading`, `typography/heading-sm`, `typography/title`, `typography/body`, `typography/label`, `typography/label-lg` y `typography/caption`.
   - **Sus cuatro propiedades van enlazadas a sus variables de `Semantic`** (`setBoundVariable`): `fontFamily`, `fontSize`, `fontWeight` y `lineHeight`.
   - **Cada variable con el tipo que pide Figma:**
     - `font-family`, texto con el nombre de la familia;

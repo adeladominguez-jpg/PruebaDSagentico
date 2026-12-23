@@ -8,3 +8,14 @@
 
 @import "./styles/tokens.css";
 @import "./styles/theme.css";
+
+/* El título de una sección es un h2 sin clases: su estilo sale de los tokens.
+   Los h2 de los componentes, como el de Dialog, llevan las clases de los suyos. */
+@layer base {
+  h2 {
+    font-size: var(--ds-semantic-typography-heading-sm-font-size);
+    line-height: var(--ds-semantic-typography-heading-sm-line-height);
+    font-weight: var(--ds-semantic-typography-heading-sm-font-weight);
+    color: var(--ds-semantic-color-text-neutral);
+  }
+}

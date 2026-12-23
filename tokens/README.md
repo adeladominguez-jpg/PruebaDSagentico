@@ -79,7 +79,7 @@ Ejemplos:
 
 | Grupo | Cómo se nombra | Ejemplo |
 | --- | --- | --- |
-| `typography` | `[estilo].[propiedad]`. Los estilos son `display`, `heading`, `title`, `body`, `label`, `label-lg` y `caption`, y cada uno tiene `font-family`, `font-size`, `line-height` y `font-weight`. La letra de `body` es la de toda la app. El interlineado es siempre un alias a la escala `line-height`, nunca una proporción como `1.5`. | `semantic.typography.body.line-height` → `{line-height.600}` |
+| `typography` | `[estilo].[propiedad]`. Los estilos son `display`, `heading`, `heading-sm`, `title`, `body`, `label`, `label-lg` y `caption`, y cada uno tiene `font-family`, `font-size`, `line-height` y `font-weight`. La letra de `body` es la de toda la app. El interlineado es siempre un alias a la escala `line-height`, nunca una proporción como `1.5`. | `semantic.typography.body.line-height` → `{line-height.600}` |
 | `space` | En tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` y `5xl` | `semantic.space.md` → `{spacing.300}` |
 | `radius` | En tallas: `none`, `sm`, `md`, `lg`, `xl` y `full` | `semantic.radius.md` → `{radius.200}` |
 | `border-width` | `default`, `strong` y `focus` | `semantic.border-width.focus` → `{border-width.2}` |
@@ -218,6 +218,7 @@ Los componentes usan esas clases y nunca un valor de la paleta o de las escalas 
 
 Que cada token se use para lo que dice su nombre es algo que un script no puede comprobar del todo. Por eso estas reglas se repasan a mano. Varias salen de la auditoría ([`docs/audit.md`](../docs/audit.md)). Los nombres van sin `semantic.color.` delante.
 
+- **El título de una sección es un `h2` sin clases,** como `<h2>Próximas</h2>`: `src/index.css` ya le pone el estilo `typography.heading-sm`. Así la pantalla no le da estilo, como pide el principio 2 del ADR-001. El de la pantalla es PageTitle.
 - **El texto secundario nunca es el texto principal.** `text.neutral.subtle` es para ayudas, descripciones y fechas; lo que se lee primero usa `text.neutral`.
 - **Cada token pinta lo que dice su `element`:** los de `text`, texto; los de `background`, fondos; los de `icon`, iconos; y los de `border`, bordes. La auditoría encontró un color de fondo usado como texto (`text-teal-100`).
 - **Sobre un fondo intenso, el texto y el icono `inverted` de su rol:** sobre `background.brand`, `text.brand.inverted`; sobre `background.neutral.inverted`, `text.neutral.inverted`. Sobre los fondos claros y los `subtle`, el texto normal de su rol. Son las parejas que mide `npm run contrast`.

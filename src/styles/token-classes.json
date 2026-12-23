@@ -218,6 +218,18 @@
   "semantic.typography.heading.font-weight": [
     "font-heading"
   ],
+  "semantic.typography.heading-sm.font-family": [
+    "font-family-heading-sm"
+  ],
+  "semantic.typography.heading-sm.font-size": [
+    "text-heading-sm"
+  ],
+  "semantic.typography.heading-sm.line-height": [
+    "leading-heading-sm"
+  ],
+  "semantic.typography.heading-sm.font-weight": [
+    "font-heading-sm"
+  ],
   "semantic.typography.title.font-family": [
     "font-family-title"
   ],

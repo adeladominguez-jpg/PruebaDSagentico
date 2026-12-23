@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T09:47:06Z",
+  "syncedAt": "2026-12-23T11:57:22Z",
   "figmaFile": "InZypexEwsueYSQBLk0hSK",
   "connector": "figma-mcp",
   "collections": {
@@ -1784,6 +1784,46 @@
           "type": "FLOAT",
           "aliasOf": "font-weight.700",
           "codeSyntax": "var(--ds-semantic-typography-heading-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "typography/heading-sm/font-family": {
+          "id": "VariableID:107:3",
+          "token": "semantic.typography.heading-sm.font-family",
+          "type": "STRING",
+          "aliasOf": "font-family.sans",
+          "codeSyntax": "var(--ds-semantic-typography-heading-sm-font-family)",
+          "scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "typography/heading-sm/font-size": {
+          "id": "VariableID:107:4",
+          "token": "semantic.typography.heading-sm.font-size",
+          "type": "FLOAT",
+          "aliasOf": "font-size.2xl",
+          "codeSyntax": "var(--ds-semantic-typography-heading-sm-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "typography/heading-sm/line-height": {
+          "id": "VariableID:107:5",
+          "token": "semantic.typography.heading-sm.line-height",
+          "type": "FLOAT",
+          "aliasOf": "line-height.800",
+          "codeSyntax": "var(--ds-semantic-typography-heading-sm-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ]
+        },
+        "typography/heading-sm/font-weight": {
+          "id": "VariableID:107:6",
+          "token": "semantic.typography.heading-sm.font-weight",
+          "type": "FLOAT",
+          "aliasOf": "font-weight.700",
+          "codeSyntax": "var(--ds-semantic-typography-heading-sm-font-weight)",
           "scopes": [
             "FONT_WEIGHT"
           ]
@@ -4541,6 +4581,10 @@
     "typography/heading": {
       "id": "S:c43dcc294c8b5ab370759f5a5bd5f790a16cc781,",
       "token": "semantic.typography.heading"
+    },
+    "typography/heading-sm": {
+      "id": "S:debbe91950dbdd447ee5e56b259ac711a1e5599f,",
+      "token": "semantic.typography.heading-sm"
     },
     "typography/title": {
       "id": "S:3ba003a468d9cd0145954e22db26b0d81e83a837,",
