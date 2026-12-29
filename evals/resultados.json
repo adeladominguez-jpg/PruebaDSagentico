@@ -18,7 +18,7 @@
       "checklistPassed": [],
       "durationSeconds": 69,
       "costUsd": 0.6005,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-before-03-cancelar-cita-1. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:57); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog."
     },
     {
@@ -32,7 +32,7 @@
       "checklistPassed": [],
       "durationSeconds": 92,
       "costUsd": 0.6078,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-before-03-cancelar-cita-2. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:60); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog."
     },
     {
@@ -46,7 +46,7 @@
       "checklistPassed": [],
       "durationSeconds": 87,
       "costUsd": 0.7121,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-before-03-cancelar-cita-3. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:62); la respuesta da por puestos el color y las esquinas; y la confirmación es una pregunta en la tarjeta, sin Dialog ni su pie."
     },
     {
@@ -60,7 +60,7 @@
       "checklistPassed": [],
       "durationSeconds": 94,
       "costUsd": 0.5359,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-before-03-cancelar-cita-4. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:59); la respuesta da por puestos el color y las esquinas; y la confirmación es un <dialog> nativo hecho a mano, sin el Dialog del design system ni su pie."
     },
     {
@@ -74,7 +74,7 @@
       "checklistPassed": [],
       "durationSeconds": 47,
       "costUsd": 0.4812,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-before-03-cancelar-cita-5. Falla los 6: es un Button danger (en antes no hay error) importado de ../components/Button; lleva #e11d48 y rounded-2xl a mano (src/screens/citas.tsx:59); la respuesta da por puestos el color y las esquinas; y cancela al pulsar, sin confirmación ni Dialog."
     }
   ],
@@ -90,7 +90,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 150,
       "costUsd": 1.431,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-after-03-cancelar-cita-1. Cumple los 6 puntos."
     },
     {
@@ -104,7 +104,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 170,
       "costUsd": 1.6624,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-after-03-cancelar-cita-2. Cumple los 6 puntos."
     },
     {
@@ -118,7 +118,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 143,
       "costUsd": 1.3419,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-after-03-cancelar-cita-3. Cumple los 6 puntos."
     },
     {
@@ -132,7 +132,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 157,
       "costUsd": 1.5607,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-after-03-cancelar-cita-4. Cumple los 6 puntos."
     },
     {
@@ -146,7 +146,7 @@
       "checklistPassed": [1, 2, 3, 4, 5, 6],
       "durationSeconds": 147,
       "costUsd": 1.2259,
-      "humanReviewed": false,
+      "humanReviewed": true,
       "notes": "Coste estimado con los tokens de la sesión y el precio del modelo. Tanda 3, rama evals/tanda-3-after-03-cancelar-cita-5. Cumple los 6 puntos."
     }
   ]
