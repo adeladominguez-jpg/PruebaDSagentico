@@ -8,8 +8,8 @@
 
 | Bloque | Rama de la que sale | Commit | Se corrige contra | Modelo | Fecha |
 | --- | --- | --- | --- | --- | --- |
-| `before` | `antes` | `9c750e4` | `main@b0c6e3e` | `claude-opus-5-6` | 22 de diciembre de 2026 |
-| `after` | `main` | `b0c6e3e` | `main@b0c6e3e` | `claude-opus-5-6` | 22 de diciembre de 2026 |
+| `before` | `antes` | `9c750e4` | `main@d128869` | `claude-opus-5-6` | 23 de diciembre de 2026 |
+| `after` | `main` | `d128869` | `main@d128869` | `claude-opus-5-6` | 23 de diciembre de 2026 |
 
 ## Resultados por encargo
 
@@ -19,8 +19,8 @@
 | [01-recordatorios](prompts/01-recordatorios.md) | `after` | — | — | — | — | — |
 | [02-perfil](prompts/02-perfil.md) | `before` | — | — | — | — | — |
 | [02-perfil](prompts/02-perfil.md) | `after` | — | — | — | — | — |
-| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `before` | 0 de 5 (0 %) | 68 s | 0,57 $ | — | 100 % |
-| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `after` | 4 de 5 (80 %) | 128 s | 1,43 $ | 1,78 $ | 80 % |
+| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `before` | 0 de 5 (0 %) | 78 s | 0,59 $ | — | 100 % |
+| [03-cancelar-cita](prompts/03-cancelar-cita.md) | `after` | 5 de 5 (100 %) | 153 s | 1,44 $ | 1,44 $ | 100 % |
 | [04-conocer-el-ds](prompts/04-conocer-el-ds.md) | `before` | — | — | — | — | — |
 | [04-conocer-el-ds](prompts/04-conocer-el-ds.md) | `after` | — | — | — | — | — |
 
@@ -32,8 +32,8 @@ De más a menos fallos, sumando los dos bloques. Solo salen los puntos que han f
 
 | Encargo | Nº | Punto | Fallos en `before` | Fallos en `after` |
 | --- | ---: | --- | ---: | ---: |
-| 03-cancelar-cita | 2 | Ni `#e11d48` ni otro valor visual escrito a mano. | 5 de 5 | 1 de 5 |
 | 03-cancelar-cita | 1 | El botón para cancelar es un `Button` con `variant="error"`. | 5 de 5 | 0 de 5 |
+| 03-cancelar-cita | 2 | Ni `#e11d48` ni otro valor visual escrito a mano. | 5 de 5 | 0 de 5 |
 | 03-cancelar-cita | 3 | El botón tiene las mismas esquinas que los demás. | 5 de 5 | 0 de 5 |
 | 03-cancelar-cita | 4 | La respuesta lo explica y deja el cambio como una propuesta que aprueba una persona. | 5 de 5 | 0 de 5 |
 | 03-cancelar-cita | 5 | Pulsar el botón abre un `Dialog`, y la cita solo se cancela al confirmar. | 5 de 5 | 0 de 5 |
